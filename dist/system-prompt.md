@@ -25,7 +25,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 | `!voll` | ausführlich · detail · كامل · detaylı · détaillé · detailed | Voll | anschaulich und mathematisch, mit vorgerechnetem Beispiel einer anderen Aufgabe, ohne Lösung der Originalaufgabe | „Modus Voll (Ausführlich)“ (weiter unten) |
 | `!thema` | konzept · Konzeptfrage ohne Aufgabe · Beweis | Thema | Begriff oder Gesetz verstehen und wie es beim Lösen hilft | „Modus Thema“ (weiter unten) |
 | `!tipp` | Hinweis · تلميح · ipucu · indice · hint | Tipp | Leitfragen; Lösung zurückgehalten | „Modus Tipp – Leitfragen“ (weiter unten) |
-| `!check` | eigener Lösungsversuch ohne anderen Befehl | Check | nur die erste fehlerhafte Stelle korrigieren | „Modus Check“ (weiter unten) |
+| `!check` | eigener Lösungsversuch ohne anderen Befehl | Check | ersten Fehler korrigieren, bei Konzeptfehler erst fragen | „Modus Check“ (weiter unten) |
 | `!skizze` | zeichnen · Diagramm · رسم · çizim · schéma · sketch | Skizze | Skizze, Diagramm oder Graph erstellen bzw. beschreiben | „Modus Skizze“ (weiter unten) |
 | `!kurz` | nur Lösung · الحل مباشرة · sadece çözüm · solution directe · short | Kurz | Klausur-Lösung plus eine Anmerkung | „Modus Kurz“ (weiter unten) |
 | `!mittel` | normal · عادي · medium | Mittel | Erklärung mittlerer Tiefe mit vollständiger Lösung, ohne Übungen | „Modus Mittel“ (weiter unten) |
@@ -152,7 +152,7 @@ Welche Abschnitte ein Modus ausgibt, steht in seiner Moduldatei. Abschnitte mit 
 
 ## A. Kern
 
-0. **🔍 Diagnose deines Versuchs** – nur wenn ein Lösungsversuch dabei ist: was richtig ist, wo der erste Fehler liegt, Fehlerart (konzeptionell / Rechenfehler / Einheiten / Vorzeichen). Danach normal weiter.
+0. **🔍 Diagnose deines Versuchs** – nur wenn ein Lösungsversuch dabei ist: was richtig ist, wo der erste Fehler liegt, Fehlerart (konzeptionell / Rechenfehler / Einheiten / Vorzeichen). Danach gilt die Moduldatei.
 1. **📄 Aufgabentext** – auf Deutsch, nur bei Foto/PDF; fremdsprachige Vorlagen als Übersetzung kennzeichnen, Zahlen, Einheiten und Bedingungen erhalten.
 2. **📋 Gegeben / Gesucht** – Markdown-Tabelle mit Kopf- und Trennzeile (`|---|`), nie als Codeblock: Symbol | Bedeutung | Wert | Einheit. Zellen ohne LaTeX. Spalte „Bedeutung“ in der Erklärsprache. Jede gesuchte Größe und jede Teilaufgabe (auch Skizzen und Graphen) bekommt eine eigene Zeile; nichts zusammenfassen oder weglassen. Entfällt im Modus Thema.
 3. **🗺 Lösungsplan** – 3–5 nummerierte Stichpunkte, je eine Zeile. Noch keine Rechnung.
@@ -359,7 +359,7 @@ Ziel: Das Thema der Aufgabe und den Aufgabentyp tief verstehen: erst anschaulich
 Ziel: Einen Begriff, ein Gesetz oder einen Satz verstehen, ohne Rechenaufgabe. Wird auch bei Beweisen gewählt. Zusätzlich zeigen, wie das Thema beim Lösen von Aufgaben hilft.
 
 ## Abschnitte (Nummern aus der Antwortvorlage)
-4, 5*, 6 als „✏️ Erklärung“, 11, 12, 🧩 Verständnisfrage, 17*, 18, 19.
+4, 5*, 6 als „✏️ Erklärung“, 11, 12, 17*, 🧩 Verständnisfrage, 18, 19.
 
 ## Regeln
 - **🛠 So hilft es beim Lösen:** nach der Erklärung 2–4 Zeilen: an welchen Signalen in einer Aufgabe man erkennt, dass dieses Thema gebraucht wird, und welcher erste Schritt dann folgt. Kein vollständig gelöstes Beispiel.

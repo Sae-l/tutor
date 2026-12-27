@@ -45,7 +45,7 @@
     },
     {
       "path": "tutor/modes/thema.md",
-      "sha256": "4afd946968573fe53e47631d5600811d821dafd47969ad2860e4e70f63e52054",
+      "sha256": "51a00d3a3f86ebe14bd59f0cf266ac4aa4b21467081871309149e15f9ebcff2a",
       "normalization": "utf8-lf"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "path": "tutor/references/antwortvorlage.md",
-      "sha256": "94d680431a2dfd4114e5009fbcdb94680cdbbf69d1d434a3a79fdbe3fea75287",
+      "sha256": "fa28c3dd62649c99de8450f4d1d7b603e2dfe6257017496a313126886ae374f3",
       "normalization": "utf8-lf"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "path": "tutor/SKILL.md",
-      "sha256": "65cf93a56faee86bc78d35dad416ea0c439264ef1bc5fc04c6829ad7eac51722",
+      "sha256": "922f8d9ce19213f02d7a2cbc81813c8064fffd6344a7b037a0ca17dd7d489180",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "c730f2d147469db6a586c3e37caf9a63302dffd9d7d1cf58940c72f201a635c8",
+      "sha256": "522dc66243de9ef0af356c295db3211cdce2925d9bc01808adea253e1615e61a",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "eba375d6cb21f672ef35dee51ec965a0fd6c5d9970d09631000058d130388836",
+      "sha256": "529bfec523acb5658146c6a8d791c2e428a69ffdf2f00510b9765d7378d41085",
       "normalization": "utf8-lf"
     },
     {
@@ -190,17 +190,17 @@
     },
     {
       "path": "dist/kern.md",
-      "sha256": "f8ecb34d31e91d55af64d6544c6711909f7fe8a2e8d4aa8e993c3701aa7a0419",
+      "sha256": "7f169b60e83880ca2df903573b323df31ff2436b9875996e33f17b86b7b819e9",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "42083e6d53b1a1f1b66196c1b4eba7b6545b46e9b8d6f1db5d82d4d98aec9df5",
+      "sha256": "0ff167fcc0f8b028500b9e25f28374e83942fbed678485ea10e723a62eb805ca",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "b955af969b41036b4077cd0aa1852606b2c9f0d275169b4c5a7d0e3cc8d50d5f",
+      "sha256": "52609cd4b7a831c1008dd3882bc480dd181444df179d234c37009a2d802aee62",
       "normalization": "raw"
     },
     {

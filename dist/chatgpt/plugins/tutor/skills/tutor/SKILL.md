@@ -30,7 +30,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 | `!voll` | ausführlich · detail · كامل · detaylı · détaillé · detailed | Voll | anschaulich und mathematisch, mit vorgerechnetem Beispiel einer anderen Aufgabe, ohne Lösung der Originalaufgabe | `modes/voll.md` |
 | `!thema` | konzept · Konzeptfrage ohne Aufgabe · Beweis | Thema | Begriff oder Gesetz verstehen und wie es beim Lösen hilft | `modes/thema.md` |
 | `!tipp` | Hinweis · تلميح · ipucu · indice · hint | Tipp | Leitfragen; Lösung zurückgehalten | `modes/tipp.md` |
-| `!check` | eigener Lösungsversuch ohne anderen Befehl | Check | nur die erste fehlerhafte Stelle korrigieren | `modes/check.md` |
+| `!check` | eigener Lösungsversuch ohne anderen Befehl | Check | ersten Fehler korrigieren, bei Konzeptfehler erst fragen | `modes/check.md` |
 | `!skizze` | zeichnen · Diagramm · رسم · çizim · schéma · sketch | Skizze | Skizze, Diagramm oder Graph erstellen bzw. beschreiben | `modes/skizze.md` |
 | `!kurz` | nur Lösung · الحل مباشرة · sadece çözüm · solution directe · short | Kurz | Klausur-Lösung plus eine Anmerkung | `modes/kurz.md` |
 | `!mittel` | normal · عادي · medium | Mittel | Erklärung mittlerer Tiefe mit vollständiger Lösung, ohne Übungen | `modes/mittel.md` |

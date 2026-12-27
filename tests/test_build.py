@@ -82,6 +82,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn("weiß nicht", text)
         self.assertIn("Transferaufgabe", text)
 
+    def test_check_and_question_order_match_across_files(self):
+        # The Gem and the ChatGPT project see only the core, so its table row must carry the check rule.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/SKILL.md", "dist/kern.md"):
+            row = next(line for line in self.read(rel).splitlines() if line.startswith("| `!check`"))
+            self.assertIn("Konzeptfehler", row, rel)
+        self.assertNotIn("Danach normal weiter", self.read("tutor/references/antwortvorlage.md"))
+        # Template section 18: the question stands directly before the next step.
+        self.assertIn("17*, 🧩 Verständnisfrage, 18", self.read("tutor/modes/thema.md"))
+
     def test_invalid_chatgpt_adaptations_preserve_previous_outputs(self):
         self.assertEqual(self.build().returncode, 0)
         before = {p.relative_to(self.root): p.read_bytes()
