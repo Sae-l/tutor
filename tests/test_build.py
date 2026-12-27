@@ -76,6 +76,12 @@ class BuildTests(unittest.TestCase):
         self.assertIn("توضیح بده", router)
         self.assertIn("کمک", router)
 
+    def test_check_asks_before_correcting_a_concept(self):
+        text = self.read("tutor/modes/check.md")
+        self.assertIn("Diagnosefrage", text)
+        self.assertIn("weiß nicht", text)
+        self.assertIn("Transferaufgabe", text)
+
     def test_invalid_chatgpt_adaptations_preserve_previous_outputs(self):
         self.assertEqual(self.build().returncode, 0)
         before = {p.relative_to(self.root): p.read_bytes()

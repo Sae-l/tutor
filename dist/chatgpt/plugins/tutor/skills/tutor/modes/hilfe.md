@@ -13,7 +13,7 @@ Die Befehlskarte genau in dieser Form. Überschrift und Befehlswörter bleiben u
 | `voll` | erklärt mit einem anderen vorgerechneten Beispiel (deine Aufgabe: `kurz`, `mittel`, `lang`) |
 | `thema` | Begriff oder Gesetz verstehen und wie es beim Lösen hilft |
 | `tipp` | Leitfragen, die du dir selbst stellst, um zur Lösung zu kommen |
-| `check` | prüft deinen Versuch und korrigiert nur die erste fehlerhafte Stelle (automatisch bei eigenem Versuch) |
+| `check` | findet den ersten Fehler in deinem Versuch und hilft nur dort (automatisch bei eigenem Versuch) |
 | `skizze` | Skizze, Diagramm oder Graph zur Aufgabe |
 | `kurz` | nur die Klausur-Lösung auf Deutsch plus eine Anmerkung |
 | `mittel` | mittlere Erklärung mit vollständiger Lösung |

@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "tutor/modes/check.md",
-      "sha256": "3bd5c830d2c2cbd57834ac376b65e38e35bdddfdb35ea30b60d595d7da9c4527",
+      "sha256": "6305e7436dee9da127f0c57ba79779990d058c7a75a289dbb3c1bbc052e034ee",
       "normalization": "utf8-lf"
     },
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "tutor/modes/hilfe.md",
-      "sha256": "3617d68c9926c2f523c977191484e4aa397ddf1fbd1aa38f1b5f0e649279ec26",
+      "sha256": "8cd1eb2709083d58e64825382eefdff6222b0fc4b1aca41a54883278f8ee32e5",
       "normalization": "utf8-lf"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "a2d6f575a2e96eaf8fcbcb9354d0397f60be2f92f021db2a78b2f2522a64a3b6",
+      "sha256": "a302b7ae9338f259a9616859ba05d59b33c2cae9abe59c1e4bb92cb086505dc2",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "0d0564fc9956edc95b7dc6997caadaa80d884ae4ed251d8ed94545067436d2a9",
+      "sha256": "c730f2d147469db6a586c3e37caf9a63302dffd9d7d1cf58940c72f201a635c8",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "61926aaff1b417af64aaae05fbe8bd3a3734e48afc85dec819259de21fa8fbb5",
+      "sha256": "42083e6d53b1a1f1b66196c1b4eba7b6545b46e9b8d6f1db5d82d4d98aec9df5",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "fb0f801e19f28870071b99a5b67104d96cdace329e85f4008283314f8986c6e2",
+      "sha256": "b955af969b41036b4077cd0aa1852606b2c9f0d275169b4c5a7d0e3cc8d50d5f",
       "normalization": "raw"
     },
     {
