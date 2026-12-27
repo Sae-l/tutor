@@ -12,6 +12,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 ### Behoben
 - Auslöser in `tutor/SKILL.md` waren seit rc.4 noch Urdu statt Persisch (`erklär`, `hilfe`, Beschreibung).
 - Widersprüche zu `check` und `thema`: Die Befehlstabelle (und damit `dist/kern.md` für ChatGPT Projekt und Gem) verlangte weiter die sofortige Korrektur, mit dem Kern allein nannte der Tutor die richtige Formel sofort; jetzt „bei Konzeptfehler erst fragen“. Abschnitt 0 der Antwortvorlage sagt nicht mehr „normal weiter“, wo `check` stoppt. In `thema` steht die Verständnisfrage wie in der Vorlage direkt vor dem nächsten Schritt.
+- `skizze`, Schaltplan: Zählpfeile jetzt an jeder Quelle und jedem Bauteil, nicht nur für gegebene oder gesuchte Spannungen; `claude-sonnet-5-6` ließ sonst *U*₁ in der Reihenschaltung weg (3 von 8 Läufen R-LS17, danach 0 von 8).
 
 ### Tests
 - Verhaltens-Eval läuft mit `--cli` über die angemeldete Claude Code CLI, also ohne `ANTHROPIC_API_KEY`; einzelne Fälle über ihre ID, Modell über `TUTOR_EVAL_MODEL` (Voreinstellung `claude-opus-5-6`). Neue Fälle R-LS10, U15, U16, U17.

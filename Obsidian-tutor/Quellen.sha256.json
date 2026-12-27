@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "529bfec523acb5658146c6a8d791c2e428a69ffdf2f00510b9765d7378d41085",
+      "sha256": "d27f6d828f7577a721a2f4f27e71f068948417d5bbb75f0782cb758cfb501cf7",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "0ff167fcc0f8b028500b9e25f28374e83942fbed678485ea10e723a62eb805ca",
+      "sha256": "436e3aca4964e46e55eebd84c9e5784fae35b409c5e728b054060299cb293079",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "52609cd4b7a831c1008dd3882bc480dd181444df179d234c37009a2d802aee62",
+      "sha256": "021133033654a9c20f973f065c62734899e43cde6ef2104156c66bf13b4394a6",
       "normalization": "raw"
     },
     {
@@ -270,7 +270,7 @@
     },
     {
       "path": "tutor/references/skizzen-arten.md",
-      "sha256": "331cfc15805eeed9498e24be7aee3ec5b027edc6dfb27cef105cd2788d7fcc26",
+      "sha256": "32031fdc8b0aa510e204387bfd3c35b6bc8c858cef0641fae222cf747c640dd9",
       "normalization": "utf8-lf"
     }
   ],
