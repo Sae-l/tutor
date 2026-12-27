@@ -96,7 +96,7 @@
 - **Nicht geprüft:** echte Aufgaben in den einzelnen Modi; Formeldarstellung in Gemini und Copilot.
 
 ## Offene Punkte
-- Stand 2026-12-27 (nach rc.7, unveröffentlicht): `skizze` mit eingebautem Diagramm zuerst, `check` mit Diagnosefrage und Transferaufgabe, persische Auslöser; Eval über die CLI 9/12 → 12/12, Protokoll `tests/protokolle/2026-12-27-eval-cli.md`.
+- Stand 2026-12-27 (nach rc.7, unveröffentlicht): `skizze` mit eingebautem Diagramm zuerst, `check` mit Diagnosefrage und Transferaufgabe, persische Auslöser; Eval über die CLI 9/12 → 13/13, Protokoll `tests/protokolle/2026-12-27-eval-cli.md`.
 - Offen: Handtest auf claude.ai, ChatGPT und Gemini (R-LS13, R-LS16, R-LS17, U15…U18), danach Entscheidung über rc.8 und die Issues #44, #95, #107, #110–#113. Websitetext zu `check` (`modi.14`) nennt noch das alte Verhalten.
 0. Stand 2026-11-13 abends: #114–#117 gemergt (Einzelbefehl #95, `skizze` mit Freikörperbild-Regeln und Plattformwegen, #44-Prüfliste, Version in `hilfe`, Verhaltens-Eval). Übergabe, Belege und nächste Schritte in `docs/planung/2026-11-13-issue-triage.md`; Bildschirmfotos zu #110/#111/#113 und Gemini-Canvas-Nachtest ausgewertet in `tests/protokolle/2026-11-13-skizze-gemini-claude.md`. Offen: günstigerer Skizzenweg (Einfüge-Seite oder SVG-Vorlagen), Secret `ANTHROPIC_API_KEY` für den Eval, native Prüfung R-LS13/R-LS15/R-LS16/G08 für rc.6 (Release-PR `release/v0.3.0-rc.6`, Notizen `docs/releases/v0.3.0-rc.6.md`).
 1. Akzeptanzfälle auf Claude ausführen und in `tests/protokolle/` protokollieren (Release-Gate); Bilddateien für G09, G19, G20.
