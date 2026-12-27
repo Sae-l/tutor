@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "tutor/modes/check.md",
-      "sha256": "6305e7436dee9da127f0c57ba79779990d058c7a75a289dbb3c1bbc052e034ee",
+      "sha256": "d3d4347a1da22ae12fee4fcf02b9600ff3d74c8516aa3ed936e1ca3b9e12eb0a",
       "normalization": "utf8-lf"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "path": "tutor/modes/skizze.md",
-      "sha256": "e4c936484adc7856918e9fd6e91632def9067126b0e765bc9407b08a77c9a87d",
+      "sha256": "915ae71910421ec6769ab478c377b16c87cf0948520bc8548f6194d5729e6b06",
       "normalization": "utf8-lf"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "a302b7ae9338f259a9616859ba05d59b33c2cae9abe59c1e4bb92cb086505dc2",
+      "sha256": "33f2a9233619463a76b66869ee9f1618d39f96e9ab9969cc2e3fbf5da703afd6",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "522dc66243de9ef0af356c295db3211cdce2925d9bc01808adea253e1615e61a",
+      "sha256": "3f0b2022d15ddd11d2528418404728b6114e8b50cabfafe0f0dd9183ed7513bd",
       "normalization": "utf8-lf"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "92ce5845a6cc2d6245683d6f94f3d874b20b6cd527b1fc9432a9212f28ec215a",
+      "sha256": "30043aceaf419ed7cc4d059f10e9702bd880bdb67121174578e6f702e99b76aa",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "200bba1f48a04ac5e6b456609bf2464afc6b354f18f071f4ee38dd5000c4e005",
+      "sha256": "468050c47a6cc5a1fa4ae2e8c7b1c7bcb4d04f5b353f14b0a76d7d1dbb9b1e3e",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "590d668d37609110088fffe97e6e0b7662c71449a79b6b719e355ad1e546de02",
+      "sha256": "403b8948c94135b37a8bfd1c9f869529ca2f5f92a303978db8c0eb2402d8ad2a",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "61fd0f1eafb931f907f62bc1bd0fa451ddce66361ce4dd35c4b2ff381459480c",
+      "sha256": "f459ce229d66d0997ecd51c2a6c2c240adb0e18460e1424e1a14a079b1d6e1dd",
       "normalization": "raw"
     },
     {
@@ -270,7 +270,7 @@
     },
     {
       "path": "tutor/references/skizzen-arten.md",
-      "sha256": "32031fdc8b0aa510e204387bfd3c35b6bc8c858cef0641fae222cf747c640dd9",
+      "sha256": "baff85757f5f625e213f394b53a63e9c528ab7d8e104fb5a581c94fd79cfbdff",
       "normalization": "utf8-lf"
     }
   ],
