@@ -114,7 +114,7 @@
   "modi.11": "<code>voll</code><span>Başka bir sorunun çözülmüş örneğiyle</span>",
   "modi.12": "<code>thema</code><span>Bir kavramı veya yasayı ve çözüme nasıl yardım ettiğini anla</span>",
   "modi.13": "<code>tipp</code><span>Yönlendirici sorular, çözüm saklı</span>",
-  "modi.14": "<code>check</code><span>Yalnızca ilk hatalı yeri düzeltir</span>",
+  "modi.14": "<code>check</code><span>İlk hatayı bulur, yalnızca orada yardım eder</span>",
   "modi.15": "<code>skizze</code><span>Çizim, diyagram veya grafik</span>",
   "modi.16": "Çöz",
   "modi.17": "<code>kurz</code><span>Sınav çözümü ve bir not</span>",

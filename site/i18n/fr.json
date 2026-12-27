@@ -114,7 +114,7 @@
   "modi.11": "<code>voll</code><span>Avec un exemple résolu d’un autre exercice</span>",
   "modi.12": "<code>thema</code><span>Comprendre une notion ou une loi et comment elle aide à résoudre</span>",
   "modi.13": "<code>tipp</code><span>Questions guides, solution gardée</span>",
-  "modi.14": "<code>check</code><span>Corrige seulement le premier endroit faux</span>",
+  "modi.14": "<code>check</code><span>Trouve la première erreur et n’aide qu’à cet endroit</span>",
   "modi.15": "<code>skizze</code><span>Croquis, schéma ou graphique</span>",
   "modi.16": "Résoudre",
   "modi.17": "<code>kurz</code><span>Solution d’examen plus une remarque</span>",
