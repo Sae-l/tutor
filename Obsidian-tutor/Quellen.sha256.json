@@ -75,17 +75,17 @@
     },
     {
       "path": "tutor/references/sprache.md",
-      "sha256": "a0ea4a09fb33129174e891223195321b6f59b7ee89e73ceab3f25d1af0c506fe",
+      "sha256": "62470f52f1cddfe9b65afa9730e5ded65602978dd15b570690826fffa515ce9d",
       "normalization": "utf8-lf"
     },
     {
       "path": "tutor/SKILL.md",
-      "sha256": "066841b096f45e5f062f492d0b08d800f529da11cc7711fb298281d0560da0fa",
+      "sha256": "65cf93a56faee86bc78d35dad416ea0c439264ef1bc5fc04c6829ad7eac51722",
       "normalization": "utf8-lf"
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "cebdcb73a36b96a3bf327fb3a413ec13509f6facd5ce282ec56987c76aa88037",
+      "sha256": "a2d6f575a2e96eaf8fcbcb9354d0397f60be2f92f021db2a78b2f2522a64a3b6",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "f23e6fe1b28fd57dd3b0f1b609556686f1beeecd2c832a712b4ecaea31137152",
+      "sha256": "0d0564fc9956edc95b7dc6997caadaa80d884ae4ed251d8ed94545067436d2a9",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "99ae42bafca9dc8179b7c6911cd6bbe655220249bc5bf41be1eb028037902891",
+      "sha256": "61926aaff1b417af64aaae05fbe8bd3a3734e48afc85dec819259de21fa8fbb5",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "76ab1cda4cd80b98e9878966a8160a1eb52caaa02901d941e04735f9a2c9c63d",
+      "sha256": "fb0f801e19f28870071b99a5b67104d96cdace329e85f4008283314f8986c6e2",
       "normalization": "raw"
     },
     {

@@ -68,6 +68,14 @@ class BuildTests(unittest.TestCase):
             self.assertLess(text.index("(1) das eingebaute Diagramm"), text.index("PNG"), rel)
             self.assertIn("keine Regler", text, rel)
 
+    def test_no_urdu_triggers_left(self):
+        # rc.4 replaced Urdu by Persian; these letters exist only in Urdu.
+        for path in (ROOT / "tutor").rglob("*.md"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), "[ٹڈڑںےہھ]", path.name)
+        router = self.read("tutor/SKILL.md")
+        self.assertIn("توضیح بده", router)
+        self.assertIn("کمک", router)
+
     def test_invalid_chatgpt_adaptations_preserve_previous_outputs(self):
         self.assertEqual(self.build().returncode, 0)
         before = {p.relative_to(self.root): p.read_bytes()

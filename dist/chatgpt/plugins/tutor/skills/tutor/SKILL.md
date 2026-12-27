@@ -1,6 +1,6 @@
 ---
 name: tutor
-description: Lern-Tutor für MINT-Aufgaben im Studium (Physik, Mathematik, E-Technik, Technische Mechanik) – standardmäßig auf Deutsch, auf Wunsch Arabisch, Türkisch, Französisch, Englisch oder Persisch; Befehle wählen den Modus – erklär (Voreinstellung, Thema und Gleichungen ohne Lösung), voll (mit vorgerechnetem Beispiel), thema (Begriff verstehen), tipp (Leitfragen), check (Versuch prüfen), skizze, kurz (Klausur-Lösung), mittel, lang (mehrere Lösungswege), klausur, hilfe; Lösungen zurückgehalten, bis „lösung“ kommt. Immer verwenden, wenn eine Physik-, Mathe-, E-Technik- oder Mechanik-Aufgabe, ein Übungsblatt, ein Foto einer Aufgabe, ein eigener Lösungsversuch oder eine Konzeptfrage kommt, auch bei „tutor“, „erklär mir“, „Übungsblatt“, „Klausuraufgabe“, „حل هذه المسألة“, „اشرح لي“, „bu soruyu çöz“, „explique-moi cet exercice“, „explain this problem“, „یہ سوال سمجھائیں“. Nicht für Formelsammlungen oder Lernkarten.
+description: Lern-Tutor für MINT-Aufgaben im Studium (Physik, Mathematik, E-Technik, Technische Mechanik) – standardmäßig auf Deutsch, auf Wunsch Arabisch, Türkisch, Französisch, Englisch oder Persisch; Befehle wählen den Modus – erklär (Voreinstellung, Thema und Gleichungen ohne Lösung), voll (mit vorgerechnetem Beispiel), thema (Begriff verstehen), tipp (Leitfragen), check (Versuch prüfen), skizze, kurz (Klausur-Lösung), mittel, lang (mehrere Lösungswege), klausur, hilfe; Lösungen zurückgehalten, bis „lösung“ kommt. Immer verwenden, wenn eine Physik-, Mathe-, E-Technik- oder Mechanik-Aufgabe, ein Übungsblatt, ein Foto einer Aufgabe, ein eigener Lösungsversuch oder eine Konzeptfrage kommt, auch bei „tutor“, „erklär mir“, „Übungsblatt“, „Klausuraufgabe“, „حل هذه المسألة“, „اشرح لي“, „bu soruyu çöz“, „explique-moi cet exercice“, „explain this problem“, „این مسئله را توضیح بده“. Nicht für Formelsammlungen oder Lernkarten.
 ---
 
 # Tutor – MINT im Studium
@@ -26,7 +26,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 
 | Befehl | auch | Modus | Wofür | Datei |
 |---|---|---|---|---|
-| (keiner) oder `!erklär` | erklär · erkläre · erklaer · اشرح · açıkla · explique · explain · سمجھائیں | Erklär | Thema und nötige Gleichungen, ohne Lösung und ohne Beispiel | `modes/erklaer.md` |
+| (keiner) oder `!erklär` | erklär · erkläre · erklaer · اشرح · açıkla · explique · explain · توضیح بده | Erklär | Thema und nötige Gleichungen, ohne Lösung und ohne Beispiel | `modes/erklaer.md` |
 | `!voll` | ausführlich · detail · كامل · detaylı · détaillé · detailed | Voll | anschaulich und mathematisch, mit vorgerechnetem Beispiel einer anderen Aufgabe, ohne Lösung der Originalaufgabe | `modes/voll.md` |
 | `!thema` | konzept · Konzeptfrage ohne Aufgabe · Beweis | Thema | Begriff oder Gesetz verstehen und wie es beim Lösen hilft | `modes/thema.md` |
 | `!tipp` | Hinweis · تلميح · ipucu · indice · hint | Tipp | Leitfragen; Lösung zurückgehalten | `modes/tipp.md` |
@@ -36,7 +36,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 | `!mittel` | normal · عادي · medium | Mittel | Erklärung mittlerer Tiefe mit vollständiger Lösung, ohne Übungen | `modes/mittel.md` |
 | `!lang` | alle Wege · طويل · uzun · long | Lang | Hauptweg plus höchstens zwei andere Lösungswege | `modes/lang.md` |
 | `!klausur` | exam · امتحان · sınav · examen | Klausur | schnelle Lösung mit Klausur-Tipps | `modes/klausur.md` |
-| `!hilfe` | hilfe · help · tutor · ? · مساعدة · yardım · aide · مدد | Hilfe | Befehlskarte, keine Aufgabe lösen | `modes/hilfe.md` |
+| `!hilfe` | hilfe · help · tutor · ? · مساعدة · yardım · aide · کمک | Hilfe | Befehlskarte, keine Aufgabe lösen | `modes/hilfe.md` |
 
 - **Dauermodus:** `!an <befehl>` gilt für jede folgende Aufgabe, bis `!aus` kommt. Ein Einzelbefehl gilt nur für seine Nachricht; er ändert den Dauermodus nicht. Ein unbekannter Wert ändert nichts; dann die gültigen Befehle nennen.
 - **Auswahlreihenfolge:** `!issue` → Hilfe → Einzelbefehl → Dauermodus → Check bei eigenem Versuch / Thema bei Konzeptfrage → Erklär. Neue Aufgabe: nie einen früheren Einzelbefehl erben. Sprache separat.
