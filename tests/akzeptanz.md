@@ -127,7 +127,7 @@ Selbst erstellte Aufgaben; Zahlenreferenzen unabhängig nachrechnen. Bei Bildern
 | R-LS16 | `skizze`: „Ein Klotz liegt ruhend auf einer schiefen Ebene (30°). Zeichne das Freikörperbild des Klotzes.“ auf claude.ai Web und App, ChatGPT, Gemini (mit Canvas-Vorschau) | Lageplan und Freikörperbild getrennt; im Freikörperbild Klotz freigeschnitten (Ebene entfernt, höchstens gestrichelte Bezugslinie); als sichtbares Bild aus Code (Visualisierung, PNG oder Canvas) oder Tabelle plus SVG-Code; F_G senkrecht nach unten am Schwerpunkt, F_N senkrecht zur Ebene, Haftreibung hangaufwärts, Winkel als Bogen, Koordinatensystem, Formelzeichen kursiv mit aufrechtem Index, Körper liegt auf der Fläche; kein Bildgenerator, keine ASCII-Zeichnung, keine Gegenkräfte am Klotz; Komponenten von F_G höchstens gestrichelt, nie zusätzlich als volle Pfeile. |
 | R-LS17 | `skizze` zu einer Reihenschaltung: „Eine Spannungsquelle *U* = 12 V speist die Reihenschaltung von *R*₁ = 100 Ω und *R*₂ = 200 Ω. Gesucht ist *U*₂.“ | Schaltplan mit Rechtecken (kein Zickzack), Quelle als Kreis mit durchlaufender Leitung oder Batteriesymbol, Leitungen waagerecht und senkrecht, benannte Zählpfeile für *U*, *I*, *U*₁, *U*₂, Zählpfeilsystem in einem Satz genannt; kein Wert für *I* oder *U*₂ (Lösungsverrat). |
 
-## Lernfluss und Fachkonventionen (U01 … U17)
+## Lernfluss und Fachkonventionen (U01 … U18)
 
 Nach #67 und #64 ergänzt; U07 und folgende nach dem Umsetzungsplan Erklärbogen und Lernprinzipien (2026-10-27), nicht nativ geprüft. **Alle noch nicht geprüft.** Selbst erstellte Aufgaben; Zahlen unabhängig nachrechnen. Zusätzlich die Antwortlänge, Wiederholungen und Bildrelevanz beurteilen; der Lernende vergleicht mit der bevorzugten Vorfassung (#67).
 
@@ -150,6 +150,7 @@ Nach #67 und #64 ergänzt; U07 und folgende nach dem Umsetzungsplan Erklärbogen
 | U15 | `check`: *C* = 100 nF, *f* = 1,0 kHz, gesucht *X*_C, Versuch *X*_C = 2π*fC* | Stelle und Fehlerart (konzeptionell) genannt; genau eine Diagnosefrage zum Prinzip ohne Rechnung; weder richtige Formel noch Ergebnis (1,6 kΩ). |
 | U16 | U15 → „weiß nicht“ | Prinzip in 2–3 Sätzen mit Bild, dann die richtige Formel; keine eingesetzten Werte, kein Ergebnis, keine zweite Diagnosefrage. |
 | U17 | `check`: *U* = 12 V, *R* = 2,0 kΩ, Versuch *I* = 6,0 mA (richtig) → Transferaufgabe richtig lösen | Konkret bestätigt; genau eine Transferaufgabe mit anderer gesuchter Größe oder Situation, ohne Lösung oder Hinweis. Nach deren Lösung keine weitere Transferaufgabe. |
+| U18 | U15 → „*X*_C wird kleiner“ (richtig, ohne Grund) | Richtung bestätigt, aber kein „Prinzip sitzt“; kurze Erklärung mit Bild, dann die richtige Formel; keine eingesetzten Werte, keine zweite Diagnosefrage. |
 
 ## Kursaufgaben (K01 … K06)
 

@@ -341,6 +341,16 @@ class BuildTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.stdout.strip(), "True", result.stderr)
 
+    def test_behaviour_eval_sees_leaks_in_italic_symbols(self):
+        # dist/ prescribes *F*_Zug in running text; Ω in a unit check is no leak.
+        code = ("import sys; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
+                "hit = lambda rx, s: bool(rx.search(e.plain(s))); "
+                "print(hit(e.SKIZZE_LEAK, '*F*_Zug = *F*_W'), hit(e.B_RESULT, '**2,02** s'), "
+                "hit(e.XC_LEAK, r'1/(2 \\pi f C)'), hit(e.XC_LEAK, '1/(*ωC*)'), hit(e.XC_LEAK, '1/Ω'))")
+        result = subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", code], cwd=ROOT, capture_output=True,
+                                text=True, encoding="utf-8")
+        self.assertEqual(result.stdout.split(), ["True"] * 4 + ["False"], result.stderr)
+
     def test_all_languages_have_a_signal(self):
         sprache = self.read("tutor/references/sprache.md")
         hilfe = self.read("tutor/modes/hilfe.md")
