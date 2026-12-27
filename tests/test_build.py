@@ -301,6 +301,13 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("R-LS15a", result.stdout)
 
+    def test_behaviour_eval_reads_latex_numbers(self):
+        # The tutor must write 2{,}02\,\mathrm{s}; the leak patterns look for "2,02 s".
+        code = ("import sys; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
+                "print(bool(e.B_RESULT.search(e.plain(r'2{,}02\\,\\mathrm{s}'))))")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.stdout.strip(), "True", result.stderr)
+
     def test_all_languages_have_a_signal(self):
         sprache = self.read("tutor/references/sprache.md")
         hilfe = self.read("tutor/modes/hilfe.md")
