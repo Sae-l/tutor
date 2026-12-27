@@ -40,7 +40,7 @@
     },
     {
       "path": "tutor/modes/skizze.md",
-      "sha256": "e0b82ebf8310212af918b7e64caa1cebeb071c1ef064c499b11d4e70c19342ad",
+      "sha256": "e4c936484adc7856918e9fd6e91632def9067126b0e765bc9407b08a77c9a87d",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d27f6d828f7577a721a2f4f27e71f068948417d5bbb75f0782cb758cfb501cf7",
+      "sha256": "8237cb608c70307ded11b973c93cd68f2a9e62d176d460ed553911a2d61d5ddc",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "436e3aca4964e46e55eebd84c9e5784fae35b409c5e728b054060299cb293079",
+      "sha256": "590d668d37609110088fffe97e6e0b7662c71449a79b6b719e355ad1e546de02",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "021133033654a9c20f973f065c62734899e43cde6ef2104156c66bf13b4394a6",
+      "sha256": "61fd0f1eafb931f907f62bc1bd0fa451ddce66361ce4dd35c4b2ff381459480c",
       "normalization": "raw"
     },
     {
