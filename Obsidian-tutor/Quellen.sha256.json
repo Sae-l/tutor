@@ -115,7 +115,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "fd21d96dac4f26ba132c07f35820b66eb2a017657b21b6e0cb814129c5338971",
+      "sha256": "175cca771ebf819d80b8f10c781980a4054e2ead3f8406f887a7e4ce931ad233",
       "normalization": "utf8-lf"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "0586144439b2c9c1140b8e806c71cb8242bb7683acf0413c2e5f1cf8ba4422ef",
+      "sha256": "92ce5845a6cc2d6245683d6f94f3d874b20b6cd527b1fc9432a9212f28ec215a",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "8237cb608c70307ded11b973c93cd68f2a9e62d176d460ed553911a2d61d5ddc",
+      "sha256": "200bba1f48a04ac5e6b456609bf2464afc6b354f18f071f4ee38dd5000c4e005",
       "normalization": "utf8-lf"
     },
     {
