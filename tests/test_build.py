@@ -59,6 +59,15 @@ class BuildTests(unittest.TestCase):
         # #110/#111/#113: claude.ai and Gemini do not render inline SVG in a reply.
         self.assertNotIn("Inline-SVG sein", self.read("tutor/modes/skizze.md"))
 
+    def test_sketch_tries_built_in_diagram_before_png(self):
+        # Since 2026 claude.ai, ChatGPT and Gemini draw diagrams inside the reply.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/modes/skizze.md", "dist/system-prompt.md",
+                    "dist/chatgpt/plugins/tutor/skills/tutor/modes/skizze.md"):
+            text = self.read(rel)
+            self.assertLess(text.index("(1) das eingebaute Diagramm"), text.index("PNG"), rel)
+            self.assertIn("keine Regler", text, rel)
+
     def test_invalid_chatgpt_adaptations_preserve_previous_outputs(self):
         self.assertEqual(self.build().returncode, 0)
         before = {p.relative_to(self.root): p.read_bytes()

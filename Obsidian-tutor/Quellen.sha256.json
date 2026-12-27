@@ -40,7 +40,7 @@
     },
     {
       "path": "tutor/modes/skizze.md",
-      "sha256": "15cad8973f506923a9184b8886b2f5b5254edf09470f8dc410477e7f66ac0fbc",
+      "sha256": "e0b82ebf8310212af918b7e64caa1cebeb071c1ef064c499b11d4e70c19342ad",
       "normalization": "utf8-lf"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "1196304c23e4afa9e6e4f8ee96977a2752c1d89f33159e12931c2e5d97c38104",
+      "sha256": "cebdcb73a36b96a3bf327fb3a413ec13509f6facd5ce282ec56987c76aa88037",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "6e5d609a634c21da0f7cdb668ebef8b69b57b8f0a1234a3e51e98c650d88f542",
+      "sha256": "f23e6fe1b28fd57dd3b0f1b609556686f1beeecd2c832a712b4ecaea31137152",
       "normalization": "utf8-lf"
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "path": "docs/CHATGPT.md",
-      "sha256": "6a02bcd573966b58c56cf284a15a92f0b6af7d6dc239a24c9f963e7762b35ddf",
+      "sha256": "fd5a368dc2a5e586019e55e123a2dc1a6245aa03f2531ba04beee515b207506b",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "cfbe717c4b4cef7ce492447a5832fec0289bd0504d83b067e5d7622bfd5a7e81",
+      "sha256": "99ae42bafca9dc8179b7c6911cd6bbe655220249bc5bf41be1eb028037902891",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "a776ac1c63d46d19709443c0f022bf403d1460635811b54ef68afff78dd6de25",
+      "sha256": "76ab1cda4cd80b98e9878966a8160a1eb52caaa02901d941e04735f9a2c9c63d",
       "normalization": "raw"
     },
     {
@@ -260,7 +260,7 @@
     },
     {
       "path": "packaging/chatgpt-overrides.json",
-      "sha256": "1ad3b98b0ccfca8b4705439cda12e14d6bf912cf561124ac8086af4fbd097e5d",
+      "sha256": "eb2ba442d837c2e2ebc270ee15a8825e2776b3f9d76e3e9695ebb05dadf3e87f",
       "normalization": "utf8-lf"
     },
     {
