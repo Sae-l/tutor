@@ -351,6 +351,16 @@ class BuildTests(unittest.TestCase):
                                 text=True, encoding="utf-8")
         self.assertEqual(result.stdout.split(), ["True"] * 4 + ["False"], result.stderr)
 
+    def test_behaviour_eval_reports_cli_errors_as_errors(self):
+        # An API error with exit code 0 must stop the run, not count as a bad tutor answer.
+        code = ("import sys, types; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
+                "e.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stderr='', "
+                "stdout='{\"is_error\": true, \"result\": \"API Error: 529\", \"session_id\": \"x\"}'); "
+                "e.chat_cli(['hilfe'], 'system')")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("RuntimeError: claude -p: API Error: 529", result.stderr)
+
     def test_all_languages_have_a_signal(self):
         sprache = self.read("tutor/references/sprache.md")
         hilfe = self.read("tutor/modes/hilfe.md")

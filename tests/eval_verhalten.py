@@ -101,10 +101,12 @@ def chat_cli(turns, system):
                 [shutil.which("claude") or "claude", "-p", "--model", MODEL, "--output-format", "json",
                  "--system-prompt-file", str(prompt), "--tools", "", "--setting-sources", "",
                  "--strict-mcp-config", "--disable-slash-commands", *session],
-                input=turn, cwd=empty, capture_output=True, text=True, encoding="utf-8")
+                input=turn, cwd=empty, capture_output=True, text=True, encoding="utf-8", timeout=600)
             if run.returncode:
                 raise RuntimeError(f"claude -p: {run.stderr or run.stdout}")
             reply = json.loads(run.stdout)
+            if reply.get("is_error"):
+                raise RuntimeError(f"claude -p: {reply.get('result')}")
             session = ["--resume", reply["session_id"]]
             replies.append(reply["result"])
     return replies

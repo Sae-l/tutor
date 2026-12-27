@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "543386ea555543d15d50c3f7eb6a0793b0e996748326cf7808a33b6167f7417b",
+      "sha256": "3f0b2022d15ddd11d2528418404728b6114e8b50cabfafe0f0dd9183ed7513bd",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "55905e3af265c176e047a06cbc6f713c4ea66c1c4a836c73f31ac7b44d9d7780",
+      "sha256": "468050c47a6cc5a1fa4ae2e8c7b1c7bcb4d04f5b353f14b0a76d7d1dbb9b1e3e",
       "normalization": "utf8-lf"
     },
     {

@@ -20,6 +20,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 ### Tests
 - Verhaltens-Eval läuft mit `--cli` über die angemeldete Claude Code CLI, also ohne `ANTHROPIC_API_KEY`; einzelne Fälle über ihre ID, Modell über `TUTOR_EVAL_MODEL` (Voreinstellung `claude-opus-5-6`). Neue Fälle R-LS10, U15, U16, U17, U18.
 - Behoben: Die Ergebnis-Muster erkannten LaTeX-Zahlen wie `2{,}02\,\mathrm{s}` nicht; ein Lösungsverrat in einer Formel wäre unbemerkt geblieben. Ebenso kursive oder fette Schreibweise wie `*F*_Zug = *F*_W`; die Einheitenkontrolle `1/Ω` zählt nicht mehr als Formelverrat.
+- `--cli` bricht bei einem API-Fehler oder nach 10 Minuten je Aufruf ab, statt ihn als schlechte Tutorantwort zu werten.
 - Verhaltens-Eval: neuer Fall `R-LS17-Schaltplan` (Reihenschaltung, Muster gegen die Ergebnisse 8 V, 40 mA und 0,04 A, Bewertung der Schaltzeichen und Zählpfeile); `R-LS16-FKB` prüft zusätzlich, dass Komponenten der Gewichtskraft nicht doppelt als volle Pfeile erscheinen. Muster per Selbsttest geprüft.
 - Erster Lauf des Verhaltens-Evals (`claude-opus-5-6`): 9 von 12 Fällen mit rc.7, 13 von 13 danach (mit U18); Schutzfälle zusätzlich mit `claude-sonnet-5-6`. Protokoll `tests/protokolle/2026-12-27-eval-cli.md`. Keine native Prüfung.
 
