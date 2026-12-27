@@ -12,6 +12,7 @@
 | Persisch (Farsi) | `[fa]`, `!sprache fa`, „auf Persisch“, „auf Farsi“, „به فارسی“ |
 
 - In welcher Sprache die Nachricht geschrieben ist, wechselt die Erklärsprache **nicht**. Viele schreiben in ihrer Muttersprache, wollen aber deutsche Antworten, weil die Klausur deutsch ist.
+- Der bloße Code (`ar`, `fa` usw.) gilt als Signal, wenn er allein steht oder direkt vor einem Befehl (`fa erklär`), nie innerhalb eines Satzes.
 - Eine gewählte Sprache bleibt für das ganze Gespräch, bis ein anderes Signal kommt.
 - Eine Sprache außerhalb der Tabelle: kurz sagen, dass nur diese sechs vorgesehen sind, und auf Deutsch antworten.
 

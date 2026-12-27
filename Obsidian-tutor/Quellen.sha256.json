@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "tutor/modes/check.md",
-      "sha256": "3bd5c830d2c2cbd57834ac376b65e38e35bdddfdb35ea30b60d595d7da9c4527",
+      "sha256": "6305e7436dee9da127f0c57ba79779990d058c7a75a289dbb3c1bbc052e034ee",
       "normalization": "utf8-lf"
     },
     {
@@ -15,7 +15,7 @@
     },
     {
       "path": "tutor/modes/hilfe.md",
-      "sha256": "3617d68c9926c2f523c977191484e4aa397ddf1fbd1aa38f1b5f0e649279ec26",
+      "sha256": "8cd1eb2709083d58e64825382eefdff6222b0fc4b1aca41a54883278f8ee32e5",
       "normalization": "utf8-lf"
     },
     {
@@ -40,12 +40,12 @@
     },
     {
       "path": "tutor/modes/skizze.md",
-      "sha256": "15cad8973f506923a9184b8886b2f5b5254edf09470f8dc410477e7f66ac0fbc",
+      "sha256": "e4c936484adc7856918e9fd6e91632def9067126b0e765bc9407b08a77c9a87d",
       "normalization": "utf8-lf"
     },
     {
       "path": "tutor/modes/thema.md",
-      "sha256": "4afd946968573fe53e47631d5600811d821dafd47969ad2860e4e70f63e52054",
+      "sha256": "51a00d3a3f86ebe14bd59f0cf266ac4aa4b21467081871309149e15f9ebcff2a",
       "normalization": "utf8-lf"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "path": "tutor/references/antwortvorlage.md",
-      "sha256": "94d680431a2dfd4114e5009fbcdb94680cdbbf69d1d434a3a79fdbe3fea75287",
+      "sha256": "fa28c3dd62649c99de8450f4d1d7b603e2dfe6257017496a313126886ae374f3",
       "normalization": "utf8-lf"
     },
     {
@@ -75,17 +75,17 @@
     },
     {
       "path": "tutor/references/sprache.md",
-      "sha256": "a0ea4a09fb33129174e891223195321b6f59b7ee89e73ceab3f25d1af0c506fe",
+      "sha256": "62470f52f1cddfe9b65afa9730e5ded65602978dd15b570690826fffa515ce9d",
       "normalization": "utf8-lf"
     },
     {
       "path": "tutor/SKILL.md",
-      "sha256": "066841b096f45e5f062f492d0b08d800f529da11cc7711fb298281d0560da0fa",
+      "sha256": "922f8d9ce19213f02d7a2cbc81813c8064fffd6344a7b037a0ca17dd7d489180",
       "normalization": "utf8-lf"
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "1196304c23e4afa9e6e4f8ee96977a2752c1d89f33159e12931c2e5d97c38104",
+      "sha256": "a302b7ae9338f259a9616859ba05d59b33c2cae9abe59c1e4bb92cb086505dc2",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "28d9135a9f5cf85bc3f59ed551caa02817ed35c7fbac08a62f57ecf777e31729",
+      "sha256": "522dc66243de9ef0af356c295db3211cdce2925d9bc01808adea253e1615e61a",
       "normalization": "utf8-lf"
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "fd21d96dac4f26ba132c07f35820b66eb2a017657b21b6e0cb814129c5338971",
+      "sha256": "175cca771ebf819d80b8f10c781980a4054e2ead3f8406f887a7e4ce931ad233",
       "normalization": "utf8-lf"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "e9a4fdd77364c2edd4b06fb297180e9ffc79beacbc6b4c7fad8949ba8e3cfe64",
+      "sha256": "92ce5845a6cc2d6245683d6f94f3d874b20b6cd527b1fc9432a9212f28ec215a",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c9c3436b0fb199a84992741b824ea2013998823dd65b42e3cb4cbba178febf18",
+      "sha256": "200bba1f48a04ac5e6b456609bf2464afc6b354f18f071f4ee38dd5000c4e005",
       "normalization": "utf8-lf"
     },
     {
@@ -165,7 +165,7 @@
     },
     {
       "path": "docs/CHATGPT.md",
-      "sha256": "6a02bcd573966b58c56cf284a15a92f0b6af7d6dc239a24c9f963e7762b35ddf",
+      "sha256": "fd5a368dc2a5e586019e55e123a2dc1a6245aa03f2531ba04beee515b207506b",
       "normalization": "utf8-lf"
     },
     {
@@ -190,17 +190,17 @@
     },
     {
       "path": "dist/kern.md",
-      "sha256": "f8ecb34d31e91d55af64d6544c6711909f7fe8a2e8d4aa8e993c3701aa7a0419",
+      "sha256": "7f169b60e83880ca2df903573b323df31ff2436b9875996e33f17b86b7b819e9",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "cfbe717c4b4cef7ce492447a5832fec0289bd0504d83b067e5d7622bfd5a7e81",
+      "sha256": "590d668d37609110088fffe97e6e0b7662c71449a79b6b719e355ad1e546de02",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "a776ac1c63d46d19709443c0f022bf403d1460635811b54ef68afff78dd6de25",
+      "sha256": "61fd0f1eafb931f907f62bc1bd0fa451ddce66361ce4dd35c4b2ff381459480c",
       "normalization": "raw"
     },
     {
@@ -260,12 +260,17 @@
     },
     {
       "path": "packaging/chatgpt-overrides.json",
-      "sha256": "1ad3b98b0ccfca8b4705439cda12e14d6bf912cf561124ac8086af4fbd097e5d",
+      "sha256": "eb2ba442d837c2e2ebc270ee15a8825e2776b3f9d76e3e9695ebb05dadf3e87f",
       "normalization": "utf8-lf"
     },
     {
       "path": "tests/protokolle/2026-10-30-chatgpt-reparatur.md",
       "sha256": "7ea21ad868720654e3c679188326e273037c50c4b501f386f0c204270f2379dd",
+      "normalization": "utf8-lf"
+    },
+    {
+      "path": "tutor/references/skizzen-arten.md",
+      "sha256": "32031fdc8b0aa510e204387bfd3c35b6bc8c858cef0641fae222cf747c640dd9",
       "normalization": "utf8-lf"
     }
   ],

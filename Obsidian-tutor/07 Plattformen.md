@@ -1,7 +1,7 @@
 ---
 title: Claude, ChatGPT und Gemini
 tags: [tutor, kompatibilitaet]
-updated: 2026-11-14
+updated: 2026-12-27
 status: abnahme-offen
 ---
 
@@ -85,6 +85,16 @@ Anweisungen und Dateiquellen beschreibt die [offizielle Google-Anleitung](https:
 | Kontextgrenzen und Speicher | Getrennte Gespräche und Wiederholung; keine unbegrenzte Persistenz annehmen. |
 
 Anleitungen erneut geprüft am 2026-10-16; am 2026-10-20 nach `docs/planung/2026-10-20-plattform-anforderungen.md` angeglichen: Gemini-Skill mit `tutor-skill.zip` als Hauptweg, Gem auslaufend. Zur Vault-Erstellung wurde Tutor auf keiner Plattform im Benutzerkonto ausgeführt. Historie und geplante Architektur: [[19 Entscheidungen und Gesprächskontext]].
+
+## Sichtbare Skizzen: Plattformstand 27.12.2026
+
+Dokumentenlage, kein nativer Test. Ob ein Skill das eingebaute Diagramm auslösen darf, sagt keine der drei Quellen ausdrücklich; das prüft R-LS13.
+
+| Plattform | Aktuelle Modelle | Eingebautes Diagramm im Chat | Grenze |
+|---|---|---|---|
+| Claude | Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 | [Web und Desktop](https://support.claude.com/en/articles/13979539-use-custom-visuals-in-chat-and-cowork) | nicht in den Apps für iOS und Android; dort PNG aus Code |
+| ChatGPT | [GPT-6.3 Astra](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) seit 11.12.2026, daneben GPT-6 Sol und Luna | [seit 7.10.2026 auf Web und in aktuellen Apps](https://www.techrepublic.com/article/news-gpt-6-intelligent-ui-charts-forms/), auch über [Visualize](https://learn.chatgpt.com/docs/visualizations) | nicht bei Denkaufwand „Pro“; eingebettete eigene Bilder laut [Nutzerbericht](https://community.openai.com/t/user-uploaded-images-no-longer-render-inline-including-in-previously-working-chatgpt-responses/1429669) seit Dezember teils unsichtbar |
+| Gemini | Gemini 4 Carbon, Neon, Helium (November/Dezember 2026) | [seit April 2026](https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/), laut Google Modell „Pro“ im Web und „help me visualize“ | neigt zu interaktiven Apps mit erfundenen Werten (Protokoll 2026-11-13, Fall E); Skill-Upload [nur im Web](https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DAndroid) |
 
 ## ChatGPT-Korrekturstand vom 30.10.2026
 

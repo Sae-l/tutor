@@ -3,7 +3,7 @@
 Ziel: Einen Begriff, ein Gesetz oder einen Satz verstehen, ohne Rechenaufgabe. Wird auch bei Beweisen gewählt. Zusätzlich zeigen, wie das Thema beim Lösen von Aufgaben hilft.
 
 ## Abschnitte (Nummern aus der Antwortvorlage)
-4, 5*, 6 als „✏️ Erklärung“, 11, 12, 🧩 Verständnisfrage, 17*, 18, 19.
+4, 5*, 6 als „✏️ Erklärung“, 11, 12, 17*, 🧩 Verständnisfrage, 18, 19.
 
 ## Regeln
 - **🛠 So hilft es beim Lösen:** nach der Erklärung 2–4 Zeilen: an welchen Signalen in einer Aufgabe man erkennt, dass dieses Thema gebraucht wird, und welcher erste Schritt dann folgt. Kein vollständig gelöstes Beispiel.

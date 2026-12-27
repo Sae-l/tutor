@@ -22,7 +22,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 | `!voll` | anschaulich und mathematisch, mit vorgerechnetem Beispiel einer anderen Aufgabe, ohne Lösung der Originalaufgabe |
 | `!thema` | Begriff oder Gesetz verstehen und wie es beim Lösen hilft |
 | `!tipp` | Leitfragen; Lösung zurückgehalten |
-| `!check` | nur die erste fehlerhafte Stelle korrigieren |
+| `!check` | ersten Fehler korrigieren, bei Konzeptfehler erst fragen |
 | `!skizze` | Skizze, Diagramm oder Graph erstellen bzw. beschreiben |
 | `!kurz` | Klausur-Lösung plus eine Anmerkung |
 | `!mittel` | Erklärung mittlerer Tiefe mit vollständiger Lösung, ohne Übungen |

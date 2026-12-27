@@ -24,7 +24,7 @@ Regeln für Skizzen außer dem Freikörperbild (das steht im Modus Skizze). Nur 
 ## Schaltplan
 - **Symbole nach DIN EN 60617:** Widerstand als Rechteck (kein Zickzack, das ist US-Norm); ideale Spannungsquelle als Kreis, durch den die Leitung läuft; ideale Stromquelle als Kreis mit Strich quer zur Leitung; Batterie: langer dünner Strich = Pluspol; Kondensator zwei parallele Striche; Messgeräte als Kreis mit A oder V.
 - **Leitungen:** nur waagerecht und senkrecht. Verbundener Knoten mit Punkt; Kreuzung ohne Punkt ist keine Verbindung.
-- **Zählpfeile:** jede gegebene oder gesuchte Spannung und jeden Strom als benannten Pfeil. Am Verbraucher Verbraucher-Zählpfeilsystem (*U* und *I* gleich gerichtet), an der Quelle meist Erzeuger-Zählpfeilsystem; das gewählte System in einem Satz nennen. Richtung unbekannter Größen frei wählen; negatives Ergebnis = Gegenrichtung.
+- **Zählpfeile:** die Spannung an jeder Quelle und jedem Bauteil und den Strom in jedem Zweig als benannten Pfeil, auch wenn sie weder gegeben noch gesucht sind; dann ohne Wert. Am Verbraucher Verbraucher-Zählpfeilsystem (*U* und *I* gleich gerichtet), an der Quelle meist Erzeuger-Zählpfeilsystem; das gewählte System in einem Satz nennen. Richtung unbekannter Größen frei wählen; negatives Ergebnis = Gegenrichtung.
 - **Bezeichnung:** *R*₁, *U*₁, *I*₁; Knoten mit Buchstaben, Maschen mit Umlaufpfeil.
 - **Prüfen:** Amperemeter in Reihe, Voltmeter parallel; jeder Zählpfeil benannt; keine offenen Leitungsenden außer Klemmen.
 

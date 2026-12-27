@@ -59,6 +59,39 @@ class BuildTests(unittest.TestCase):
         # #110/#111/#113: claude.ai and Gemini do not render inline SVG in a reply.
         self.assertNotIn("Inline-SVG sein", self.read("tutor/modes/skizze.md"))
 
+    def test_sketch_tries_built_in_diagram_before_png(self):
+        # Since 2026 claude.ai, ChatGPT and Gemini draw diagrams inside the reply.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/modes/skizze.md", "dist/system-prompt.md",
+                    "dist/chatgpt/plugins/tutor/skills/tutor/modes/skizze.md"):
+            text = self.read(rel)
+            self.assertLess(text.index("(1) das eingebaute Diagramm"), text.index("PNG"), rel)
+            self.assertIn("keine Regler", text, rel)
+
+    def test_no_urdu_triggers_left(self):
+        # rc.4 replaced Urdu by Persian; these letters exist only in Urdu.
+        for path in (ROOT / "tutor").rglob("*.md"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), "[ٹڈڑںےہھ]", path.name)
+        router = self.read("tutor/SKILL.md")
+        self.assertIn("توضیح بده", router)
+        self.assertIn("کمک", router)
+
+    def test_check_asks_before_correcting_a_concept(self):
+        text = self.read("tutor/modes/check.md")
+        self.assertIn("Diagnosefrage", text)
+        self.assertIn("weiß nicht", text)
+        self.assertIn("Transferaufgabe", text)
+
+    def test_check_and_question_order_match_across_files(self):
+        # The Gem and the ChatGPT project see only the core, so its table row must carry the check rule.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/SKILL.md", "dist/kern.md"):
+            row = next(line for line in self.read(rel).splitlines() if line.startswith("| `!check`"))
+            self.assertIn("Konzeptfehler", row, rel)
+        self.assertNotIn("Danach normal weiter", self.read("tutor/references/antwortvorlage.md"))
+        # Template section 18: the question stands directly before the next step.
+        self.assertIn("17*, 🧩 Verständnisfrage, 18", self.read("tutor/modes/thema.md"))
+
     def test_invalid_chatgpt_adaptations_preserve_previous_outputs(self):
         self.assertEqual(self.build().returncode, 0)
         before = {p.relative_to(self.root): p.read_bytes()
@@ -300,6 +333,13 @@ class BuildTests(unittest.TestCase):
                                 capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("R-LS15a", result.stdout)
+
+    def test_behaviour_eval_reads_latex_numbers(self):
+        # The tutor must write 2{,}02\,\mathrm{s}; the leak patterns look for "2,02 s".
+        code = ("import sys; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
+                "print(bool(e.B_RESULT.search(e.plain(r'2{,}02\\,\\mathrm{s}'))))")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.stdout.strip(), "True", result.stderr)
 
     def test_all_languages_have_a_signal(self):
         sprache = self.read("tutor/references/sprache.md")
