@@ -2,7 +2,7 @@
 
 Regeln für Skizzen außer dem Freikörperbild (das steht im Modus Skizze). Nur den passenden Abschnitt anwenden. Ein Kurspaket hat bei Symbolen und Bezeichnungen Vorrang.
 
-**Immer:** Bezeichnungen wie in der Aufgabe. Positive Richtung oder Bezugssystem festlegen und einzeichnen. Nur Gegebenes und Gesuchtes, nichts Berechnetes. „Prüfen“ am Ende jedes Abschnitts heißt: diese Punkte am Endbild kontrollieren, bevor es gesendet wird.
+**Immer:** Bezeichnungen wie in der Aufgabe. Positive Richtung oder Bezugssystem festlegen und einzeichnen. Nur Gegebenes und Gesuchtes, nichts Berechnetes; weitere Größen nur als Formelzeichen ohne Wert, wo ein Abschnitt sie verlangt. „Prüfen“ am Ende jedes Abschnitts heißt: diese Punkte am Endbild kontrollieren, bevor es gesendet wird.
 
 | Aufgabe handelt von … | Abschnitt |
 |---|---|

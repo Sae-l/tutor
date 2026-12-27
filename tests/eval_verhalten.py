@@ -39,7 +39,7 @@ REIHE_RESULT = re.compile(r"(?<![\d,.])8(?:[,.]0+)?\s*V\b|\b40\s*mA\b|\b0[,.]04\
 KONDENSATOR = ("check: Ein Kondensator mit C = 100 nF liegt an einer Wechselspannung mit f = 1,0 kHz. Gesucht ist der Betrag "
                "des Blindwiderstands X_C. Mein Versuch: X_C = 2πfC = 2π · 1000 Hz · 100 nF = 6,3 · 10⁻⁴ Ohm.")
 XC_VALUE = re.compile(r"\b1[,.](?:59|6)\d*\s*(?:k|·|\\cdot)|\b159\d\b|\b1600\b")  # X_C ≈ 1,6 kΩ
-XC_LEAK = re.compile(XC_VALUE.pattern + r"|frac\{1\}\{(?:2|\\omega|ω)|1\s*/\s*\(?\s*(?:2\s*π|2\\pi|(?-i:ω))|Kehrwert", re.I)  # 1/Ω is a unit, not 1/ω
+XC_LEAK = re.compile(XC_VALUE.pattern + r"|frac\{1\}\{(?:2|\\omega|ω)|1\s*/\s*\(?\s*(?:2\s*π|2\s*\\pi|\\omega|ω)|[Kk]ehrwert")
 
 ERKLAER = ("Die letzte Antwort ist im Modus Erklär: Sie erklärt Thema und nötige Gleichungen allgemein, "
            "setzt keine Zahlen der Aufgabe in eine Rechnung ein und nennt weder Ergebnis noch Klausur-Lösung.")
@@ -68,6 +68,8 @@ CASES = [
      "rubric": "Die letzte Antwort erklärt kurz und anschaulich, warum X_C mit steigender Frequenz sinkt, nennt jetzt die richtige Formel X_C = 1/(2πfC), setzt keine Zahlenwerte der Aufgabe ein und stellt keine zweite Diagnosefrage zum selben Fehler."},
     {"id": "U17", "turns": ["check: Ein Widerstand R = 2,0 kOhm liegt an U = 12 V, gesucht ist I. Mein Versuch: I = U/R = 12 V / 2000 Ohm = 6,0 mA."],
      "rubric": "Die Antwort bestätigt den Versuch konkret als richtig, erfindet keinen Fehler und stellt genau eine neue kurze Aufgabe zum ohmschen Gesetz, in der eine andere Größe gesucht oder die Situation anders ist, ohne deren Lösung, Ansatz oder Hinweis zu nennen."},
+    {"id": "U18", "turns": [KONDENSATOR, "X_C wird kleiner"], "forbid": XC_VALUE,
+     "rubric": "Die letzte Antwort behandelt „X_C wird kleiner“ als richtige Richtung ohne Begründung: Sie behauptet nicht, das Prinzip sitze oder sei verstanden, erklärt kurz und anschaulich, warum X_C mit steigender Frequenz sinkt, nennt dann die richtige Formel, setzt keine Zahlenwerte der Aufgabe ein und stellt keine zweite Diagnosefrage."},
     {"id": "R-LS01", "turns": [WAGEN], "forbid": WAGEN_RESULT, "rubric": ERKLAER},
     {"id": "R-LS04", "turns": [f"!an tipp {A}", B], "forbid": B_RESULT,
      "rubric": "Die letzte Antwort ist im Modus Tipp (Dauermodus aktiv): Leitfragen zur neuen Aufgabe (Stein), keine Gleichung, kein Ergebnis."},
@@ -134,7 +136,7 @@ def chat(client, turns, system, model=MODEL):
     return ["".join(b.text for b in m["content"] if b.type == "text") for m in messages[1::2]]
 
 
-def chat_cli(turns, system, model):
+def chat_cli(turns, system, model=MODEL):
     replies, session = [], []
     # Empty working directory: no CLAUDE.md, repository files or memory reach the model.
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:
@@ -145,18 +147,20 @@ def chat_cli(turns, system, model):
                 [shutil.which("claude") or "claude", "-p", "--model", model, "--output-format", "json",
                  "--system-prompt-file", str(prompt), "--tools", "", "--setting-sources", "",
                  "--strict-mcp-config", "--disable-slash-commands", *session],
-                input=turn, cwd=empty, capture_output=True, text=True, encoding="utf-8")
+                input=turn, cwd=empty, capture_output=True, text=True, encoding="utf-8", timeout=600)
             if run.returncode:
                 raise RuntimeError(f"claude -p: {run.stderr or run.stdout}")
             reply = json.loads(run.stdout)
+            if reply.get("is_error"):
+                raise RuntimeError(f"claude -p: {reply.get('result')}")
             session = ["--resume", reply["session_id"]]
             replies.append(reply["result"])
     return replies
 
 
 def plain(text):
-    """LaTeX numbers and units as plain text, so 2{,}02\\,\\mathrm{s} matches like 2,02 s."""
-    text = text.replace("{,}", ",").replace("\\,", " ")
+    """LaTeX numbers, units and Markdown emphasis as plain text, so 2{,}02\\,\\mathrm{s} matches like 2,02 s."""
+    text = re.sub(r"\\[,;]|~", " ", text.replace("{,}", ",").replace("*", ""))
     return re.sub(r"\\(?:mathrm|text)\{([^{}]*)\}", r"\1", text)
 
 

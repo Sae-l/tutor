@@ -1,6 +1,6 @@
 name: Verhaltens-Eval
 
-# Manual only: every run calls the paid Claude API (under 1 USD per run).
+# Manual only: every run calls the paid Claude API (31 cases, cost not measured).
 on:
   workflow_dispatch:
 
