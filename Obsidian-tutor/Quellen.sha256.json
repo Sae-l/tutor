@@ -125,7 +125,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "e9a4fdd77364c2edd4b06fb297180e9ffc79beacbc6b4c7fad8949ba8e3cfe64",
+      "sha256": "0586144439b2c9c1140b8e806c71cb8242bb7683acf0413c2e5f1cf8ba4422ef",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "c9c3436b0fb199a84992741b824ea2013998823dd65b42e3cb4cbba178febf18",
+      "sha256": "eba375d6cb21f672ef35dee51ec965a0fd6c5d9970d09631000058d130388836",
       "normalization": "utf8-lf"
     },
     {

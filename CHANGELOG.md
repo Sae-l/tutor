@@ -4,7 +4,17 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ## [Unveröffentlicht]
 
+### Geändert
+- `skizze` versucht zuerst das eingebaute Diagramm der Oberfläche (Claude Web/Desktop, ChatGPT seit GPT-6, Gemini im Chat), dann ein PNG aus Code, dann Artifact oder Canvas; auf jedem Weg statisch, ohne Regler und ohne erfundene Werte. ChatGPT-Anpassung entsprechend: PNG vom Python-Werkzeug anzeigen lassen, `sandbox:`-Einbettung allein gilt nicht mehr als sichtbar. Quellen und Datum: Vault-Notiz 07. Nicht nativ geprüft (R-LS13).
+- `check`: Bei einem konzeptionellen Fehler zuerst genau eine Diagnosefrage, die Korrektur nach der Antwort oder nach „weiß nicht“; Rechen-, Einheiten- und Vorzeichenfehler werden wie bisher sofort lokal korrigiert. Nach einem vollständig richtigen Versuch genau eine Transferaufgabe. Fälle U15…U17, M05 und G23 angepasst. Nicht nativ geprüft.
+- Bloße Sprachcodes (`fa erklär`, `ar`) gelten als Sprachsignal (offene Entscheidung aus dem Protokoll vom 2026-10-28).
+
+### Behoben
+- Auslöser in `tutor/SKILL.md` waren seit rc.4 noch Urdu statt Persisch (`erklär`, `hilfe`, Beschreibung).
+
 ### Tests
+- Verhaltens-Eval läuft mit `--cli` über die angemeldete Claude Code CLI, also ohne `ANTHROPIC_API_KEY`; einzelne Fälle über ihre ID, Modell über `TUTOR_EVAL_MODEL` (Voreinstellung `claude-opus-5-6`). Neue Fälle R-LS10, U15, U16, U17.
+- Behoben: Die Ergebnis-Muster erkannten LaTeX-Zahlen wie `2{,}02\,\mathrm{s}` nicht; ein Lösungsverrat in einer Formel wäre unbemerkt geblieben.
 - Verhaltens-Eval: neuer Fall `R-LS17-Schaltplan` (Reihenschaltung, Muster gegen die Ergebnisse 8 V, 40 mA und 0,04 A, Bewertung der Schaltzeichen und Zählpfeile); `R-LS16-FKB` prüft zusätzlich, dass Komponenten der Gewichtskraft nicht doppelt als volle Pfeile erscheinen. Muster per Selbsttest geprüft; der Eval selbst ist noch nie gelaufen (Secret `ANTHROPIC_API_KEY` fehlt).
 
 ## [0.3.0-rc.7] – 2026-11-14
