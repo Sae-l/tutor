@@ -351,6 +351,14 @@ class BuildTests(unittest.TestCase):
                                 text=True, encoding="utf-8")
         self.assertEqual(result.stdout.split(), ["True"] * 4 + ["False"], result.stderr)
 
+    def test_behaviour_eval_result_patterns_ignore_given_values(self):
+        code = ("import sys; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
+                "hit = lambda rx, s: bool(rx.search(e.plain(s))); "
+                "print(hit(e.A_RESULT, r's = 25\\,\\mathrm{m}'), hit(e.WAGEN_RESULT, r'22\\,\\mathrm{m}'), "
+                "hit(e.A_RESULT, '25 m/s, 125 m'), hit(e.WAGEN_RESULT, '10 m/s, 10 Minuten'))")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.stdout.split(), ["True", "True", "False", "False"], result.stderr)
+
     def test_behaviour_eval_reports_cli_errors_as_errors(self):
         # An API error with exit code 0 must stop the run, not count as a bad tutor answer.
         code = ("import sys, types; sys.path.insert(0, 'tests'); import eval_verhalten as e; "

@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "tutor/modes/check.md",
-      "sha256": "d3d4347a1da22ae12fee4fcf02b9600ff3d74c8516aa3ed936e1ca3b9e12eb0a",
+      "sha256": "bb32fd31e29447ed07dee8014a2d0058fbaf8fa43c92393e062c0316cf8959db",
       "normalization": "utf8-lf"
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "path": "tutor/modes/kurz.md",
-      "sha256": "974b291edd36ba0101f48e642c520398a0b058c862d42f2001aa7ba18cb5463e",
+      "sha256": "48e25124257f9c66531ea905565de28db082dbacaf45ebc7e8e3401c524e414a",
       "normalization": "utf8-lf"
     },
     {
@@ -60,12 +60,12 @@
     },
     {
       "path": "tutor/references/antwortvorlage.md",
-      "sha256": "fa28c3dd62649c99de8450f4d1d7b603e2dfe6257017496a313126886ae374f3",
+      "sha256": "70d50c06a37b64ab1d439080a1b2ee3025a9d1c80989e97dd54bbadd0925d2f6",
       "normalization": "utf8-lf"
     },
     {
       "path": "tutor/references/didaktik.md",
-      "sha256": "ca8266fcfe72e22d710ea36b0b6f89d063b80bd2126709f3e395ca10c0db3a6b",
+      "sha256": "f808d1c8f3d3c008339ffb46d963a7ccf240299b0feeafb0d88c6715c9bb1ed5",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "3f0b2022d15ddd11d2528418404728b6114e8b50cabfafe0f0dd9183ed7513bd",
+      "sha256": "781932f436c263cc2f24f6b2acfdeff7089dd2da657238cdd329eec3a31a4e6c",
       "normalization": "utf8-lf"
     },
     {
@@ -125,7 +125,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "30043aceaf419ed7cc4d059f10e9702bd880bdb67121174578e6f702e99b76aa",
+      "sha256": "a346dba6bd2e0b5eb51d2dd49378c517db646fdc6393354f613c051d186bd8b6",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "468050c47a6cc5a1fa4ae2e8c7b1c7bcb4d04f5b353f14b0a76d7d1dbb9b1e3e",
+      "sha256": "38c1c1da1be4311a5c6e7deeb914af9536e30ed66214ff3c1610bd801043be0a",
       "normalization": "utf8-lf"
     },
     {
@@ -170,7 +170,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "473e49915954a61346ad801638aeb133c05e1fdab2d46934c8a6dd3d85c90d8c",
+      "sha256": "eb9af866ed09ff17aea10e312d3f3874e7adb0cdf781fad3811fda1cb7837f8e",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "403b8948c94135b37a8bfd1c9f869529ca2f5f92a303978db8c0eb2402d8ad2a",
+      "sha256": "81f623929526cef94b5b59601541cfd9a8936032fb9d12fed6fa4af0ddfca967",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "f459ce229d66d0997ecd51c2a6c2c240adb0e18460e1424e1a14a079b1d6e1dd",
+      "sha256": "554557d8b1ee9184de5901461e897ceb278dabf67fdc494258cfa9eeed07be30",
       "normalization": "raw"
     },
     {
@@ -221,36 +221,36 @@
     {
       "path": "site/index.template.html",
       "normalization": "utf8-lf",
-      "sha256": "6ac0df1352a11972c1ffad404cb971daba6bd6075ee0fbf9fcbd71061b4feebc"
+      "sha256": "9a0cfa5c81aa6957dedcc2c5df9e3dc340dd4041b1db5532c7a67424f0d0e8d5"
     },
     {
       "path": "site/i18n/de.json",
       "normalization": "utf8-lf",
-      "sha256": "ab2bb003d21a0a4837dca15cd9a99e5b47a3aaae540d319a16de41f0d5c6790f"
+      "sha256": "c5a427afdf276c3b528f3c11065837e4ee6315a9f3ec28a8c81a3b215f1e5244"
     },
     {
       "path": "site/i18n/en.json",
-      "sha256": "ab541dbf266be9af3733cf298ccae837ff3b16c66b0e17ab3234f96e6d596ff3",
+      "sha256": "57458c510ad4afc9d2e1efdf259dfd06a59bc80b17a8d0bec572b8f17bec6e6d",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/tr.json",
-      "sha256": "6256a628f93bb0547b1c0dcd8c6af5ac6537ddeeda9b6cb46dfd2806704956e3",
+      "sha256": "42d3256e278703fd3ce422dd09d21779071b6af22652482742d62b3c0ad9d88c",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/fr.json",
-      "sha256": "e4271945bacbdd095f0988e44b021f245ad9025533b7d82ed576729f2a3983f0",
+      "sha256": "f47689ddc5768eaca202a17cc97939c8e992f731459d98b3653e2e04c5517de2",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/ar.json",
-      "sha256": "998a41a3139c79a74482c939a68a8802057e445f98c37ce5391842f278b3e19e",
+      "sha256": "52b7f054907936e87b8c139b3e80ad404340b439d33f5865f437c471ab612278",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/fa.json",
-      "sha256": "c3eb337cf2352fb9316bf1d277e1d6366919f7367caad2cf51f4202b6ab145af",
+      "sha256": "b9fb79754c24919226edb6f9b046a03fc968c0bf6c557adab403867968db56ef",
       "normalization": "utf8-lf"
     },
     {

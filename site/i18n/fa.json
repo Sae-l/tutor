@@ -114,7 +114,7 @@
   "modi.11": "<code>voll</code><span>با مثال حل‌شدهٔ یک مسئلهٔ دیگر</span>",
   "modi.12": "<code>thema</code><span>فهمیدن یک مفهوم یا قانون و اینکه چطور در حل کمک می‌کند</span>",
   "modi.13": "<code>tipp</code><span>پرسش‌های راهنما، راه‌حل پنهان</span>",
-  "modi.14": "<code>check</code><span>فقط اولین جای نادرست را اصلاح می‌کند</span>",
+  "modi.14": "<code>check</code><span>اولین اشتباه را پیدا می‌کند و فقط همان‌جا کمک می‌کند</span>",
   "modi.15": "<code>skizze</code><span>طرح، نمودار یا گراف</span>",
   "modi.16": "حل",
   "modi.17": "<code>kurz</code><span>راه‌حل امتحانی به‌همراه یک نکته</span>",
