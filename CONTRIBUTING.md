@@ -65,6 +65,8 @@ Erst eine Vorabversion (`v0.x.0-rc.N`), eine stabile Version erst, wenn das Rele
 
    Der Tagger des annotierten Tags muss die noreply-Adresse des Maintainers tragen, sonst lehnt GitHub den Push ab („push declined due to email privacy restrictions“, so bei rc.7 geschehen). Ohne passende globale Git-Konfiguration: `git -c user.name="Saeed A." -c user.email="264885939+Sae-l@users.noreply.github.com" tag -a …`.
 
+   Der Downloadlink der Website zeigt ab dem Merge der Versionsänderung auf die neue Version und liefert 404, bis das Release mit allen fünf Anhängen veröffentlicht ist (so bei rc.8). Deshalb Anhänge und Notizen vor dem Merge bereitlegen und direkt danach veröffentlichen. Claude-Code-Cloud-Sitzungen dürfen keine Releases anlegen; dann im Browser unter „Releases“ → „Draft a new release“: Notizen als Rohtext einfügen, Upload aller Dateien abwarten, „Publish release“. Danach die Anhänge herunterladen und mit `sha256sum -c SHA256SUMS.txt` prüfen.
+
 Nur tatsächlich geprüfte Plattformen als geprüft aufführen.
 
 ## Offizielle Verzeichnisse
