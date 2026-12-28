@@ -19,13 +19,14 @@ python -B -m unittest discover -s tests -v
 ```
 
 1. Verhalten nur in `tutor/` ändern. `dist/` wird erzeugt und nie von Hand bearbeitet.
-2. Gehört eine Regel in den Kern (für Plattformen mit kurzem Anweisungsfeld), sie in `tutor/SKILL.md` innerhalb von `<!-- kern -->` … `<!-- /kern -->` schreiben; der Build bricht ab, wenn `dist/kern.md` über 4000 Zeichen kommt.
+2. Gehört eine Regel in den Kern (für Plattformen mit kurzem Anweisungsfeld), sie in `tutor/SKILL.md` innerhalb von `<!-- kern -->` … `<!-- /kern -->` schreiben; der Build bricht ab, wenn `dist/kern.md` über 5000 Zeichen kommt.
 3. `python build.py`, Tests ausführen, `tutor/` und `dist/` gemeinsam committen. Der Build ersetzt das gesamte erzeugte `dist/`; dort keine eigenen Dateien ablegen. Paketidentität und -version stehen in `packaging/chatgpt-plugin.json`.
 4. README, `CLAUDE.md` und `CHANGELOG.md` nachführen.
 5. Änderungen über einen Branch und Pull Request nach `main`; die CI muss grün sein.
-6. Betroffene Akzeptanzfälle nach der Wiederholungsregel in `tests/akzeptanz.md` erneut prüfen und protokollieren.
+6. Verhalten vorab messen: `python tests/eval_verhalten.py` (ChatGPT-Fassung) und `python tests/eval_skill.py` (geladener Skill für Claude und Gemini, Zeichenwerkzeuge als Attrappen). Beide brauchen die angemeldete Claude Code CLI und verbrauchen das Kontingent des Abos.
+7. Betroffene Akzeptanzfälle nach der Wiederholungsregel in `tests/akzeptanz.md` erneut prüfen und protokollieren.
 
-Die deutsche Wissensbasis liegt unter `Obsidian-tutor/`. Nach Änderungen an ihren Quellen die betroffenen Notizen prüfen und `Quellen.sha256.json` bewusst aktualisieren: SHA-256 über UTF-8-Text mit LF-Zeilenenden, ZIP-Dateien über unveränderte Bytes. `python -B Obsidian-tutor/verify_vault.py` prüft Links, Canvas, Modusabdeckung und Quellstand; dieselbe Prüfung läuft in CI auf Linux und Windows. Neue Notizen benötigen eine Verknüpfung von der Startseite und genau eine Canvas-Dateikarte. Persönliche Obsidian-Einstellungen, Chatkennungen und private Kurs-/Testunterlagen bleiben ausgeschlossen.
+Die deutsche Wissensbasis liegt unter `Obsidian-tutor/`. Nach Änderungen an ihren Quellen die betroffenen Notizen prüfen und `Quellen.sha256.json` bewusst aktualisieren (SHA-256 über UTF-8-Text mit LF-Zeilenenden). Das Manifest enthält nur die Skilldateien in `tutor/`; erzeugte Dateien prüft schon der Build, Doku und Änderungslog brauchen keinen Hash. `python -B Obsidian-tutor/verify_vault.py` prüft Links, Canvas, Modusabdeckung und Quellstand; dieselbe Prüfung läuft in CI auf Linux und Windows. Neue Notizen benötigen eine Verknüpfung von der Startseite und genau eine Canvas-Dateikarte. Persönliche Obsidian-Einstellungen, Chatkennungen und private Kurs-/Testunterlagen bleiben ausgeschlossen.
 
 Neuer Modus: Datei in `tutor/modes/` und Zeile in der Befehlstabelle von `tutor/SKILL.md`; `build.py` liest die Modi aus der Tabelle. Die erwartete Anzahl (11) in `build.py` und `tests/test_build.py` anpassen, Befehlskarte in `modes/hilfe.md` und Akzeptanzfälle ergänzen. Kurspakete gehören nach `kurse/`, nie nach `tutor/`.
 
@@ -35,7 +36,9 @@ Ausnahme: Der erzeugte Katalog `dist/chatgpt/.agents/plugins/marketplace.json` g
 
 ## Release
 
-Erst eine Vorabversion (`v0.x.0-rc.N`), eine stabile Version erst, wenn das Release-Gate in `tests/akzeptanz.md` bestanden und protokolliert ist. Ausnahme: v0.2.0 wurde am 2026-10-20 auf Entscheidung des Maintainers ohne bestandenes Gate stabil veröffentlicht (#32 offen); für spätere stabile Versionen gilt die Regel wieder. Am 2026-10-28 wurde die Vorabversion v0.3.0-rc.3 auf Entscheidung des Maintainers als „Latest“ markiert; sie bleibt eine Vorabversion ohne bestandenes Gate. Am selben Tag folgte v0.3.0-rc.4 (Persisch statt Urdu) ebenfalls als „Latest“, damit die Website die aktuelle Fassung herunterlädt. Ebenso v0.3.0-rc.5 mit den Korrekturen aus dem Protokoll G29/D3 und am 2026-11-14 v0.3.0-rc.6 mit den Korrekturen aus der Issue-Triage vom 13.11.2026 und am selben Tag v0.3.0-rc.7 mit erweiterten `skizze`-Regeln. Am 2026-12-28 folgte v0.3.0-rc.8 (`check` mit Diagnosefrage, eingebautes Diagramm in `skizze`), geprüft mit dem Verhaltens-Eval und dem geladenen Skill in der Claude Code CLI, nicht auf den Zieloberflächen. Am selben Tag folgt v0.3.0-rc.9 (Gemini-Regeln, Verständnisfrage), geprüft mit dem Verhaltens-Eval und nachgestellten Gemini-Werkzeugen, nicht auf den Zieloberflächen.
+Erst eine Vorabversion (`v0.x.0-rc.N`), eine stabile Version erst, wenn das Release-Gate in `tests/akzeptanz.md` bestanden und protokolliert ist. Ausnahme: v0.2.0 wurde am 2026-10-20 auf Entscheidung des Maintainers ohne bestandenes Gate stabil veröffentlicht (#32 offen); für spätere stabile Versionen gilt die Regel wieder. Seit v0.3.0-rc.3 markiert der Maintainer auch Vorabversionen ohne bestandenes Gate als „Latest“, damit die Website die aktuelle Fassung herunterlädt.
+
+Neue Version, alles in einem PR: `version` in `packaging/chatgpt-plugin.json` (Quelle für Pakete und Website) und in `.claude-plugin/marketplace.json`, Kopfzeile in `tutor/modes/hilfe.md`, `CHANGELOG.md`, `docs/releases/v<version>.md`, FAQ „Was ist neu“ (`fragen.13`) in allen sechs Sprachen ersetzen, dann `python build.py`. Build und Tests prüfen, dass die drei Versionsangaben gleich sind. Andere Texte nennen keine aktuelle Version, sondern verlinken `releases/latest`.
 
 1. Aus einem separaten sauberen Checkout des exakten `main`-Commits arbeiten; CI für diesen Commit ist grün, `CHANGELOG.md` und Pluginmanifest nennen die neue Version. `python build.py`, Strukturtests und Vaultprüfung ausführen; `git diff --exit-code -- dist/` muss danach leer sein. Keine lokalen Änderungen oder privaten Protokolle übernehmen.
 2. Skill-Paket aus dem Commit bauen, nicht aus dem Arbeitsordner (so gelangen nur versionierte Dateien hinein):
@@ -65,7 +68,7 @@ Erst eine Vorabversion (`v0.x.0-rc.N`), eine stabile Version erst, wenn das Rele
 
    Der Tagger des annotierten Tags muss die noreply-Adresse des Maintainers tragen, sonst lehnt GitHub den Push ab („push declined due to email privacy restrictions“, so bei rc.7 geschehen). Ohne passende globale Git-Konfiguration: `git -c user.name="Saeed A." -c user.email="264885939+Sae-l@users.noreply.github.com" tag -a …`.
 
-   Der Downloadlink der Website zeigt ab dem Merge der Versionsänderung auf die neue Version und liefert 404, bis das Release mit allen fünf Anhängen veröffentlicht ist (so bei rc.8). Deshalb Anhänge und Notizen vor dem Merge bereitlegen und direkt danach veröffentlichen. Claude-Code-Cloud-Sitzungen dürfen keine Releases anlegen; dann im Browser unter „Releases“ → „Draft a new release“: Notizen als Rohtext einfügen, Upload aller Dateien abwarten, „Publish release“. Danach die Anhänge herunterladen und mit `sha256sum -c SHA256SUMS.txt` prüfen.
+   Die Website verlinkt immer das neueste Release. Zwischen Merge und Veröffentlichung nennt sie schon die neue Nummer, lädt aber noch die alte Datei; deshalb direkt nach dem Merge veröffentlichen. Claude-Code-Cloud-Sitzungen dürfen keine Releases anlegen; dann im Browser unter „Releases“ → „Draft a new release“: Notizen als Rohtext einfügen, Upload aller fünf Dateien abwarten, „Publish release“. Danach die Anhänge herunterladen und mit `sha256sum -c SHA256SUMS.txt` prüfen.
 
 Nur tatsächlich geprüfte Plattformen als geprüft aufführen.
 

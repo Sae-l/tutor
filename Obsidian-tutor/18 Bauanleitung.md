@@ -43,11 +43,11 @@ python -B -m unittest discover -s tests -v
 | Schritt | Eingabe und Prüfung | Ergebnis |
 |---|---|---|
 | Modusliste lesen | Routertabelle, genau elf eindeutige Modulnamen | Fehlende oder doppelte Module brechen den Build ab. |
-| Vollprompt zusammenführen | Router, vier Referenzen und elf Modi | `dist/system-prompt.md`; Dateiverweise werden durch Abschnittsverweise ersetzt. |
-| Kern extrahieren | Markierte Routerblöcke, vereinfachte Befehlstabelle | `dist/kern.md`, höchstens 4000 Zeichen; Zeichenzahl und UTF-8-Bytezahl sind verschieden. |
+| Vollprompt zusammenführen | Router, fünf Referenzen und elf Modi | `dist/system-prompt.md`; Dateiverweise werden durch Abschnittsverweise ersetzt. |
+| Kern extrahieren | Markierte Routerblöcke, vereinfachte Befehlstabelle | `dist/kern.md`, höchstens 5000 Zeichen; Zeichenzahl und UTF-8-Bytezahl sind verschieden. |
 | Plugin erzeugen | Geprüftes Manifest, MIT-Lizenz, feste Quelldateiliste | Marketplace unter `dist/chatgpt/` und `dist/tutor-chatgpt.zip`. |
 | Deterministisch verpacken | Sortierte Einträge, feste ZIP-Zeitstempel und Attribute | Wiederholbarer ChatGPT-Paketinhalt. |
-| Ausgabe ersetzen | Vollständiger Bau im temporären Repositoryordner | Erst nach Validierung Austausch von `dist/`; bei fehlgeschlagenem Austausch Wiederherstellung der bisherigen Ausgabe. |
+| Ausgabe ersetzen | Alle Prüfungen laufen vor dem ersten Schreiben | `dist/` wird gelöscht und neu geschrieben, die Website-Seiten überschrieben. Den vorigen Stand hält Git. |
 
 `dist/` wird vollständig ersetzt. Eigene Dateien gehören außerhalb dieses Ordners. Die Tests prüfen den Build in temporären Projektkopien; für diese Dokumentationsarbeit wurde die tatsächliche Produktausgabe nicht neu geschrieben.
 

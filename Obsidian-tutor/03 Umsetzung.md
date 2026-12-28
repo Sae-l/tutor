@@ -21,7 +21,7 @@ Alle Quellpfade beziehen sich auf die Repositorywurzel. `tutor/` enthält die Sk
 | Kurskontext | `kurse/` | Passender Kurs; kein Bestandteil des Skills |
 | Produktbeschreibung | `README.md`, `docs/index.html` | Besuchereinstieg, Anleitung und Aussagen zu Grenzen |
 
-Die Abschnitte zwischen `<!-- kern -->` und `<!-- /kern -->` erzeugen den Kern. Sein Budget von 4000 Zeichen ist eine interne Vorgabe, keine zugesicherte Plattformgrenze.
+Die Abschnitte zwischen `<!-- kern -->` und `<!-- /kern -->` erzeugen den Kern. Sein Budget von 5000 Zeichen ist eine interne Vorgabe, keine zugesicherte Plattformgrenze.
 
 ## Änderungsablauf
 

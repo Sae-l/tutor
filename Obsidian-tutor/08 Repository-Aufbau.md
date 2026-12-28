@@ -25,9 +25,9 @@ tutor/                         ← Git-Wurzel im übergeordneten Arbeitsordner
 ├── tutor/                     Skillquelle
 │   ├── SKILL.md                Router und Kernabschnitte
 │   ├── modes/                  Elf Modusdateien
-│   └── references/             Vier gemeinsame Referenzen
+│   └── references/             Fünf gemeinsame Referenzen
 ├── kurse/                     Optionale Kurskontexte
-├── .claude-plugin/marketplace.json  Claude-Code-Marketplace → dist/chatgpt/plugins/tutor
+├── .claude-plugin/marketplace.json  Claude-Code-Marketplace → dist/claude/plugins/tutor
 ├── .agents/plugins/marketplace.json Codex-Marketplace → dist/chatgpt/plugins/tutor
 ├── packaging/                 Manifestquelle, Plugin-README und Logo
 ├── build.py
@@ -35,7 +35,8 @@ tutor/                         ← Git-Wurzel im übergeordneten Arbeitsordner
 │   ├── kern.md
 │   ├── system-prompt.md
 │   ├── tutor-chatgpt.zip
-│   └── chatgpt/                Marketplace, Plugin und Skill
+│   ├── chatgpt/                Marketplace, Plugin und Skill
+│   └── claude/                 Plugin für Claude Code
 ├── site/                      Vorlage und Texte der Website je Seitensprache
 ├── tests/                     Struktur, Abnahme und bereinigte Protokolle
 ├── docs/

@@ -7,7 +7,7 @@ Die Animation oben im README (`docs/assets/hero-light.gif`, `hero-dark.gif`) und
 1. Text oder Gestaltung in `hero.html` ändern. Live ansehen: Datei im Browser öffnen, sie läuft in Schleife.
 2. `node docs/assets/hero/render.mjs` ausführen. Schreibt alle drei Bilddateien neu (unter einer Minute).
 3. Einzelbilder prüfen, z. B. `ffmpeg -ss 3 -i docs/assets/hero-light.gif -frames:v 1 "$TEMP/probe.png"` bei 3, 7 und 11 s, hell und dunkel (Probebilder nicht ins Repo legen).
-4. `CHANGELOG.md`, bei Bedarf Vault-Notiz 11, dann Quellhashes in `Obsidian-tutor/Quellen.sha256.json` erneuern und `python -B Obsidian-tutor/verify_vault.py` laufen lassen.
+4. `CHANGELOG.md`, bei Bedarf Vault-Notiz 11; danach `python -B Obsidian-tutor/verify_vault.py`.
 
 ## Werkzeuge
 

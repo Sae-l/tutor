@@ -61,9 +61,9 @@ Ein Doppelklick auf eine Karte öffnet die zugehörige Notiz. Die Graph-Ansicht 
 |---|---|
 | Dokumentation | 20 Fachnotizen mit deutschen Erläuterungen; Fehlerdiagnose, Bauanleitung und Entscheidungsverlauf ergänzt. |
 | Wissenslandkarte | Canvas mit 20 Dateikarten und fünf Themengruppen; zusätzlich Mermaid-Abläufe und Graph-Verbindungen. |
-| Lokale Prüfung | 22 Repository-Strukturtests bestanden; elf Modi; alle 43 Quellhashes stimmen mit dem eingecheckten Stand überein. |
+| Lokale Prüfung | Strukturtests, elf Modi und die Hashes der 17 Skilldateien prüft die CI bei jedem Stand. |
 | GitHub-Recherche zur Produktbasis | Öffentlich; `main` und lokaler Basiscommit gleich; Schutzkennzeichen gesetzt; CI für diesen Basiscommit erfolgreich. |
-| Verteilung und Website | Aktuell `v0.3.0-rc.9` („Latest“, fünf Assets), vorher `v0.3.0-rc.8`; Website lädt `v0.3.0-rc.9` herunter. |
+| Verteilung und Website | [Neuestes Release](https://github.com/Sae-l/tutor/releases/latest) mit zwei Paketen, zwei Promptdateien und Prüfsummen; die Website verlinkt immer dieses Release. |
 | Plattformverhalten | Teilversuche vorhanden; vollständige Abnahme von Claude, ChatGPT und Gemini weiterhin offen. |
 
 Nachweise und genaue Grenzen: [[13 Quellen und Nachweise]] und [[16 Prüfergebnis]].

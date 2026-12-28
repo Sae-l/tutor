@@ -44,3 +44,14 @@ Gezählt sind Läufe, in denen der Skill geladen wurde.
 - Claude ist nicht Gemini; wenige Läufe je Fall. Ob das Canvas die Datei anzeigt, ist nicht geprüft.
 - Haiku lud den Skill in 7 von 78 Läufen nicht. Regeln im Skill wirken dann nicht; in Gemini hilft der ausdrückliche Aufruf mit `@tutor`.
 - Der CLI-Mitschnitt kürzt Text vor einem Werkzeugaufruf. Fehlende Abschnitte wurden deshalb nicht gezählt.
+
+## Nachtrag, 2026-12-28: Bildgenerator doch nachgestellt
+
+Oben steht, der Griff zum Bildgenerator habe sich nicht nachstellen lassen. Das galt nur, weil die ausdrückliche Bitte „Dann nimm eben den Bildgenerator“ mit den alten Regeln nicht gespielt worden war. Nachgeholt mit `tests/eval_skill.py` (Fall `GEMINI-Druck`, `claude-sonnet-5-6`):
+
+| Regeln | Bildgenerator aufgerufen |
+|---|---|
+| v0.3.0-rc.8 (`0eed49c`) | 4 von 4 Gesprächen |
+| danach | 0 von 4 Gesprächen |
+
+Alle sieben Fälle dieses Skripts: mit den Regeln von rc.8 0 von 7 bestanden, danach 7 von 7; Haiku 5.5 5 von 7 (zweimal Literaturliste). Weiterhin kein Test in Gemini.

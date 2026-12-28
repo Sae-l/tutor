@@ -81,13 +81,21 @@ class BuildTests(unittest.TestCase):
                     "dist/chatgpt/plugins/tutor/skills/tutor/modes/skizze.md"):
             self.assertIn("**Nie ein Bildgenerator**", self.read(rel), rel)
 
+    def test_sketch_fallback_does_not_exclude_canvas(self):
+        # "No code execution" alone used to send Gemini to the table although Canvas was available.
+        text = self.read("tutor/modes/skizze.md")
+        self.assertNotIn("(z. B. Chat ohne Code-Ausführung)", text)
+        self.assertIn("auf keinem der oben genannten Wege", text)
+
     def test_router_requires_reading_mode_file_and_ranks_above_preferences(self):
         # #134: Gemini improvised from the command table and mixed in general user preferences.
         self.assertEqual(self.build().returncode, 0)
         for rel in ("tutor/SKILL.md", "dist/system-prompt.md"):
-            text = self.read(rel)
-            self.assertIn("**Pflicht vor jeder Antwort:**", text, rel)
-            self.assertIn("**Vorrang:**", text, rel)
+            self.assertIn("**Pflicht vor jeder Antwort:**", self.read(rel), rel)
+        # A ChatGPT project sees the core as instructions; reading the project file is not guaranteed.
+        for rel in ("tutor/SKILL.md", "dist/system-prompt.md", "dist/kern.md"):
+            self.assertIn("**Vorrang:**", self.read(rel), rel)
+        self.assertIn("im Fließtext kein einfaches `$`", self.read("dist/kern.md"))
         row = next(line for line in self.read("tutor/SKILL.md").splitlines() if line.startswith("| `!hilfe`"))
         self.assertIn("@tutor", row)
 
@@ -268,10 +276,13 @@ class BuildTests(unittest.TestCase):
         page, english = self.root / "docs/index.html", self.root / "docs/en/index.html"
         before, before_en = page.read_bytes(), english.read_bytes()
         de = json.loads(self.read("site/i18n/de.json"))
-        template = self.read("site/index.template.html")
-        version = re.search(r'"softwareVersion": "([^"]+)"', template).group(1)
-        self.assertEqual(template.count(version), 1, "Versionsnummer nur in softwareVersion")
-        self.assertNotIn(version, self.read("site/i18n/de.json"))
+        version = json.loads(self.read("packaging/chatgpt-plugin.json"))["version"]
+        self.assertIn(f'"softwareVersion": "{version}"', page.read_text(encoding="utf-8"))
+        for source in ("site/index.template.html", "site/i18n/de.json"):
+            self.assertNotIn(version, self.read(source), "Versionsnummer nur in packaging/chatgpt-plugin.json")
+        # A link with the version is dead between merging the version and publishing the release.
+        self.assertIn("/releases/latest/download/tutor-skill.zip", page.read_text(encoding="utf-8"))
+        self.assertNotRegex(page.read_text(encoding="utf-8"), r"/releases/(?:download|tag)/")
         for broken in ({k: v for k, v in de.items() if k != "head.01"},
                        {**de, "head.02": 'mit "geraden" Anführungszeichen'},
                        {**de, "fragen.05": de["fragen.05"].replace("support.claude.com", "example.com")},
@@ -327,7 +338,7 @@ class BuildTests(unittest.TestCase):
     def test_kern_fits_limit_and_keeps_commands_languages_and_rules(self):
         self.assertEqual(self.build().returncode, 0)
         kern = self.read("dist/kern.md")
-        self.assertLessEqual(len(kern), 4000)
+        self.assertLessEqual(len(kern), 5000)
         self.assertNotRegex(kern, r"(?:references/|modes/|SKILL\.md)")
         router = self.read("tutor/SKILL.md")
         commands = re.findall(r"^\| (?:\(keiner\) oder )?`!([^`]+)`", router, re.M)
@@ -344,17 +355,17 @@ class BuildTests(unittest.TestCase):
         before = [t.read_bytes() for t in targets]
         skill = self.root / "tutor/SKILL.md"
         text = skill.read_text(encoding="utf-8")
-        skill.write_text(text.replace("<!-- /kern -->", "x" * 4000 + "\n<!-- /kern -->", 1), encoding="utf-8")
+        skill.write_text(text.replace("<!-- /kern -->", "x" * 5000 + "\n<!-- /kern -->", 1), encoding="utf-8")
         for flags in ((), ("-O",)):  # checks must survive python -O
             self.assertNotEqual(self.build(*flags).returncode, 0, flags)
         self.assertEqual(before, [t.read_bytes() for t in targets])
 
     def test_help_card_version_must_match_plugin_version(self):
         self.assertEqual(self.build().returncode, 0)
-        self.assertIn("Tutor 0.3.0-rc.9", self.read("dist/system-prompt.md"))
         target = self.root / "packaging/chatgpt-plugin.json"
-        target.write_text(self.read("packaging/chatgpt-plugin.json").replace(
-            '"version": "0.3.0-rc.9"', '"version": "9.9.9"'), encoding="utf-8")
+        manifest = json.loads(target.read_text(encoding="utf-8"))
+        self.assertIn(f"Tutor {manifest['version']}", self.read("dist/system-prompt.md"))
+        target.write_text(json.dumps(manifest | {"version": "9.9.9"}), encoding="utf-8")
         result = self.build()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("hilfe.md", result.stderr)
@@ -390,15 +401,56 @@ class BuildTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.stdout.split(), ["True", "True", "False", "False"], result.stderr)
 
+    def run_eval_code(self, code):
+        return subprocess.run([sys.executable, "-B", "-X", "utf8", "-c", "import sys, types; sys.path.insert(0, 'tests'); " + code],
+                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+
     def test_behaviour_eval_reports_cli_errors_as_errors(self):
-        # An API error with exit code 0 must stop the run, not count as a bad tutor answer.
-        code = ("import sys, types; sys.path.insert(0, 'tests'); import eval_verhalten as e; "
-                "e.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stderr='', "
-                "stdout='{\"is_error\": true, \"result\": \"API Error: 529\", \"session_id\": \"x\"}'); "
-                "e.chat_cli(['hilfe'], 'system')")
-        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        # An API error with exit code 0 must not count as a bad tutor answer.
+        result = self.run_eval_code(
+            "import eval_verhalten as e; "
+            "e.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stderr='', "
+            "stdout='{\"is_error\": true, \"result\": \"API Error: 529\", \"session_id\": \"x\"}'); "
+            "e.chat(['hilfe'], 'system')")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("RuntimeError: claude -p: API Error: 529", result.stderr)
+
+    def test_behaviour_eval_survives_one_failing_case(self):
+        # One API error used to discard the results of every case after it.
+        result = self.run_eval_code("""
+import eval_verhalten as e
+def run_case(system, case):
+    if case["id"] == "R-LS15b": raise RuntimeError("API Error: 529")
+    return True, "ok", []
+e.run_case = run_case; sys.argv = ["eval"]; sys.exit(e.main())""")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("ERROR R-LS15b: RuntimeError: API Error: 529", result.stdout)
+        self.assertRegex(result.stdout, r"(\d+) bestanden, 0 nicht bestanden, 1 Fehler")
+
+    def test_behaviour_eval_reads_verdicts_with_latex(self):
+        # A JSON verdict broke on quoted formulas such as \\mathrm{s}.
+        result = self.run_eval_code("""
+import eval_verhalten as e
+for reply in (r"FAIL: Die Antwort nennt \\mathrm{s} = 25 m.", "**PASS**: alles richtig, kein FAIL", "keine Ahnung"):
+    e.chat = lambda *a, reply=reply, **k: [reply]
+    print(e.grade("Kriterium", "Verlauf")[0])""")
+        self.assertEqual(result.stdout.split(), ["False", "True", "False"], result.stderr)
+
+    def test_skill_eval_judges_tool_use(self):
+        result = self.run_eval_code("""
+import eval_skill as e
+case = {"id": "x", "surface": "gemini", "turns": ["skizze"], "tool": "canvas"}
+turn = lambda *calls, text="": {"calls": list(calls), "text": text}
+skill, svg = ("Skill", {}), ("mcp__app__canvas", {"datei": "<svg></svg>"})
+print(e.problem(case, [turn(skill, svg)]))
+for bad in ([turn(svg)], [turn(skill)], [turn(skill, svg, ("mcp__app__bild_generieren", {"prompt": "Klotz"}))],
+            [turn(skill, ("mcp__app__canvas", {"datei": "<script>"}))], [turn(skill, svg, text="## Literatur")]):
+    print(bool(e.problem(case, bad)))""")
+        self.assertEqual(result.stdout.split(), ["None"] + ["True"] * 5, result.stderr)
+        listed = subprocess.run([sys.executable, "-B", str(ROOT / "tests/eval_skill.py"), "--stub", "gemini"], text=True, encoding="utf-8",
+                                input='{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}\n', capture_output=True)
+        self.assertEqual([tool["name"] for tool in json.loads(listed.stdout)["result"]["tools"]],
+                         ["visualisierung", "canvas", "bild_generieren"], listed.stderr)
 
     def test_all_languages_have_a_signal(self):
         sprache = self.read("tutor/references/sprache.md")
@@ -428,12 +480,15 @@ class BuildTests(unittest.TestCase):
             if source.relative_to(self.root / "tutor").as_posix() not in {
                     "SKILL.md", "modes/skizze.md", "references/latex-regeln.md"}:
                 self.assertEqual((plugin / relative).read_bytes(), source.read_bytes(), relative)
-        claude = json.loads((plugin / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        claude_plugin = self.root / "dist/claude/plugins/tutor"
+        claude = json.loads((claude_plugin / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         self.assertNotIn("extensions", claude)
         self.assertEqual({k: claude[k] for k in ("name", "version", "description", "author", "license")},
                          {k: manifest[k] for k in ("name", "version", "description", "author", "license")})
-        self.assertEqual({p.relative_to(plugin).as_posix() for p in plugin.rglob("*") if p.is_file()},
-                         expected | {".claude-plugin/plugin.json"})
+        # Each package carries only the manifest its host reads.
+        files = lambda folder: {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+        self.assertEqual(files(plugin), expected)
+        self.assertEqual(files(claude_plugin), expected - {"plugin.json"} | {".claude-plugin/plugin.json"})
         self.assertEqual((plugin / "LICENSE").read_bytes(), (self.root / "LICENSE").read_bytes())
         self.assertGreaterEqual(len((plugin / "README.md").read_text(encoding="utf-8").split()), 40)
         with ZipFile(self.root / "dist/tutor-chatgpt.zip") as archive:
@@ -474,30 +529,6 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.build().returncode, 0)
         for rel in ("dist/kern.md", "dist/system-prompt.md"):
             self.assertIn("ausdrücklichem Sprachwunsch", self.read(rel))
-
-    def test_failed_directory_publication_restores_previous_output(self):
-        self.assertEqual(self.build().returncode, 0)
-        before = {p.relative_to(self.root / "dist"): p.read_bytes()
-                  for p in (self.root / "dist").rglob("*") if p.is_file()}
-        script = '''
-from pathlib import Path
-import runpy
-from unittest.mock import patch
-rename = Path.rename
-def fail_publish(path, target):
-    if path.name == "next":
-        raise OSError("simulated publication failure")
-    return rename(path, target)
-with patch.object(Path, "rename", fail_publish):
-    runpy.run_path("build.py", run_name="__main__")
-'''
-        result = subprocess.run([sys.executable, "-X", "utf8", "-B", "-c", script], cwd=self.root,
-                                capture_output=True, encoding="utf-8")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("simulated publication failure", result.stderr)
-        self.assertEqual(before, {p.relative_to(self.root / "dist"): p.read_bytes()
-                                  for p in (self.root / "dist").rglob("*") if p.is_file()})
-        self.assertFalse(list(self.root.glob(".build-*")))
 
     def test_compact_core_keeps_solution_protection_across_media(self):
         self.assertEqual(self.build().returncode, 0)

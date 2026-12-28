@@ -6,7 +6,6 @@ skills-lock.json
 # Python und Testläufe
 __pycache__/
 .test-build-*/
-.build-*/
 # Der erzeugte Marketplace gehört zu dist/, nicht zu lokalen Werkzeugzuständen.
 !dist/chatgpt/.agents/
 !dist/chatgpt/.agents/**

@@ -1,0 +1,43 @@
+name: Fehler im Tutorverhalten
+description: Der Tutor hat falsch gerechnet, die Lösung verraten, falsch gezeichnet oder einen Befehl falsch verstanden
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Issues sind öffentlich.** Keine vertraulichen Aufgabenbilder, Kursunterlagen oder persönlichen Daten einfügen (siehe SECURITY.md)."
+  - type: dropdown
+    id: oberflaeche
+    attributes:
+      label: Wo ist es passiert?
+      options: [Claude, ChatGPT, Gemini, Claude Code oder Codex, etwas anderes]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tutor-Version und Modell
+      description: Die Version steht oben in der Antwort auf „hilfe“.
+      placeholder: Tutor 0.3.0, Claude Sonnet, Android-App
+    validations:
+      required: true
+  - type: textarea
+    id: eingabe
+    attributes:
+      label: Was hast du geschrieben?
+      description: Der ganze Wortlaut mit Befehl. Wenn die Aufgabe vertraulich ist, eine ähnliche selbst erfundene.
+    validations:
+      required: true
+  - type: textarea
+    id: antwort
+    attributes:
+      label: Was hat der Tutor geantwortet?
+      description: Der betroffene Ausschnitt oder ein Bildschirmfoto.
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hättest du erwartet?
+      description: Ein Satz genügt. Ohne ihn können wir den Fehler oft nicht finden.
+    validations:
+      required: true

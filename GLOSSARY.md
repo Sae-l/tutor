@@ -23,7 +23,7 @@ Die aus dem Skill erzeugte Einzeldatei `dist/system-prompt.md` für Plattformen 
 _Avoid_: Universal-Prompt (nur als Beiname), Export
 
 **Kern**:
-Die aus markierten Abschnitten des Skills erzeugte Kurzform `dist/kern.md` mit höchstens 4000 Zeichen für Anweisungsfelder; der System-Prompt liegt daneben als Datei.
+Die aus markierten Abschnitten des Skills erzeugte Kurzform `dist/kern.md` mit höchstens 5000 Zeichen für Anweisungsfelder; der System-Prompt liegt daneben als Datei.
 _Avoid_: Kurzfassung (abgelöst), Mini-Prompt, Light-Version
 
 **Kurspaket**:

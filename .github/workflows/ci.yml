@@ -23,11 +23,11 @@ jobs:
           python-version: "3.14"
       - name: Build
         run: python build.py
-      - name: dist/ entspricht dem Commit
+      - name: dist/ und Website entsprechen dem Commit
         shell: bash
         run: |
-          git diff --exit-code -- dist/
-          test -z "$(git ls-files --others --exclude-standard -- dist/)"
+          git diff --exit-code -- dist/ docs/
+          test -z "$(git ls-files --others --exclude-standard -- dist/ docs/)"
       - name: Strukturtests
         run: python -B -m unittest discover -s tests -v
       - name: Obsidian-Wissensbasis
