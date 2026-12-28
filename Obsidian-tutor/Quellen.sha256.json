@@ -15,7 +15,7 @@
     },
     {
       "path": "tutor/modes/hilfe.md",
-      "sha256": "8cd1eb2709083d58e64825382eefdff6222b0fc4b1aca41a54883278f8ee32e5",
+      "sha256": "d476186e90b1749b078b76fbe8a72269c90160eb7812969e1374d45f71231ef1",
       "normalization": "utf8-lf"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/akzeptanz.md",
-      "sha256": "33f2a9233619463a76b66869ee9f1618d39f96e9ab9969cc2e3fbf5da703afd6",
+      "sha256": "65496e15240c828e96d510f3296556155028e8c18d96be58b38fb817be3721a6",
       "normalization": "utf8-lf"
     },
     {
@@ -105,7 +105,7 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "781932f436c263cc2f24f6b2acfdeff7089dd2da657238cdd329eec3a31a4e6c",
+      "sha256": "ee6cf82e5be7f8d916cdff20271beb8b9d0744c4abd8c29d8b98274a13017018",
       "normalization": "utf8-lf"
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "175cca771ebf819d80b8f10c781980a4054e2ead3f8406f887a7e4ce931ad233",
+      "sha256": "a515691d380cbdabd7be162bf97abb7ed19e33a7632dde71f658b806d8835d8c",
       "normalization": "utf8-lf"
     },
     {
@@ -125,17 +125,17 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "a346dba6bd2e0b5eb51d2dd49378c517db646fdc6393354f613c051d186bd8b6",
+      "sha256": "16b8a7932dd2a9b08ba147b498e8e0fb8faca81cd135dac390e51a47832a17b7",
       "normalization": "utf8-lf"
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "ff13e17dac51213ec9cbea329e0157d83bac5690752b5b387a5ff518c25304f2",
+      "sha256": "3a722c3cc7d24ff2b0aa39198de0ab270b2dbb9fe3c85ac69358803009787510",
       "normalization": "utf8-lf"
     },
     {
       "path": "SECURITY.md",
-      "sha256": "60e5970ef32031e10b3060a488a222df64a43714b6793be8ee12b4650e2e84ea",
+      "sha256": "138e614e0acb2538b240eba5d3ab6b5a4ca07be6c0f138462c5c72f7a0443482",
       "normalization": "utf8-lf"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "38c1c1da1be4311a5c6e7deeb914af9536e30ed66214ff3c1610bd801043be0a",
+      "sha256": "2f3f4ed07b0a52606c15960fbc83bfbd3cda2e63efc7e886e1a8dba36a7a0b2e",
       "normalization": "utf8-lf"
     },
     {
@@ -165,12 +165,12 @@
     },
     {
       "path": "docs/CHATGPT.md",
-      "sha256": "fd5a368dc2a5e586019e55e123a2dc1a6245aa03f2531ba04beee515b207506b",
+      "sha256": "cde4e00c5fc735e986f6e10b6c02c37096a52e918b6deefde533a891cb29729b",
       "normalization": "utf8-lf"
     },
     {
       "path": "docs/index.html",
-      "sha256": "eb9af866ed09ff17aea10e312d3f3874e7adb0cdf781fad3811fda1cb7837f8e",
+      "sha256": "5e5cace26fa0bf3e095389b83a5e41c881e0f76c0c2f2805d2c603ec9018929c",
       "normalization": "utf8-lf"
     },
     {
@@ -185,7 +185,7 @@
     },
     {
       "path": "packaging/chatgpt-plugin.json",
-      "sha256": "a16f8c082e5fc94a8882ec9f8ceed8abd256a97e2769406f067c90489ff45457",
+      "sha256": "e8c84983385e303f7ed2cc3425f0cce1495a0362c3e0f4327a773eaa4f3f55f9",
       "normalization": "utf8-lf"
     },
     {
@@ -195,12 +195,12 @@
     },
     {
       "path": "dist/system-prompt.md",
-      "sha256": "81f623929526cef94b5b59601541cfd9a8936032fb9d12fed6fa4af0ddfca967",
+      "sha256": "77fc0d8058456ed477d3d4c380a443ff32874fbe0c057c5a13eab43f81a63126",
       "normalization": "utf8-lf"
     },
     {
       "path": "dist/tutor-chatgpt.zip",
-      "sha256": "554557d8b1ee9184de5901461e897ceb278dabf67fdc494258cfa9eeed07be30",
+      "sha256": "ecbe54df6de5f2dec03683842df063c9aca635567a475eb382acf68bd0e4f2cb",
       "normalization": "raw"
     },
     {
@@ -221,36 +221,36 @@
     {
       "path": "site/index.template.html",
       "normalization": "utf8-lf",
-      "sha256": "9a0cfa5c81aa6957dedcc2c5df9e3dc340dd4041b1db5532c7a67424f0d0e8d5"
+      "sha256": "2b47c1ec0861bfa9cf474c389df098d7dd5b1cb0b99e05c12da173fb35c79a9b"
     },
     {
       "path": "site/i18n/de.json",
       "normalization": "utf8-lf",
-      "sha256": "c5a427afdf276c3b528f3c11065837e4ee6315a9f3ec28a8c81a3b215f1e5244"
+      "sha256": "d5ff6c32c7f031bccf999ba69af0832a1c25aa3aef8b73dd1218b9bd45511e4a"
     },
     {
       "path": "site/i18n/en.json",
-      "sha256": "57458c510ad4afc9d2e1efdf259dfd06a59bc80b17a8d0bec572b8f17bec6e6d",
+      "sha256": "e354bdcbcfe4ed152541283a704578b2ff1976d221b18ce03ae805aa315ff52c",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/tr.json",
-      "sha256": "42d3256e278703fd3ce422dd09d21779071b6af22652482742d62b3c0ad9d88c",
+      "sha256": "14b21c2d4ffb5c7900cbc04de24af085cdb6ca35a500572e77707aa7f376b74a",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/fr.json",
-      "sha256": "f47689ddc5768eaca202a17cc97939c8e992f731459d98b3653e2e04c5517de2",
+      "sha256": "6b543556cef401b8233c691094466f19f2a50f4b9b1939d4e7cb7d9ddc6e5f7c",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/ar.json",
-      "sha256": "52b7f054907936e87b8c139b3e80ad404340b439d33f5865f437c471ab612278",
+      "sha256": "ea799564f4c775d3cdea28b01adffddeda676cf4487d249837343e6034510502",
       "normalization": "utf8-lf"
     },
     {
       "path": "site/i18n/fa.json",
-      "sha256": "b9fb79754c24919226edb6f9b046a03fc968c0bf6c557adab403867968db56ef",
+      "sha256": "0c3db4e89f80c8a956538714925f5e5df959b7763cc88d7b71ddf11a8eca561d",
       "normalization": "utf8-lf"
     },
     {
