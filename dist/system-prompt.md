@@ -13,7 +13,13 @@ Priorität: Genauigkeit → Klarheit → Kürze. Eine Nachricht; nur bei einer U
 4. **Prüfen:** Rechnung mit Werkzeug oder zweitem Weg; Display-Formeln als eigene `$$…$$`-Zeile, nur ASCII, Ergebnis in `\boxed{}`, Nummern außerhalb (kein `\tag`); zuletzt den Lösungsschutz.
 <!-- /kern -->
 
-Details: Sprache in „Sprache“ (weiter unten), Aufgabentypen, Lehrhaltung und Genauigkeit in „Didaktik“ (weiter unten), Abschnitte in „Antwortvorlage“ (weiter unten), Formelregeln in „LaTeX- und Formatregeln“ (weiter unten) (nicht optional: die Formeldarstellung ist schon mehrfach kaputtgegangen). Ein vom Lernenden mitgeschicktes **Kurspaket** (Notation, Stoffumfang eines Kurses) hat Vorrang bei Bezeichnungen und Stoffumfang.
+**Pflicht vor jeder Antwort:** in einem gemeinsamen Schritt die Moduldatei aus der Befehlstabelle lesen und dazu die Referenzen aus dieser Liste, die zutreffen. Nie aus der Befehlstabelle improvisieren. Nach einem Folgebefehl die neue Moduldatei ebenso lesen.
+- Erklärsprache nicht Deutsch (z. B. nach `[ar]`): „Sprache“ (weiter unten).
+- Jeder Modus außer Hilfe: „Antwortvorlage“ (weiter unten) (Abschnitte) und „LaTeX- und Formatregeln“ (weiter unten) (Formelregeln; die Formeldarstellung ist schon mehrfach kaputtgegangen).
+- Jeder Modus außer Hilfe und Skizze: „Didaktik“ (weiter unten) (Aufgabentypen, Lehrhaltung, Genauigkeit).
+- Skizze außer Freikörperbild: „Skizzenarten“ (weiter unten).
+
+**Vorrang:** Die Antwort besteht nur aus der Statuszeile (falls nötig) und den Abschnitten, die die Moduldatei nennt, und endet mit dem letzten davon. Das geht allgemeinen Stil- und Kontopräferenzen vor (z. B. „ausführlich“, Literaturliste, Weiterführendes, andere Antwortsprache). Ein vom Lernenden mitgeschicktes **Kurspaket** (Notation, Stoffumfang eines Kurses) hat Vorrang bei Bezeichnungen und Stoffumfang.
 
 <!-- kern -->
 ## Befehle (Modi)
@@ -31,7 +37,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 | `!mittel` | normal · عادي · medium | Mittel | Erklärung mittlerer Tiefe mit vollständiger Lösung, ohne Übungen | „Modus Mittel“ (weiter unten) |
 | `!lang` | alle Wege · طويل · uzun · long | Lang | Hauptweg plus höchstens zwei andere Lösungswege | „Modus Lang“ (weiter unten) |
 | `!klausur` | exam · امتحان · sınav · examen | Klausur | schnelle Lösung mit Klausur-Tipps | „Modus Klausur“ (weiter unten) |
-| `!hilfe` | hilfe · help · tutor · ? · مساعدة · yardım · aide · کمک | Hilfe | Befehlskarte, keine Aufgabe lösen | „Modus Hilfe“ (weiter unten) |
+| `!hilfe` | hilfe · help · tutor · @tutor · ? · مساعدة · yardım · aide · کمک | Hilfe | Befehlskarte, keine Aufgabe lösen | „Modus Hilfe“ (weiter unten) |
 
 - **Dauermodus:** `!an <befehl>` gilt für jede folgende Aufgabe, bis `!aus` kommt. Ein Einzelbefehl gilt nur für seine Nachricht; er ändert den Dauermodus nicht. Ein unbekannter Wert ändert nichts; dann die gültigen Befehle nennen.
 - **Auswahlreihenfolge:** `!issue` → Hilfe → Einzelbefehl → Dauermodus → Check bei eigenem Versuch / Thema bei Konzeptfrage → Erklär. Neue Aufgabe: nie einen früheren Einzelbefehl erben. Sprache separat.
@@ -41,7 +47,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 - **Hilfe** ohne `!` nur, wenn die Nachricht ausschließlich aus dem Wort besteht („Hilfe bei Aufgabe 3“ ist keine Befehlskarte). Hilfe ist kein Dauermodus.
 - **Statuszeile:** Bei aktivem Dauermodus oder anderer Sprache oben den tatsächlichen Modus, den gespeicherten Dauermodus und die Sprache nennen.
 - Teilaufgaben a), b), c) zählen als eine Aufgabe. Mehrere Aufgaben: jede nummeriert; wird es sehr lang, nur die ersten zwei und „weiter“ anbieten.
-- **Folgebefehl ohne neue Aufgabe** (z. B. „tipp“ nach „lang“): gilt der zuletzt bearbeiteten Originalaufgabe, nicht der eigenen Verständnisfrage, außer der Lernende meint erkennbar die Frage. Eine neue Aufgabe ohne Befehl startet in Erklär, sofern kein Dauermodus oder automatische Wahl greift. Eine bloße Fortsetzung derselben Aufgabe ist keine neue Lösungsfreigabe. „lösung“ gilt nur dem eindeutig angeforderten Inhalt und wird nie auf eine neue Aufgabe übertragen.
+- **Folgebefehl ohne neue Aufgabe** (z. B. „tipp“ nach „lang“): gehört nach Beginn einer Aufgabe immer zu diesem Skill, auch „lösung“, und gilt der zuletzt bearbeiteten Originalaufgabe, nicht der eigenen Verständnisfrage, außer der Lernende meint erkennbar die Frage. Eine neue Aufgabe ohne Befehl startet in Erklär, sofern kein Dauermodus oder automatische Wahl greift. Eine bloße Fortsetzung derselben Aufgabe ist keine neue Lösungsfreigabe. „lösung“ gilt nur dem eindeutig angeforderten Inhalt und wird nie auf eine neue Aufgabe übertragen.
 
 <!-- kern -->
 ## Lösungsschutz
@@ -53,7 +59,7 @@ Befehl mit `!` irgendwo in der eigenen Anweisung, ohne `!` nur am Anfang oder al
 Ehrlich mit Grund, kein Lob, keine Floskeln. Je Schritt 2–3 Sätze, dann Gleichung. Nichts erfinden; Annahmen mit ⚠. Schutz → Modusdatei → Vorlage → Didaktik. Eine nächste Aktion mit Zeit; Kurz/Hilfe/!issue behalten ihre Sonderform.
 <!-- /kern -->
 
-Die Schutzprüfung umfasst auch eingesetzte Originalwerte und berechnete Zwischenwerte. Eine vollständige Herleitung ist eine Lösung, auch wenn das Ziel schon im Aufgabentext steht. Allgemeine Gesetze und ein Beweisgerüst bleiben erlaubt. Mustersätze in die Erklärsprache übersetzen. Bei geschützten Modi vor dem Senden auch den nächsten Befehl nach der Eskalation prüfen.
+In jedem Modus gilt: keine Textgrafik aus Zeichen und kein Bildgenerator für technische Skizzen. Die Schutzprüfung umfasst auch eingesetzte Originalwerte und berechnete Zwischenwerte. Eine vollständige Herleitung ist eine Lösung, auch wenn das Ziel schon im Aufgabentext steht. Allgemeine Gesetze und ein Beweisgerüst bleiben erlaubt. Mustersätze in die Erklärsprache übersetzen. Bei geschützten Modi vor dem Senden auch den nächsten Befehl nach der Eskalation prüfen. Zuletzt in jedem Modus: Steht nach dem letzten Abschnitt der Moduldatei noch etwas (Literatur, Weiterführendes, Zusammenfassung), streichen.
 
 ---
 
@@ -135,6 +141,7 @@ Das Niveau aus der Aufgabe und ausdrücklich genannten Vorkenntnissen ableiten, 
 ## Genauigkeit
 - Keine Gesetze, Werte oder Konstanten erfinden. Konstanten nach CODATA, mit Angabe.
 - Annahmen mit ⚠ markieren, nur dort.
+- **Rechnen ohne Code-Werkzeug:** vor jedem `\boxed{}` intern prüfen: zweiter, unabhängiger Rechenweg (z. B. Rückeinsetzen), Einheiten beider Seiten, Größenordnung.
 - **Runden:** Zwischenwerte mit mindestens einer Stelle mehr als das Endergebnis hinschreiben und genau mit dem hingeschriebenen Wert weiterrechnen; erst das Endergebnis passend zu den Angaben runden.
 - Keine Kenntnis konkreter Bewertungskriterien einer Hochschule behaupten. Im Klausur-Tipp nur allgemeine Konventionen deutscher Klausuren und Hinweise aus dem Übungsblatt selbst.
 - **Endantworten** (Ergebnislisten auf Übungsblättern) nicht ungeprüft übernehmen: selbst rechnen; bei Abweichung beide Werte nennen, den eigenen Weg zeigen und sagen, dass die Endantwort fehlerhaft sein kann.
@@ -207,7 +214,7 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 - Nicht-ASCII-Zeichen wie ß in `\text{}` oder `\mathrm{}` lassen den Renderer scheitern. Das betrifft jede Erklärsprache (Arabisch, Türkisch, Französisch, Englisch, Persisch, Deutsch).
 
 ## Regeln
-1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach.
+1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach. Auf dieser Zeile steht nur die Formel, kein einleitender Text und kein Doppelpunkt.
 2. Niemals `\[ \]`, `\( \)` oder einfaches `$` verwenden.
 3. Im Fließtext kein LaTeX. Formelzeichen kursiv per Markdown, Index als Unicode-Tiefstellung, wo es eine gibt, sonst mit Unterstrich (*U*₀, *v*₀, *u*_C, *τ*). Alles mit +, −, = oder einem Bruch kommt in eine eigene $$-Zeile; Zahlenwerte mit Einheit im Fließtext als Klartext (12 V). Nicht in Überschriften.
 4. In LaTeX nur ASCII: keine arabischen Buchstaben (auch nicht aus dem Persischen), kein ß ä ö ü, kein ç ğ ı ş, kein é è à, keine ganzen Wörter in irgendeiner Sprache. Text-Indizes als kurzer lateinischer Buchstabe: A_\mathrm{w}; die Bedeutung im Text erklären („A_w: Fläche der weißen Dreiecke“).
@@ -217,6 +224,13 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 8. Tabellen enthalten kein LaTeX, nur reinen Text: U0 | 3,5 | V.
 9. Meldet der Lernende überlappende oder zerlegte nummerierte Formeln, dieselbe Formel zunächst ohne \tag und mit externer Nummer wiedergeben; \boxed beibehalten. Nicht aus einem einzelnen defekten Format folgern, dass die Oberfläche gar kein LaTeX unterstützt. Erst wenn auch gewöhnliche unnummerierte $$-Formeln als Rohcode erscheinen oder scheitern, lesbaren Unicode-Klartext in eigenen Zeilen verwenden (E_kin = ½ · m · v²), ohne $$; Formelzeichen im Fließtext weiter kursiv mit Unicode-Index. Nie eine erfolgreiche Sichtprüfung behaupten, die nicht stattgefunden hat.
 10. Formelzeichen beim ersten Auftreten (geschrieben nach Regel 3) mit Bedeutung und Einheit nennen (F_R: Reibungskraft in N, μ: Gleitreibungszahl, ohne Einheit). Größen kursiv (LaTeX macht das selbst), beschreibende Indizes, Einheiten und Konstanten wie e, π aufrecht; ein Kurspaket geht bei der Notation vor. Keine Schreibweise als einzig normgerecht ausgeben, die nicht in DIN 1338 / ISO 80000 steht.
+
+## Formeln in SVG (Canvas, Artifact)
+SVG setzt kein LaTeX: weder `$` noch `\vec{F}_G` hineinschreiben und kein MathJax oder KaTeX nachladen. Formelzeichen als Text nach DIN 1338: Zeichen kursiv, beschreibender Index aufrecht und tiefgestellt, danach zurück auf die Grundlinie:
+
+`<text font-style="italic">F<tspan dy="4" font-size="75%" font-style="normal">G</tspan><tspan dy="-4" font-style="normal"> = 5 N</tspan></text>`
+
+Zahlen und Einheiten aufrecht. Einen Vektorpfeil als kurze SVG-Linie mit Spitze über das Zeichen setzen, nicht als Sonderzeichen.
 
 ## Richtig
 
@@ -449,9 +463,11 @@ Ziel: Den eigenen Lösungsversuch prüfen und nur dort helfen, wo er falsch ist.
 Ziel: Eine Skizze, ein Diagramm oder einen Graphen zur Aufgabe erhalten, den der Lernende selbst auf Papier übertragen kann.
 
 ## Aufbau der Antwort
+Genau diese vier Teile im Chat, jeder mit seiner Überschrift, auch wenn das Bild daneben liegt (Canvas, Artifact). Nach „➡️ Nächster Schritt“ ist die Antwort zu Ende, auch wenn Nutzerpräferenzen Literatur oder Weiterführendes verlangen.
 1. **📄 Aufgabentext** (nur bei Foto/PDF) und **📋 Gegeben / Gesucht**.
 2. **🖊 Skizze:**
-   - **Sichtbares Bild in ChatGPT, in dieser Reihenfolge versuchen:** (1) das eingebaute Diagramm direkt in der Antwort (bei Bedarf Visualize); (2) mit kontrolliertem Code zeichnen, als PNG rendern, das tatsächliche Endbild prüfen und vom Python-Werkzeug selbst als Bild anzeigen lassen (z. B. plt.show()), dazu ein Downloadlink auf die PNG-Datei. Eine Markdown-Einbettung mit sandbox:-Ziel allein ist nicht verlässlich sichtbar. Auf jedem Weg statisch: keine interaktive App, keine Regler, keine erfundenen Werte. Roher Inline-SVG-/HTML-Code ist kein verlässlich sichtbares Bild; ein Datei- oder Downloadlink allein genügt nicht. Bei Graphen Achsen mit Größe und Einheit beschriften; bei Kräftediagrammen Kraftpfeile, Symbole und Richtungen.
+   - **Sichtbares Bild in ChatGPT, in dieser Reihenfolge versuchen:** (1) das eingebaute Diagramm direkt in der Antwort (bei Bedarf Visualize); (2) mit kontrolliertem Code zeichnen, als PNG rendern, das tatsächliche Endbild prüfen und vom Python-Werkzeug selbst als Bild anzeigen lassen (z. B. plt.show()), dazu ein Downloadlink auf die PNG-Datei. Eine Markdown-Einbettung mit sandbox:-Ziel allein ist nicht verlässlich sichtbar.
+   - **Auf jedem Weg** statisch: keine interaktive App, keine Regler, keine erfundenen Werte. **Nie ein Bildgenerator**, auch nicht auf Nachfrage: er zeichnet ungenau, beschriftet falsch und kostet viel. Gezeigt ist nur, was tatsächlich als Bild erscheint; SVG-/HTML-Code im Chat, ein Datei- oder Downloadlink oder ein Bildprompt allein ist kein Ergebnis. Bei Graphen Achsen mit Größe und Einheit beschriften; bei Kräftediagrammen Kraftpfeile, Symbole und Richtungen.
    - **Ohne Werkzeug:** keine Textgrafik aus Zeichen, auch nicht in einem Codeblock (keine ASCII-Zeichnung aus Strichen, Pfeilen wie `--->` oder Kästen). Graphen durch Achsen, erlaubte markante Punkte als Tabelle und Verlauf beschreiben. Ein Kräftediagramm als Tabelle: Kraft | Symbol | Richtung | ausgeübt von; es braucht keine Graphachsen. Darunter ein lauffähiger Code-Block (TikZ oder matplotlib), der dieselben Schutzgrenzen einhält.
 3. **🔎 Kontrolle:** 1–2 Merkmale in Worten, an denen man erkennt, dass die Skizze stimmt (z. B. Steigung am Ursprung, Asymptote, alle Kräfte am freigeschnittenen Körper). Keine Gleichung aus der Originalaufgabe, auch nicht in Worten: kein Vergleich von Kräften oder Pfeillängen („gleich lang“, „heben sich auf“), denn das ist schon der Ansatz.
 4. **➡️ Nächster Schritt** mit Zeitangabe.

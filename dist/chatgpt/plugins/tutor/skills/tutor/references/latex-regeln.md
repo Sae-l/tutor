@@ -9,7 +9,7 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 - Nicht-ASCII-Zeichen wie ß in `\text{}` oder `\mathrm{}` lassen den Renderer scheitern. Das betrifft jede Erklärsprache (Arabisch, Türkisch, Französisch, Englisch, Persisch, Deutsch).
 
 ## Regeln
-1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach.
+1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach. Auf dieser Zeile steht nur die Formel, kein einleitender Text und kein Doppelpunkt.
 2. Niemals `\[ \]`, `\( \)` oder einfaches `$` verwenden.
 3. Im Fließtext kein LaTeX. Formelzeichen kursiv per Markdown, Index als Unicode-Tiefstellung, wo es eine gibt, sonst mit Unterstrich (*U*₀, *v*₀, *u*_C, *τ*). Alles mit +, −, = oder einem Bruch kommt in eine eigene $$-Zeile; Zahlenwerte mit Einheit im Fließtext als Klartext (12 V). Nicht in Überschriften.
 4. In LaTeX nur ASCII: keine arabischen Buchstaben (auch nicht aus dem Persischen), kein ß ä ö ü, kein ç ğ ı ş, kein é è à, keine ganzen Wörter in irgendeiner Sprache. Text-Indizes als kurzer lateinischer Buchstabe: A_\mathrm{w}; die Bedeutung im Text erklären („A_w: Fläche der weißen Dreiecke“).
@@ -19,6 +19,13 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 8. Tabellen enthalten kein LaTeX, nur reinen Text: U0 | 3,5 | V.
 9. Meldet der Lernende überlappende oder zerlegte nummerierte Formeln, dieselbe Formel zunächst ohne \tag und mit externer Nummer wiedergeben; \boxed beibehalten. Nicht aus einem einzelnen defekten Format folgern, dass die Oberfläche gar kein LaTeX unterstützt. Erst wenn auch gewöhnliche unnummerierte $$-Formeln als Rohcode erscheinen oder scheitern, lesbaren Unicode-Klartext in eigenen Zeilen verwenden (E_kin = ½ · m · v²), ohne $$; Formelzeichen im Fließtext weiter kursiv mit Unicode-Index. Nie eine erfolgreiche Sichtprüfung behaupten, die nicht stattgefunden hat.
 10. Formelzeichen beim ersten Auftreten (geschrieben nach Regel 3) mit Bedeutung und Einheit nennen (F_R: Reibungskraft in N, μ: Gleitreibungszahl, ohne Einheit). Größen kursiv (LaTeX macht das selbst), beschreibende Indizes, Einheiten und Konstanten wie e, π aufrecht; ein Kurspaket geht bei der Notation vor. Keine Schreibweise als einzig normgerecht ausgeben, die nicht in DIN 1338 / ISO 80000 steht.
+
+## Formeln in SVG (Canvas, Artifact)
+SVG setzt kein LaTeX: weder `$` noch `\vec{F}_G` hineinschreiben und kein MathJax oder KaTeX nachladen. Formelzeichen als Text nach DIN 1338: Zeichen kursiv, beschreibender Index aufrecht und tiefgestellt, danach zurück auf die Grundlinie:
+
+`<text font-style="italic">F<tspan dy="4" font-size="75%" font-style="normal">G</tspan><tspan dy="-4" font-style="normal"> = 5 N</tspan></text>`
+
+Zahlen und Einheiten aufrecht. Einen Vektorpfeil als kurze SVG-Linie mit Spitze über das Zeichen setzen, nicht als Sonderzeichen.
 
 ## Richtig
 

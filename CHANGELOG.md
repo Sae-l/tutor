@@ -8,8 +8,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 - Website, neuer Abschnitt „Skizze“: Freikörperbild und Schaltplan zeichnen sich in Schritten selbst, mit „Schritt weiter“ und „Noch einmal“. Geometrie aus zwei echten Ausgaben des Skills in Claude Code (`tests/protokolle/2026-12-28-skizze-website.md`).
 - Website, Bewegung mit Bedeutung: Der Ball im Titel fliegt einmal die Wurfparabel mit Geschwindigkeitspfeil; ein Punkt wandert durch das Ablaufdiagramm, „ja“ und „nein“ wählen den Weg; das Schloss öffnet sich und die Lösung klappt auf.
 - Website, Haptik auf Android nach echtem Antippen (Befehl, Kopieren, Lösung), nicht bei reduzierter Bewegung. Nicht auf einem Gerät geprüft.
+- Fünf Kurztests für Gemini in `tests/gemini-smoke-tests.md` (#134), noch nicht nativ ausgeführt.
+- `latex-regeln.md`: Abschnitt „Formeln in SVG“ (kein LaTeX, keine externen Skripte, Formelzeichen kursiv, beschreibender Index aufrecht) (#134).
+- `didaktik.md`: Prüfpfad für Rechnungen ohne Code-Werkzeug (#134).
 
 ### Geändert
+- `skizze` in Gemini: technische Skizzen sofort als statisches SVG im Canvas statt zuerst als Visualisierung im Chat; der Bildgenerator bleibt auch auf Nachfrage ausgeschlossen (#133, #134, betrifft auch #110 und #111). Claude und ChatGPT unverändert. In nachgestellter Umgebung geprüft, nicht in Gemini: `tests/protokolle/2026-12-28-gemini-simulation.md`.
+- `SKILL.md`: Moduldatei und zutreffende Referenzen sind vor jeder Antwort Pflicht; die Abschnitte der Moduldatei gehen allgemeinen Nutzerpräferenzen vor, etwa Literaturlisten; `@tutor` allein öffnet die Hilfe; Folgebefehle gehören nach Beginn einer Aufgabe immer zum Tutor (#134).
+- `$$`-Zeilen enthalten nur die Formel, keinen Text und keinen Doppelpunkt (#134).
 - Website: Einblenden der Abschnitte, hochzählende Zahlen, gestaffelte Tabellenzeilen und Lichtfleck unter der Maus entfernt; es bewegt sich immer nur eine Sache.
 - Website, „Probier es aus“: gleitende Markierung und weicher Wechsel ohne Seitensprung; ohne JavaScript stehen alle vier Antworten untereinander. Der Hinweis zur Herkunft steht jetzt unter der Antwort.
 - Website am Handy: Ablaufdiagramm jetzt auch dort, hochkant; in der Forschung stehen Erklärungen und Quellen hinter „Details und Quellen“, nichts gestrichen.
