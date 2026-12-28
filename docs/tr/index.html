@@ -43,6 +43,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232F6F5E'/%3E%3Cpath d='M6 18 L12 6 L18 18' fill='none' stroke='%23FAFAF9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8.6 13.6h6.8' stroke='%23FAFAF9' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'script' : 'script js';</script>
 <style>
 /* Schriften lokal (SIL OFL, Lizenzen in fonts/): keine Anfragen an Dritte */
 @font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url(../fonts/source-serif-4-latin.woff2) format("woff2");
@@ -428,18 +429,81 @@ p, li { text-wrap: pretty; }
 /* Try-it demo */
 .demo { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; margin-top: clamp(2.5rem, 6vw, 4rem); }
 .demo h3 { font-size: 1.5rem; margin-bottom: .5rem; }
-.demo .chip code { font-size: .9375rem; }
-.demo-out { padding: clamp(1.25rem, 3vw, 2rem); min-height: 17rem; }
+/* One marker glides to the chosen command; equal columns, so it only needs a transform */
+.switch { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 24rem; margin: 1.5rem 0 1rem; border: 1px solid var(--hairline); border-radius: 999px; background: var(--sheet); }
+.switch::before { content: ""; position: absolute; inset-block: -1px; inset-inline-start: 0; width: 25%; border: 1px solid var(--accent); border-radius: 999px; background: var(--wash);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .22s var(--ease); }
+[dir="rtl"] .switch::before { transform: translateX(calc(var(--i, 0) * -100%)); }
+.switch button { position: relative; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 500 .9375rem var(--mono); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:root:not(.script) .switch { display: none; }
+.demo-out { padding: clamp(1.25rem, 3vw, 2rem); }
+/* All answers share one cell: the card is as tall as the longest one, so nothing below moves. Without script they follow each other */
+.answer + .answer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
+.answer .name { margin-bottom: .75rem; font: 500 .9375rem var(--mono); color: var(--accent); }
+.script .answers { display: grid; }
+.script .answer { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; visibility: hidden; opacity: 0; transition: opacity .12s ease-in, visibility 0s .12s; }
+.script .answer.on { visibility: visible; opacity: 1; transition: opacity .2s ease-out .1s; }
+.script .answer .name { display: none; }
+.script .answer .name + .tag { margin-top: 0; }
+.script .answer .locked { margin-top: auto; }
 .demo > * { min-width: 0; }
+@media (min-width: 768px) { .demo { grid-template-rows: auto 1fr; } .demo-out { grid-column: 2; grid-row: 1 / span 2; } .demo > .note { margin-top: calc(-1 * clamp(1.5rem, 4vw, 3rem)); } }
 .demo-task { max-width: none; color: var(--pencil); font-size: .9375rem; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
 .demo-out .tag:first-child { margin-top: 0; }
 .demo-out p { margin: 0 0 .5rem; }
 .demo-out ol { margin: 0 0 .75rem; padding-inline-start: 1.2rem; }
 .demo-out li { margin-bottom: .3rem; }
 .demo-out math[display="block"] { margin: .35rem 0 .7rem; font-size: 1.08em; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.demo-out math.boxed { width: fit-content; margin-inline: auto; overflow: visible; box-sizing: content-box; padding: .35rem .9rem .35rem .7rem; border: 1.5px solid var(--accent); border-radius: .5rem; }
-#demo-text.swap { animation: swap .35s var(--ease); }
-@keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+.boxed { width: fit-content; max-width: 100%; margin: .35rem auto .7rem; padding: .35rem .9rem; border: 1.5px solid var(--accent); border-radius: .5rem; }
+.demo-out .boxed math { margin: 0; }
+
+/* Sketches: a sheet of graph paper on which the drawing appears step by step. Without script the finished drawing is shown */
+.sketches { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.sketch { padding: clamp(1rem, 2.5vw, 1.75rem); min-width: 0; }
+.sketch h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+.sketch .task { max-width: none; min-height: 3.3em; margin: 0 0 1rem; color: var(--pencil); font-size: .9375rem; }
+.sketch .task code { color: var(--accent); font-weight: 500; }
+.sketch svg { display: block; width: 100%; height: auto; direction: ltr; border: 1px solid var(--hairline); border-radius: .75rem; background: var(--paper);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 20px 20px; }
+/* Shown where nothing is drawn step by step: situation first, then the free body */
+.sketch .plan { width: 60%; margin-bottom: .75rem; }
+.js .plan { display: none; }
+.sketch svg text { font: 400 18px var(--serif); fill: var(--ink); }
+.sketch svg .v { font-family: "STIX Two Math", var(--serif); font-size: 1.25em; }
+.sketch svg .i { font-size: .8em; }
+.sketch .line { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.sketch .thin { fill: none; stroke: var(--pencil); stroke-width: 1.6; }
+.sketch .thin.dash { stroke-dasharray: 7 5; }
+.sketch .body { fill: var(--wash); }
+.sketch .ground { fill: var(--hairline); }
+.sketch .sheet { fill: var(--sheet); }
+.sketch .force { fill: none; stroke: var(--accent); stroke-width: 4; }
+.sketch .count { fill: none; stroke: var(--accent); stroke-width: 2.6; }
+.sketch .tip { fill: var(--accent); }
+.sketch .tip.thin { fill: var(--pencil); stroke: none; }
+.sketch svg .a text { fill: var(--accent); }
+.sketch svg .p text { fill: var(--pencil); }
+.sketch-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+:root:not(.script) .sketch-buttons, :root:not(.js) .again { display: none; }
+.sketch ol { list-style: none; margin: 0; padding: 0; counter-reset: k; color: var(--pencil); font-size: .9688rem; }
+.sketch li { counter-increment: k; display: grid; grid-template-columns: 1.6rem 1fr; gap: .75rem; padding: .35rem 0; }
+.sketch li::before { content: counter(k); width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--hairline); border-radius: 50%; font: 500 .75rem/1.45rem var(--mono); text-align: center; }
+.sketch li[aria-current] { color: var(--ink); }
+.sketch li[aria-current]::before { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.sketch sub { font-size: .75em; line-height: 0; }
+/* Each part enters with its step; .off is only ever set by the script. --d: start within the step */
+.sketch [data-from] :is(.draw, .fade, .tip) { transition: .6s var(--ease) var(--d, 0s); }
+.sketch [data-from] .draw { stroke-dasharray: 1.01; transition-property: stroke-dashoffset; }
+.sketch [data-from] .fade { transition: opacity .25s ease-out var(--d, 0s); }
+.sketch [data-from] .tip { transition-property: transform, opacity; }
+.sketch .off { opacity: 0; }
+.sketch .off .draw { stroke-dashoffset: 1.01; transition: none; }
+.sketch .off .fade { opacity: 0; transition: none; }
+.sketch .off .tip { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)); transition: none; }
+/* The ground is cut away: it leaves along its normal, away from the body */
+.sketch .leave { transition: opacity .45s ease-in, transform .45s ease-in; }
+.sketch .leave.gone { opacity: 0; transform: translate(9px, 15.6px); }
+.sketch .leave.off { transition: none; }
 
 /* Second call to action */
 .cta-band { background: var(--wash); }
@@ -491,6 +555,8 @@ p, li { text-wrap: pretty; }
   .evidence, .principles, .demo, .cta { grid-template-columns: 1fr; }
   .cta .cta-actions { justify-self: stretch; }
   .demo-out { padding-inline: 1rem; }
+  .sketches { grid-template-columns: 1fr; }
+  .sketch .task { min-height: 0; }
   .demo-out math[display="block"] { font-size: .9em; }
   .compare thead { display: none; }
   .compare table, .compare tbody { display: block; width: 100%; }
@@ -517,6 +583,7 @@ p, li { text-wrap: pretty; }
     </a>
     <nav aria-label="Sayfa bölümleri">
       <a href="#ablauf">İşleyiş</a>
+      <a href="#skizze">Skizze</a>
       <a href="#modi">Modlar</a>
       <a href="#sprachen">Diller</a>
       <a href="#forschung">Araştırma</a>
@@ -624,17 +691,18 @@ p, li { text-wrap: pretty; }
         <div>
           <h3>Dene.</h3>
           <p class="note">Aynı soru, dört komut kelimesi. Birini seç ve ne kadar yardım aldığını gör.</p>
-          <div class="chips" role="group" aria-label="Komut kelimesi seç">
-            <button class="chip" type="button" data-mode="erklaer" aria-pressed="true"><code>erklär</code></button>
-            <button class="chip" type="button" data-mode="tipp" aria-pressed="false"><code>tipp</code></button>
-            <button class="chip" type="button" data-mode="voll" aria-pressed="false"><code>voll</code></button>
-            <button class="chip" type="button" data-mode="kurz" aria-pressed="false"><code>kurz</code></button>
+          <div class="switch" role="group" aria-label="Komut kelimesi seç">
+            <button type="button" data-mode="erklaer" aria-pressed="true">erklär</button>
+            <button type="button" data-mode="tipp" aria-pressed="false">tipp</button>
+            <button type="button" data-mode="voll" aria-pressed="false">voll</button>
+            <button type="button" data-mode="kurz" aria-pressed="false">kurz</button>
           </div>
-          <p class="note">Gerçek yanıt yapısına göre kısaltılmış alıntılar; soru claude.ai üzerindeki bir test çalışmasından alındı. Tam yanıt ayrıca yöntem, sık yapılan hatalar ve tekrar kartı içerir.</p>
         </div>
-        <div class="card demo-out" aria-live="polite">
+        <div class="card demo-out">
           <p class="demo-task" lang="de">Ein Auto beschleunigt aus der Ruhe gleichmäßig in 8,0 s auf 24 m/s. Welche Strecke legt es dabei zurück?</p>
-          <div id="demo-text">
+          <div class="answers" aria-live="polite">
+          <div class="answer on" id="demo-erklaer">
+            <p class="name">erklär</p>
             <p class="tag" lang="de">Gegeben / Gesucht</p><p><i>v</i>₀ = 0, <i>v</i> = 24 m/s, <i>t</i> = 8,0 s · istenen: yol <i>s</i></p>
             <p class="tag" lang="de">Idee</p><p>Araba her saniye aynı miktarda hızlanır: düzgün hızlanan hareket. Tüm süre boyunca sabit bir ortalama hızla gittiğini düşün; aynı mesafeye varırdı. Bu resim yalnızca ivme sabit kaldığı sürece geçerlidir.</p>
             <p class="tag" lang="de">Gleichungen</p><p>Hız-zaman yasası ve yol-zaman yasası:</p>
@@ -643,38 +711,119 @@ p, li { text-wrap: pretty; }
             <p class="tag" lang="de">Verständnisfrage</p><p>Burada neden ilk ve son hızın ortalamasıyla hesaplayabilirsin?</p>
             <p class="locked">Çözüm yok. Kendin hesapla, yaklaşık 10 dakika; yoksa <code>tipp</code>.</p>
           </div>
-          <template id="demo-erklaer">
-            <p class="tag" lang="de">Gegeben / Gesucht</p><p><i>v</i>₀ = 0, <i>v</i> = 24 m/s, <i>t</i> = 8,0 s · istenen: yol <i>s</i></p>
-            <p class="tag" lang="de">Idee</p><p>Araba her saniye aynı miktarda hızlanır: düzgün hızlanan hareket. Tüm süre boyunca sabit bir ortalama hızla gittiğini düşün; aynı mesafeye varırdı. Bu resim yalnızca ivme sabit kaldığı sürece geçerlidir.</p>
-            <p class="tag" lang="de">Gleichungen</p><p>Hız-zaman yasası ve yol-zaman yasası:</p>
-            <math display="block" aria-label="v eşittir v sıfır artı a çarpı t"><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></math>
-            <math display="block" aria-label="s eşittir v sıfır çarpı t artı bir bölü iki a t kare"><mi>s</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></math>
-            <p class="tag" lang="de">Verständnisfrage</p><p>Burada neden ilk ve son hızın ortalamasıyla hesaplayabilirsin?</p>
-            <p class="locked">Çözüm yok. Kendin hesapla, yaklaşık 10 dakika; yoksa <code>tipp</code>.</p>
-          </template>
-          <template id="demo-tipp">
+          <div class="answer" id="demo-tipp">
+            <p class="name">tipp</p>
             <p class="tag" lang="de">Leitfragen</p><ol><li>Hangi büyüklük isteniyor ve hangi üç değeri biliyorsun?</li><li>“Durgun hâlden” ifadesi ilk hız için ne anlama gelir?</li><li>Burada neden sabit ivmeyle hesaplayabilirsin?</li><li>Hangi yasa hızı, ivmeyi ve zamanı birbirine bağlar?</li><li>İvmeden yola nasıl ulaşırsın?</li><li>Bulduğun yolun makul olup olmadığını nereden anlarsın?</li></ol>
             <p class="locked">Çözüm saklı kalır. Soruları kâğıt üzerinde yanıtla, en fazla 10 dakika.</p>
-          </template>
-          <template id="demo-voll">
+          </div>
+          <div class="answer" id="demo-voll">
+            <p class="name">voll</p>
             <p class="tag" lang="de">Gelöstes Beispiel: eine andere Aufgabe</p><p>Bir tren 72 km/h hızla gidiyor ve 16,0 s içinde düzgün şekilde frenleyerek duruyor. Fren mesafesi ne kadardır?</p>
             <math display="block" aria-label="v sıfır eşittir saatte 72 kilometre eşittir saniyede 20 metre"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>72</mn><mtext> km/h</mtext><mo>=</mo><mfrac><mrow><mn>72</mn></mrow><mrow><mn>3,6</mn></mrow></mfrac><mtext> m/s</mtext><mo>=</mo><mn>20</mn><mtext> m/s</mtext></math>
             <math display="block" aria-label="a eşittir eksi 1,25 metre bölü saniye kare"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mrow><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub></mrow></mrow><mrow><mi>t</mi></mrow></mfrac></mrow><mo>=</mo><mfrac><mrow><mrow><mn>0</mn><mo>−</mo><mn>20</mn><mtext> m/s</mtext></mrow></mrow><mrow><mrow><mn>16,0</mn><mtext> s</mtext></mrow></mrow></mfrac><mo>=</mo><mo>−</mo><mn>1,25</mn><mtext> m/s²</mtext></math>
             <math display="block" aria-label="s eşittir v sıfır t artı bir bölü iki a t kare"><mi>s</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></math>
             <math display="block" aria-label="s eşittir saniyede 20 metre çarpı 16,0 saniye eksi bir bölü iki çarpı 1,25 metre bölü saniye kare çarpı 16,0 saniyenin karesi"><mi>s</mi><mo>=</mo><mn>20</mn><mtext> m/s</mtext><mo>·</mo><mn>16,0</mn><mtext> s</mtext><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mn>1,25</mn><mtext> m/s²</mtext><mo>·</mo><msup><mrow><mo>(</mo><mn>16,0</mn><mtext> s</mtext><mo>)</mo></mrow><mn>2</mn></msup></math>
-            <math display="block" class="boxed" aria-label="s eşittir 320 metre eksi 160 metre eşittir 160 metre"><mi>s</mi><mo>=</mo><mn>320</mn><mtext> m</mtext><mo>−</mo><mn>160</mn><mtext> m</mtext><mo>=</mo><mn>160</mn><mtext> m</mtext></math>
+            <div class="boxed"><math display="block" aria-label="s eşittir 320 metre eksi 160 metre eşittir 160 metre"><mi>s</mi><mo>=</mo><mn>320</mn><mtext> m</mtext><mo>−</mo><mn>160</mn><mtext> m</mtext><mo>=</mo><mn>160</mn><mtext> m</mtext></math></div>
             <p class="tag" lang="de">Probe</p><p>Ortalama hız 10 m/s çarpı 16,0 s da 160 m verir.</p>
             <p class="locked">Sıra sende: araba sorusunu aynı yöntemle çöz, yaklaşık 10 dakika. Karşılaştırmak için: <code>kurz</code>.</p>
-          </template>
-          <template id="demo-kurz">
+          </div>
+          <div class="answer" id="demo-kurz">
+            <p class="name">kurz</p>
             <p class="tag" lang="de">Klausur-Lösung</p>
             <math display="block" aria-label="a eşittir saniyede 24 metre bölü 8,0 saniye eşittir 3,0 metre bölü saniye kare"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mrow><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub></mrow></mrow><mrow><mi>t</mi></mrow></mfrac></mrow><mo>=</mo><mfrac><mrow><mrow><mn>24</mn><mtext> m/s</mtext><mo>−</mo><mn>0</mn></mrow></mrow><mrow><mrow><mn>8,0</mn><mtext> s</mtext></mrow></mrow></mfrac><mo>=</mo><mn>3,0</mn><mtext> m/s²</mtext></math>
             <math display="block" aria-label="v sıfır eşittir sıfır iken: s eşittir bir bölü iki a t kare"><mi>s</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></math>
-            <math display="block" class="boxed" aria-label="s eşittir bir bölü iki çarpı 3,0 metre bölü saniye kare çarpı 8,0 saniyenin karesi eşittir 96 metre"><mi>s</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mn>3,0</mn><mtext> m/s²</mtext><mo>·</mo><msup><mrow><mo>(</mo><mn>8,0</mn><mtext> s</mtext><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>96</mn><mtext> m</mtext></math>
+            <div class="boxed"><math display="block" aria-label="s eşittir bir bölü iki çarpı 3,0 metre bölü saniye kare çarpı 8,0 saniyenin karesi eşittir 96 metre"><mi>s</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mn>3,0</mn><mtext> m/s²</mtext><mo>·</mo><msup><mrow><mo>(</mo><mn>8,0</mn><mtext> s</mtext><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>96</mn><mtext> m</mtext></math></div>
             <p class="tag" lang="de">Anmerkung</p><p>“Durgun hâlden” <i>v</i>₀ = 0 demektir; bu yüzden <i>v</i>₀<i>t</i> terimi düşer.</p>
-          </template>
+          </div>
+          </div>
         </div>
+        <p class="note">Gerçek yanıt yapısına göre kısaltılmış alıntılar; soru claude.ai üzerindeki bir test çalışmasından alındı. Tam yanıt ayrıca yöntem, sık yapılan hatalar ve tekrar kartı içerir.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Sketches: geometry from two real answers of the tutor, see docs/DESIGN.md -->
+  <section id="skizze">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Skizze</span><h2>Erst zeichnen, dann rechnen.</h2></div>
+        <p>Mit <code>skizze</code> zeichnet der Tutor die Ausgangslage deiner Aufgabe: den freigeschnittenen Körper mit allen Kräften oder den Schaltplan mit Zählpfeilen. Rechnung und Ergebnis bleiben draußen.</p>
+      </div>
+      <div class="sketches">
+        <article class="card sketch">
+          <h3>Freikörperbild</h3>
+          <p class="task" lang="de"><code>skizze</code> Ein Klotz liegt ruhend auf einer schiefen Ebene mit dem Neigungswinkel 30°. Zeichne das Freikörperbild des Klotzes.</p>
+          <svg class="plan" viewBox="505 150 315 215" aria-hidden="true"><path class="ground" d="M522.8 349.6 H800 V189.6 Z"/><path class="line" d="M522.8 349.6 H800 V189.6 Z M587.8 349.6 A65 65 0 0 0 579.1 317.1"/><text x="594" y="342">30°</text><g transform="translate(650 230) rotate(-30)"><path class="body" d="M-60 40 H60 V-40 H-60 Z"/><path class="line" d="M-60 40 H60 V-40 H-60 Z"/></g></svg>
+          <svg viewBox="505 94 386 345" role="img" aria-label="Freikörperbild des Klotzes: Gewichtskraft vom Schwerpunkt senkrecht nach unten, Normalkraft an der Kontaktfläche senkrecht zur Ebene, Haftkraft an der Kontaktfläche parallel zur Ebene nach oben. Die Ebene ist nur noch als gestrichelte Bezugslinie mit 30° zu sehen.">
+            <g data-from="1" data-to="1" class="leave gone">
+              <path class="ground fade" style="--d:.5s" d="M522.8 349.6 H800 V189.6 Z"/>
+              <path class="line draw" pathLength="1" d="M522.8 349.6 H800 V189.6 Z"/>
+            </g>
+            <g data-from="2">
+              <path class="thin dash fade" style="--d:.4s" d="M522.8 349.6 L799.9 189.6 M522.8 349.6 H635"/>
+            </g>
+            <g data-from="1">
+              <g class="fade" style="--d:.5s"><path class="line" d="M587.8 349.6 A65 65 0 0 0 579.1 317.1"/><text x="594" y="342">30°</text></g>
+              <g transform="translate(650 230) rotate(-30)"><rect class="body fade" style="--d:1s" x="-60" y="-40" width="120" height="80"/><path class="line draw" style="--d:.7s" pathLength="1" d="M-60 40 H60 V-40 H-60 Z"/></g>
+            </g>
+            <g data-from="2" class="p">
+              <g class="fade" style="--d:.8s"><path class="thin" d="M800 400 L840 376.9 M800 400 L776.9 360"/><path class="tip thin" d="M847.6 372.5 L835 374.6 L839.5 382.4 Z M772.5 352.4 L774.6 365 L782.4 360.5 Z"/><text x="854" y="376"><tspan class="v">&#x1D465;</tspan></text><text x="753" y="352"><tspan class="v">&#x1D466;</tspan></text></g>
+            </g>
+            <g data-from="3" class="a">
+              <path class="force draw" pathLength="1" d="M650 230 V416"/><g class="tip" style="--y:-186px"><path d="M650 430 L643 412 H657 Z"/></g>
+              <text class="fade" style="--d:.45s" x="664" y="424"><tspan class="v">&#x1D439;</tspan><tspan class="i" dy="6">G</tspan></text>
+            </g>
+            <g data-from="4" class="a">
+              <path class="force draw" pathLength="1" d="M650 276.2 L570.4 138.3"/><g class="tip" style="--x:79.6px;--y:137.9px"><path d="M563.4 126.2 L566.3 145.3 L578.5 138.3 Z"/></g>
+              <text class="fade" style="--d:.45s" x="580" y="127"><tspan class="v">&#x1D439;</tspan><tspan class="i" dy="6">N</tspan></text>
+            </g>
+            <g data-from="5" class="a">
+              <path class="force draw" pathLength="1" d="M650 276.2 L724.5 233.2"/><g class="tip" style="--x:-74.5px;--y:43px"><path d="M736.6 226.2 L717.5 229.1 L724.5 241.3 Z"/></g>
+              <text class="fade" style="--d:.45s" x="737" y="262"><tspan class="v">&#x1D439;</tspan><tspan class="i" dy="6">H</tspan></text>
+            </g>
+            <g data-from="2"><g class="fade" style="--d:.6s"><circle cx="650" cy="230" r="5" style="fill:var(--ink)"/><text x="660" y="228">S</text></g></g>
+          </svg>
+          <div class="sketch-buttons"><button class="chip next" type="button">Schritt weiter</button><button class="chip again" type="button">Noch einmal</button></div>
+          <ol>
+            <li><span>Lageplan: Der Klotz liegt auf der Ebene, noch ohne Kräfte.</span></li>
+            <li><span>Freischneiden: Die Ebene verschwindet, Kräfte ersetzen sie.</span></li>
+            <li><span><i>F</i><sub>G</sub>, Gewichtskraft: vom Schwerpunkt S senkrecht nach unten.</span></li>
+            <li><span><i>F</i><sub>N</sub>, Normalkraft: an der Kontaktfläche, senkrecht zur Ebene.</span></li>
+            <li><span><i>F</i><sub>H</sub>, Haftkraft: an der Kontaktfläche, die Ebene hinauf.</span></li>
+          </ol>
+        </article>
+        <article class="card sketch">
+          <h3>Schaltplan</h3>
+          <p class="task" lang="de"><code>skizze</code> Eine Spannungsquelle U = 12 V speist die Reihenschaltung von R₁ = 100 Ω und R₂ = 200 Ω. Gesucht ist U₂.</p>
+          <svg viewBox="20 2 376 336" role="img" aria-label="Schaltplan: links die Spannungsquelle mit 12 V, rechts in Reihe die Widerstände 100 Ohm und 200 Ohm. Zählpfeile für den Strom, die Quellenspannung und die Spannung an jedem Widerstand; gesucht ist die Spannung am zweiten.">
+            <g data-from="1"><path class="line draw" style="transition-duration:1.4s" pathLength="1" d="M125 180 V45 H265 V315 H125 Z"/></g>
+            <g data-from="2">
+              <circle class="line draw" pathLength="1" cx="125" cy="180" r="26"/>
+              <rect class="sheet fade" style="--d:.45s" x="251" y="78" width="28" height="64"/><path class="line draw" style="--d:.45s" pathLength="1" d="M251 78 H279 V142 H251 Z"/>
+              <rect class="sheet fade" style="--d:.85s" x="251" y="218" width="28" height="64"/><path class="line draw" style="--d:.85s" pathLength="1" d="M251 218 H279 V282 H251 Z"/>
+              <g class="fade" style="--d:.7s" text-anchor="end"><text x="240" y="106"><tspan class="v">&#x1D445;</tspan><tspan class="i" dy="5">1</tspan></text><text x="240" y="131">100 Ω</text></g>
+              <g class="fade" style="--d:1.1s" text-anchor="end"><text x="240" y="246"><tspan class="v">&#x1D445;</tspan><tspan class="i" dy="5">2</tspan></text><text x="240" y="271">200 Ω</text></g>
+            </g>
+            <g data-from="3" class="a">
+              <g class="fade"><path class="tip" d="M204 45 L186 37 V53 Z"/><text x="189" y="29"><tspan class="v">&#x1D43C;</tspan></text></g>
+              <path class="count draw" style="--d:.25s;transition-duration:.35s" pathLength="1" d="M82 146 V202"/><g class="tip" style="--d:.25s;transition-duration:.35s;--y:-56px"><path d="M82 216 L74 198 H90 Z"/></g>
+              <g class="fade" style="--d:.45s" text-anchor="end"><text x="68" y="178"><tspan class="v">&#x1D448;</tspan></text><text x="68" y="201">12 V</text></g>
+              <path class="count draw" style="--d:.6s;transition-duration:.35s" pathLength="1" d="M301 78 V128"/><g class="tip" style="--d:.6s;transition-duration:.35s;--y:-50px"><path d="M301 142 L293 124 H309 Z"/></g>
+              <text class="fade" style="--d:.8s" x="316" y="116"><tspan class="v">&#x1D448;</tspan><tspan class="i" dy="5">1</tspan></text>
+              <path class="count draw" style="--d:.95s;transition-duration:.35s" pathLength="1" d="M301 218 V268"/><g class="tip" style="--d:.95s;transition-duration:.35s;--y:-50px"><path d="M301 282 L293 264 H309 Z"/></g>
+              <g class="fade" style="--d:1.15s"><text x="316" y="247"><tspan class="v">&#x1D448;</tspan><tspan class="i" dy="5">2</tspan></text><text x="316" y="271">gesucht</text></g>
+            </g>
+            <g data-from="3" class="p"><g class="fade" style="--d:1.2s"><path class="thin" d="M171 180 A22 22 0 1 1 193 202"/><path class="tip thin" d="M181 202 L194 195.5 V208.5 Z"/><text x="193" y="186" text-anchor="middle">M</text></g></g>
+          </svg>
+          <div class="sketch-buttons"><button class="chip next" type="button">Schritt weiter</button><button class="chip again" type="button">Noch einmal</button></div>
+          <ol>
+            <li><span>Leitung: ein geschlossener Weg ohne Abzweigung.</span></li>
+            <li><span>Bauteile: die Quelle als Kreis, die Widerstände als Rechtecke.</span></li>
+            <li><span>Zählpfeile: der Strom <i>I</i> und die Spannung an jedem Bauteil.</span></li>
+          </ol>
+        </article>
+      </div>
+      <p class="compare-note">Nach zwei echten Ausgaben des Tutors in Claude Code, für diese Seite in ihren Farben nachgezeichnet.</p>
     </div>
   </section>
 
@@ -975,10 +1124,12 @@ p, li { text-wrap: pretty; }
 </dialog>
 
 <script>
-// .js hides what appears on scroll: not with reduced motion, not on paper
+// .js (set in the head) hides what appears on scroll: not with reduced motion, not on paper
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.toggle('js', !calm);
-addEventListener('beforeprint', () => document.documentElement.classList.remove('js'));
+addEventListener('beforeprint', () => { document.documentElement.classList.remove('js'); sketches.forEach(s => s.finish()); });
+
+// Haptics: only after a real tap, never with reduced motion; every tap also has a visible reply (iPhones do not vibrate)
+const buzz = (e, pattern) => { if (!calm && e.pointerType === 'touch') navigator.vibrate?.(pattern); };
 
 // Tutor reply in the hero builds up block by block
 document.querySelectorAll('.msg-tutor > *').forEach((el, i) => {
@@ -1060,13 +1211,56 @@ document.querySelectorAll('#sprachen .chip').forEach(chip => chip.addEventListen
   termsDe.hidden = !!s.terms.length;
 }));
 
-// Try-it demo: same task, one reply per command word from the <template>s
-const demoText = document.getElementById('demo-text');
-document.querySelectorAll('.demo .chip').forEach(chip => chip.addEventListener('click', () => {
-  document.querySelectorAll('.demo .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-  demoText.replaceChildren(document.getElementById('demo-' + chip.dataset.mode).content.cloneNode(true));
-  demoText.classList.remove('swap'); void demoText.offsetWidth; demoText.classList.add('swap');
+// Try-it demo: same task, one answer per command word
+document.querySelectorAll('.switch button').forEach((btn, i, all) => btn.addEventListener('click', e => {
+  btn.parentNode.style.setProperty('--i', i);
+  all.forEach(b => {
+    b.setAttribute('aria-pressed', String(b === btn));
+    document.getElementById('demo-' + b.dataset.mode).classList.toggle('on', b === btn);
+  });
+  buzz(e, 8);
 }));
+
+// Sketches draw themselves once when seen, one at a time; one that leaves the screen is finished at once
+let drawing = null;
+const sketches = [...document.querySelectorAll('.sketch')].map(box => {
+  const parts = [...box.querySelectorAll('[data-from]')], steps = [...box.querySelectorAll('li')], last = steps.length;
+  let at = last, timer;
+  const show = n => {
+    at = n;
+    parts.forEach(p => {
+      const gone = n > +(p.dataset.to || last);
+      p.classList.toggle('gone', gone);
+      p.classList.toggle('off', n < +p.dataset.from);
+    });
+    steps.forEach((li, i) => i + 1 === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'));
+  };
+  // From the finished drawing the next step is the first one, on an empty sheet
+  const forward = () => { if (at === last) { show(0); box.getBoundingClientRect(); } show(at + 1); };
+  const s = { box, seen: false, fresh: true, finish() { clearTimeout(timer); s.fresh = false; show(last); if (drawing === s) drawing = null; },
+    play() {
+      drawing = s; s.fresh = false; show(last);
+      const next = () => { forward(); timer = setTimeout(at < last ? next : () => { drawing = null; drawNext(); }, 1750); };
+      next();
+    } };
+  // Using one sketch ends the performance of the others
+  const take = () => { clearTimeout(timer); drawing = null; sketches.forEach(o => o !== s && o.finish()); s.fresh = false; };
+  box.querySelector('.again').addEventListener('click', () => { take(); s.play(); });
+  box.querySelector('.next').addEventListener('click', () => { take(); forward(); copyStatus.textContent = steps[at - 1].textContent; });
+  if (!calm && 'IntersectionObserver' in window) show(0); else s.fresh = false;
+  return s;
+});
+function drawNext() {
+  if (drawing && !drawing.seen) drawing.finish();
+  if (!drawing) sketches.find(s => s.fresh && s.seen)?.play();
+}
+if (!calm && 'IntersectionObserver' in window) {
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(e => { sketches.find(s => s.box.contains(e.target)).seen = e.isIntersecting; });
+    drawNext();
+  }, { threshold: .5 });
+  sketches.forEach(s => watch.observe(s.box.querySelector('svg[role]')));
+}
 
 // The section starts with the page language
 const pageChip = document.querySelector(`#sprachen .chip[data-lang="${document.documentElement.lang}"]`);
