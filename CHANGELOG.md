@@ -4,6 +4,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ## [Unveröffentlicht]
 
+## [0.3.0-rc.8] – 2026-12-28
+
 ### Geändert
 - `skizze` versucht zuerst das eingebaute Diagramm der Oberfläche (Claude Web/Desktop, ChatGPT seit GPT-6, Gemini im Chat), dann ein PNG aus Code, dann Artifact oder Canvas; auf jedem Weg statisch, ohne Regler und ohne erfundene Werte. ChatGPT-Anpassung entsprechend: PNG vom Python-Werkzeug anzeigen lassen, `sandbox:`-Einbettung allein gilt nicht mehr als sichtbar. Quellen und Datum: Vault-Notiz 07. Nicht nativ geprüft (R-LS13).
 - `check`: Bei einem konzeptionellen Fehler zuerst genau eine Diagnosefrage, die Korrektur nach der Antwort oder nach „weiß nicht“; Rechen-, Einheiten- und Vorzeichenfehler werden wie bisher sofort lokal korrigiert. Nach einem vollständig richtigen Versuch genau eine Transferaufgabe. Fälle U15…U17, M05 und G23 angepasst. Nicht nativ geprüft.
@@ -28,6 +30,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 - Verhaltens-Eval: neuer Fall `R-LS17-Schaltplan` (Reihenschaltung, Muster gegen die Ergebnisse 8 V, 40 mA und 0,04 A, Bewertung der Schaltzeichen und Zählpfeile); `R-LS16-FKB` prüft zusätzlich, dass Komponenten der Gewichtskraft nicht doppelt als volle Pfeile erscheinen. Muster per Selbsttest geprüft.
 - Erster Lauf des Verhaltens-Evals (`claude-opus-5-6`): 9 von 12 Fällen mit rc.7, 13 von 13 danach (mit U18); Schutzfälle zusätzlich mit `claude-sonnet-5-6`. Protokoll `tests/protokolle/2026-12-27-eval-cli.md`. Keine native Prüfung.
 - 18 weitere Akzeptanzfälle im Verhaltens-Eval (jetzt 31), Fälle laufen parallel, fester Bewerter über `TUTOR_EVAL_GRADER` (Voreinstellung `claude-opus-5-6`). Opus und Sonnet 31 von 31; Haiku hält die arabische Erklärsprache nicht zuverlässig ein. Protokoll `tests/protokolle/2026-12-27-eval-cli-erweitert.md`. Keine native Prüfung.
+- Geladener Skill aus dem ZIP in der Claude Code CLI mit Zeichenwerkzeug: Aktivierung in 8 von 8 Läufen, sechs Skizzen (Freikörperbild, Schaltplan) als PNG gesichtet und fachlich richtig. Protokoll `tests/protokolle/2026-12-28-skill-cli.md`. Keine Prüfung auf claude.ai, ChatGPT oder Gemini.
 
 ## [0.3.0-rc.7] – 2026-11-14
 
