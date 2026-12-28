@@ -125,12 +125,12 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "16b8a7932dd2a9b08ba147b498e8e0fb8faca81cd135dac390e51a47832a17b7",
+      "sha256": "7ddfe5aeb41c5120e7bd7a4e9e9c37133361b2182de2bba8b895de815b93a868",
       "normalization": "utf8-lf"
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "3a722c3cc7d24ff2b0aa39198de0ab270b2dbb9fe3c85ac69358803009787510",
+      "sha256": "037cdad0c877f8c282580b94623c45b5ba4b731e17d97a19cf9b447a74c1983b",
       "normalization": "utf8-lf"
     },
     {
