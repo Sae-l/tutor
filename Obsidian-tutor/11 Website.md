@@ -18,6 +18,7 @@ Die statische Seite erklärt den Tutor und bietet Downloads. Sie betreibt keinen
 |---|---|
 | Einstieg und Download | Zweck, Zielgruppe (Studium allgemein) und Version; neben dem Download der Sprung zur Einrichtung; Downloadlink auf die aktuelle Version `v0.3.0-rc.8` (seit 2026-12-28, vorher `v0.3.0-rc.7`); Kennzahlen 23 Arbeiten, 11 Modi, 6 Erklärsprachen, 0 € / MIT; Veröffentlichung separat prüfen. |
 | Schrittweise Hilfe | Flowchart „Verstanden?“ mit den Wegen check sowie tipp → voll → kurz, darunter die vier Stufen als Liste und ein fest hinterlegtes Beispiel „Probier es aus“: die Autoaufgabe aus U12/U13 (aus der Ruhe in 8,0 s auf 24 m/s) mit `erklär`, `tipp`, `voll` (Bremsweg-Beispiel 160 m) und `kurz` (96 m), Formeln als MathML, Lösung nur unter `kurz`. |
+| Skizze | Freikörperbild (Klotz auf der Ebene, 30°) und Schaltplan (12 V, 100 Ω, 200 Ω) zeichnen sich in Schritten; ohne JavaScript fertig sichtbar. |
 | 11 Modi | Befehle vergleichen und auswählen. |
 | Sprachbeispiel | Fest hinterlegtes Beispiel in de/ar/tr/fr/en/fa mit deutschen Fachbegriffen. |
 | Forschung | 23 Arbeiten und 7 Metaanalysen aus [[13 Quellen und Nachweise]] und `docs/planung/`; Kestin et al. 2025 als Leitbefund (mehr als doppelter Lernzuwachs, 49 statt 60 Minuten; Volltext auf PMC am 2026-10-28 gelesen), Bastani et al. 2025 als Begründung des Lösungsschutzes, drei Effektgrößen (Wisniewski 2020, Bisra 2018, Barbieri 2023), sechs Prinzipien mit Tutor-Regel; die Seite spricht von belegten Prinzipien, nicht von einer nachgewiesenen Wirkung des Tutors. |
@@ -31,14 +32,14 @@ Die statische Seite erklärt den Tutor und bietet Downloads. Sie betreibt keinen
 
 ```mermaid
 flowchart TD
-    N["Fester Kopf mit Lesefortschritt und aktivem Abschnitt"] --> H["Einstieg: Karopapier, Skizzen zeichnen sich einmal"]
-    H --> A["Ablauf: Flowchart baut sich beim ersten Sichtkontakt auf"]
-    A --> M["11 Modi"] --> S["Sprachbeispiel"] --> R["Forschung"] --> V["Vergleich"]
+    N["Fester Kopf mit Lesefortschritt und aktivem Abschnitt"] --> H["Einstieg: Ball fliegt einmal die Wurfparabel"]
+    H --> A["Ablauf: Punkt wandert, ja oder nein wählt den Weg"]
+    A --> K["Skizze: Freikörperbild und Schaltplan in Schritten"] --> M["11 Modi"] --> S["Sprachbeispiel"] --> R["Forschung"] --> V["Vergleich"]
     V --> C["Zweiter Download-Aufruf"] --> E["Einrichten"] --> F["Fragen mit Reifegrad"]
 ```
 
 - Hell- und Dunkelmodus folgen der Systemeinstellung; Farben stehen als CSS-Variablen in `:root`, Inline-SVGs nutzen dieselben Variablen.
-- Bewegung nur einmalig und nur mit `transform`, `opacity` und Strichlänge; keine Endlosschleifen. `prefers-reduced-motion` zeigt alles sofort und vollständig.
+- Bewegung erklärt Physik oder bestätigt eine Eingabe, nur mit `transform`, `opacity` und Strichlänge; keine Endlosschleifen. `prefers-reduced-motion` und fehlendes JavaScript zeigen alles sofort und vollständig. Haptik nur auf Android nach Antippen. Regeln: `docs/DESIGN.md`.
 - Neu: Sprunglink zum Inhalt, Favicon als Daten-URI, Open-Graph-Angaben. Weiterhin keine externen Schriften oder Skripte.
 - Die README zeigt eine 12-Sekunden-Animation (erklär → tipp → check, `docs/assets/hero-light.gif`, `hero-dark.gif`) und zwei Mermaid-Flowcharts. Quelle `docs/assets/hero/hero.html`, erzeugt mit `docs/assets/hero/render.mjs`; dasselbe Skript schreibt das Vorschaubild `hero-light.png` (og:image). Ablauf, Werkzeuge, Inhaltsregeln und Begründung: `docs/assets/hero/README.md`.
 - Geprüft: lokale Darstellung in Chrome (hell, dunkel, reduzierte Bewegung, schmale Ansicht) und Strukturtests. Nicht geprüft: das veröffentlichte GitHub-Pages-Deployment.
@@ -48,7 +49,7 @@ flowchart TD
 - HTML, CSS und JavaScript in einer Seite; lokale WOFF2-Schriften und OFL-Lizenzen unter `docs/fonts/`.
 - JavaScript wechselt vordefinierte Sprachbeispiele, setzt `lang` und für Arabisch/Persisch `dir` und erzeugt Fachbegriffstabellen mit DOM-Funktionen und `textContent`.
 - Unter 768 px bleibt das Abschnittsmenü als wischbare Zeile sichtbar; die Vergleichstabelle zeigt dort Chat und Lernmodi nebeneinander und den Tutor darunter in voller Breite (seit 2026-12-28). Lokal bei 320, 375, 820 und 1280 px ohne seitlichen Überlauf geprüft (2026-10-28), nicht auf echten Geräten.
-- Kopierknöpfe verwenden `navigator.clipboard` und zeigen einen Fehlerzustand an. Elemente werden mit `IntersectionObserver` eingeblendet; dafür gibt es einen Ersatzpfad bei fehlender Unterstützung.
+- Kopierknöpfe verwenden `navigator.clipboard` und zeigen einen Fehlerzustand an. `IntersectionObserver` startet nur Ablauf und Skizzen; ohne ihn sind sie fertig gezeichnet.
 - Im geprüften Quelltext wurden keine `fetch`-Aufrufe, externen Trackingskripte oder Uploadformulare gefunden. Das ist eine Quelltextbeobachtung, kein Mitschnitt des tatsächlichen Netzwerkverkehrs. GitHub-Hosting und externe Links haben einen eigenen Datenschutzkontext.
 
 ## Dokumentierter Synchronisationsbedarf
@@ -66,6 +67,13 @@ Prüfung und Verbesserung mit dem Skill Design Director; dessen Plan wählte den
 - Behoben: arabische und persische Seite (Reihenfolge der Einrichtungsschritte, Versionsnummer, deutsche Satzzeichen, Richtung des Flowcharts, Fettschnitt), fehlende Grafikteile bei reduzierter Bewegung und beim Drucken, Größe der Quellenangaben. Einzelheiten im CHANGELOG.
 - Neu: Weg zur Einrichtung im Titel, Vergleich am Handy lesbar, eigene Matheschrift, kürzere Antwort zu „Was ist neu“.
 - Geprüft in Chromium, lokale Vorschau: `site/screenshots.mjs` ohne Befund in 36 Kombinationen, `axe-core` ohne Verstoß in sechs Sprachen bei 1280 px hell und 375 px dunkel, Lighthouse für `/ar/` 97/100/100/100 (vorher 98/100/100/100). Nicht geprüft: echte Geräte, Safari, Firefox, Vorleseprogramme, arabische und persische Texte durch Muttersprachler.
+
+## Bewegung und Haptik (2026-12-28)
+
+Auftrag des Maintainers, umgesetzt mit Design Director (nur Planung) und `impeccable` (Leitfaden für Bewegung als Checkliste, automatischer Detektor; ohne dessen unabhängige Bewegungsprüfung). Der von Design Director gewählte Spezialist „Emil Kowalski Skills“ war nicht installiert.
+
+- Geprüft in Chromium, lokale Vorschau: `site/screenshots.mjs` ohne Befund; `axe-core` ohne Verstoß in sechs Sprachen (hell, dunkel, reduziert); bei vierfach gedrosselter CPU in de und ar kein Bild über 34 ms; Layoutsprünge (CLS) 0.
+- Nicht geprüft: Haptik auf einem Android-Gerät, Safari, Firefox, Vorleseprogramme, Muttersprachprüfung der neuen Texte.
 
 ## Website später ändern
 

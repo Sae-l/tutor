@@ -42,7 +42,7 @@ updated: 2026-10-30
 | `anthropic-skills:find-skills` (`npx skills find i18n`, `rtl`) | nach fertigen Übersetzungs- oder RTL-Skills suchen | Treffer `ecc:i18n-sync` war schon installiert und deckt Code-Lokalisierung ab, nicht Übersetzung von Seitentexten; daher nichts installiert |
 | Claude (Übersetzung) | `en`, `tr`, `fr`, `ar`, `fa` aus `de.json`; Fachbegriffe wie im Tutor (`tutor/references/sprache.md`) | keine Muttersprachprüfung; die Prüfung (#101) hat Saeed an Claude übergeben: Tests, Zeichensetzung, Screenshots |
 | `site/screenshots.mjs` (`playwright-core` global, installiertes Chrome) | Ganzseiten-Bilder je Sprache bei 1280/375 px hell/dunkel, Dialog am Handy, Überlaufmeldung auch bei 1024 px; seit 2026-12-28 auch verborgene Inhalte und Richtung des Flowcharts | lokale Vorschau über `python -m http.server`, kein Beleg für das Deployment |
-| Design Director mit `impeccable` (2026-12-28) | Website prüfen und verbessern | Design Director plant nur und nennt den passenden installierten Skill; geprüft hat `impeccable` mit `axe-core` und Lighthouse |
+| Design Director mit `impeccable` (2026-12-28) | Website prüfen und verbessern | Design Director plant nur und nennt den passenden Skill; geprüft hat `impeccable` mit `axe-core` und Lighthouse; für die Bewegung diente `impeccable` als Checkliste |
 | `fonttools` mit `brotli` (2026-12-28) | Schriftdateien auf benötigte Zeichen kürzen | nur beim Erzeugen nötig, keine Abhängigkeit des Builds; Befehle in `docs/DESIGN.md` |
 
 Ablauf und Begründung der Animation: `docs/assets/hero/README.md`; Gestaltungsregeln: `docs/DESIGN.md`.
