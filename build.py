@@ -8,7 +8,6 @@ import json
 import re
 import shutil
 import sys
-import tempfile
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -21,8 +20,8 @@ def check(ok, message):
 
 
 SKILL = ROOT / "tutor"
-# Internal budget, not an official platform limit.
-KERN_LIMIT = 4000
+# Internal budget: OpenAI names no limit for project instructions, 5,000 characters for personal ones.
+KERN_LIMIT = 5000
 
 # ChatGPT-only adaptations: preserve the Claude/Gemini source and fail closed
 # when source wording changes instead of silently shipping an obsolete override.
@@ -80,7 +79,7 @@ check(not re.search(r"(?:references|modes)/", out), "offener Dateiverweis im Sys
 
 blocks = re.findall(r"<!-- kern -->\n(.*?)<!-- /kern -->", router, re.S)
 check(blocks, "keine <!-- kern -->-Abschnitte in SKILL.md")
-kern = "# Tutor – Kern\n\nDer vollständige Tutor steht in der Wissensdatei system-prompt.md; bei Fragen zu Modi und Abschnitten dort nachlesen.\n\n" \
+kern = "# Tutor – Kern\n\nDer vollständige Tutor steht in der Wissensdatei system-prompt.md; vor jeder Antwort dort den Abschnitt des gewählten Modus lesen.\n\n" \
        + "\n".join(b.strip() + "\n" for b in blocks)
 # Core keeps only command and purpose: aliases are in the full prompt, files do not exist there.
 kern = re.sub(r"^\| ([^|]+) \| [^|]+ \| ([^|]+) \| ([^|]+) \| [^|]+ \|$", r"| \1 | \3 |", kern, flags=re.M)
@@ -142,7 +141,7 @@ outputs = {
     "kern.md": kern.encode("utf-8"),
     "chatgpt/.agents/plugins/marketplace.json": (json.dumps(marketplace, indent=2) + "\n").encode("utf-8"),
     "chatgpt/plugins/tutor/plugin.json": (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-    "chatgpt/plugins/tutor/.claude-plugin/plugin.json": (json.dumps(claude_manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+    "claude/plugins/tutor/.claude-plugin/plugin.json": (json.dumps(claude_manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
     "chatgpt/plugins/tutor/LICENSE": (ROOT / "LICENSE").read_bytes(),
     "chatgpt/plugins/tutor/README.md": (ROOT / "packaging/plugin-README.md").read_bytes(),
     "chatgpt/plugins/tutor/assets/logo.svg": (ROOT / "packaging/logo.svg").read_bytes(),
@@ -152,12 +151,9 @@ for source in [SKILL / "SKILL.md"] + files:
         texts[source].encode("utf-8") if source in adapted else source.read_bytes())
     outputs["chatgpt/plugins/tutor/skills/tutor/" + source.relative_to(SKILL).as_posix()] = data
 
-# Claude Code previously shared this folder. Keep its pre-adaptation bytes in
-# a separate package so ChatGPT-specific instructions cannot leak across hosts.
-for relative, data in list(outputs.items()):
-    prefix = "chatgpt/plugins/tutor/"
-    if relative.startswith(prefix):
-        outputs[relative.replace(prefix, "claude/plugins/tutor/", 1)] = data
+# Claude Code gets its own package, so ChatGPT-specific instructions cannot reach it.
+for name in ("LICENSE", "README.md", "assets/logo.svg"):
+    outputs["claude/plugins/tutor/" + name] = outputs["chatgpt/plugins/tutor/" + name]
 for source in [SKILL / "SKILL.md"] + files:
     data = INLINE.sub(lambda _: universal, source.read_text(encoding="utf-8")).encode("utf-8") \
         if source == LATEX else source.read_bytes()
@@ -166,8 +162,7 @@ for source in [SKILL / "SKILL.md"] + files:
 archive = BytesIO()
 with ZipFile(archive, "w") as bundle:
     for path, data in sorted(outputs.items()):
-        # The OpenAI archive needs exactly one supported manifest, so the Claude manifest stays out.
-        if path.startswith("chatgpt/plugins/tutor/") and "/.claude-plugin/" not in path:
+        if path.startswith("chatgpt/plugins/tutor/"):
             entry = ZipInfo(path.removeprefix("chatgpt/plugins/tutor/"))
             # Fixed timestamps, permissions and host make the ZIP reproducible across OSes.
             entry.create_system = 3
@@ -176,11 +171,8 @@ with ZipFile(archive, "w") as bundle:
 outputs["tutor-chatgpt.zip"] = archive.getvalue()
 
 # Landing page: one page per language file in site/i18n/, German at docs/index.html.
-# The version is written once, as softwareVersion in the template.
 SITE = ROOT / "site"
 template = (SITE / "index.template.html").read_text(encoding="utf-8")
-version = re.search(r'"softwareVersion": "([^"]+)"', template)
-check(version, "softwareVersion fehlt in site/index.template.html")
 PLACEHOLDER = re.compile(r"\{\{([\w.]+)\}\}")
 # Per page, not per text: German at /tutor/, the others at /tutor/<lang>/; ar and fa right to left
 SITE_URL = "https://sae-l.github.io/tutor/"
@@ -217,7 +209,7 @@ for path in sorted((SITE / "i18n").glob("*.json"), key=lambda p: p.stem != "de")
         f'{" aria-current=\"page\"" if code == lang else ""}>{name} <small>[{code}]</small></a></li>'
         for code, name in LANGS.items())
     page_values = {
-        "lang": lang, "version": version.group(1), "dir": "rtl" if lang in ("ar", "fa") else "ltr",
+        "lang": lang, "version": manifest["version"], "dir": "rtl" if lang in ("ar", "fa") else "ltr",
         "url": url(lang), "root": root, "langname": LANGS[lang], "langcode": lang.upper(), "langlist": links,
         "alternates": "\n".join([f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in LANGS]
                                 + [f'<link rel="alternate" hreflang="x-default" href="{url("de")}">']),
@@ -228,41 +220,14 @@ for path in sorted((SITE / "i18n").glob("*.json"), key=lambda p: p.stem != "de")
     pages[Path("docs") / ("" if path.stem == "de" else path.stem) / "index.html"] = page.encode("utf-8")
 check(Path("docs/index.html") in pages, "site/i18n/de.json fehlt")
 
-dist = ROOT / "dist"
-check(not dist.is_symlink() and dist.resolve() == ROOT.resolve() / "dist",
-      "dist muss ein echtes Verzeichnis innerhalb des Repositorys sein")
-check(not dist.exists() or dist.is_dir(), "dist ist kein Verzeichnis")
-# Stage everything before replacing generated output; keep the backup if rollback fails.
-staging = Path(tempfile.mkdtemp(prefix=".build-", dir=ROOT))
-backup = staging / "previous"
-try:
-    for relative, data in outputs.items():
-        target = staging / "next" / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-    if dist.exists():
-        dist.rename(backup)
-    try:
-        (staging / "next").rename(dist)
-    except OSError:
-        if backup.exists():
-            backup.rename(dist)
-        raise
-    if backup.exists():
-        check(backup.resolve() == staging.resolve() / "previous", "unsicherer Sicherungspfad")
-        shutil.rmtree(backup)
-finally:
-    if backup.exists():
-        print(f"Vorherige Ausgabe gesichert unter {backup}", file=sys.stderr)
-    else:
-        check(staging.resolve().parent == ROOT.resolve() and staging.name.startswith(".build-"),
-              "unsicherer temporärer Pfad")
-        shutil.rmtree(staging)
-for relative, data in pages.items():
+# Everything is checked by now; dist/ is generated and in Git, so replace it as a whole.
+if (ROOT / "dist").exists():
+    shutil.rmtree(ROOT / "dist")
+for relative, data in [*((Path("dist") / path, data) for path, data in outputs.items()), *pages.items()]:
     (ROOT / relative).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / relative).write_bytes(data)
 print(f"dist/system-prompt.md: {len(out)} Zeichen")
 print(f"dist/kern.md: {len(kern)} Zeichen (Limit {KERN_LIMIT})")
 print("dist/chatgpt/: lokaler Marketplace mit Tutor-Plugin")
 print("dist/tutor-chatgpt.zip: Plugin-Archiv für ChatGPT")
-print(f"Landingpage {version.group(1)}: " + ", ".join(p.as_posix() for p in pages))
+print(f"Landingpage {manifest['version']}: " + ", ".join(p.as_posix() for p in pages))

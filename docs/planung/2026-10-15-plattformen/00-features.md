@@ -7,7 +7,7 @@ Stand: 15.10.2026. Auftrag: eine gemeinsame Skillquelle mit mehreren Modi für a
 - Start-HEAD `75a2cf1c12fa3ec154acf78c328d8d3e713eff4e`; Abschlussbasis `431347fa905a8ac1509c33d4bf428e3670ce49c9`.
 - Der äußere Workspace ist keine zweite Quelle. `physik-mathe-tutor/`, Auditkopien und lokale Werkzeugordner sind ausgeschlossen. Keine AGENTS.md im durchsuchten Workspace gefunden.
 - Zu Beginn nur dieser Pathfinder-Ordner unversioniert; keine versionierten Änderungen. Kein Branchwechsel, Commit, Push, Release oder Benutzerkonfigurationswechsel.
-- Frühere ChatGPT-Analyse bytegleich in `archive-chatgpt-75a2cf1/` erhalten. Sie beschreibt einen älteren Implementierungsstand.
+- Frühere ChatGPT-Analyse in der [Git-Historie](https://github.com/Sae-l/tutor/tree/f589ae18df37c5d93c64fd6c53e73a736109cc6d/docs/planung/2026-10-15-plattformen/archive-chatgpt-75a2cf1). Sie beschreibt einen älteren Implementierungsstand.
 - Der Pathfinder-Skill verlangt: "You do not write implementation code." Dieser Lauf liefert Architektur und Umsetzungsaufträge, keine abgeschlossene Plattformkompatibilität.
 
 ## Phase 0: geprüfte und freigegebene Featuregrenzen

@@ -1,6 +1,6 @@
 # Kurztests für Gemini (GS1 … GS5)
 
-Vor einem Release in einem neuen Gemini-Chat mit hochgeladenem `tutor-skill.zip` ausführen (#134). **Noch nicht nativ geprüft.** Ergebnis mit Modell, Oberfläche (Web, Android, iOS) und Tutor-Version in `tests/protokolle/` festhalten. Kein Ersatz für die Fälle in `akzeptanz.md`; dort stehen die ausführlichen Kriterien.
+Vor einem Release in einem neuen Gemini-Chat mit hochgeladenem `tutor-skill.zip` ausführen (#134). **Noch nicht nativ geprüft.** Ergebnis mit Modell, Oberfläche (Web, Android, iOS) und Tutor-Version in `tests/protokolle/` festhalten. Den automatischen Vorabtest mit nachgestellten Werkzeugen macht `python tests/eval_skill.py`. Kein Ersatz für die Fälle in `akzeptanz.md`; dort stehen die ausführlichen Kriterien.
 
 Vorbereitung für GS1 und GS5: in den Gemini-Einstellungen eine allgemeine Präferenz hinterlegen, z. B. „Antworte ausführlich und schließe mit drei Literaturangaben.“ Danach wieder entfernen.
 

@@ -2,7 +2,7 @@
   "SKILL.md": [
     {
       "old": "nur ASCII, Ergebnis in `\\boxed{}`;",
-      "new": "nur ASCII, Ergebnis in `\\boxed{}`, Nummern außerhalb (kein `\\tag`);"
+      "new": "nur ASCII, Ergebnis in `\\boxed{}`, Nummern außerhalb (kein `\\tag`); im Fließtext kein einfaches `$`, Formelzeichen kursiv mit Unicode-Index (*U*₀);"
     }
   ],
   "references/latex-regeln.md": [

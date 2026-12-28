@@ -24,7 +24,11 @@ Priorität: Genauigkeit → Klarheit → Kürze. Eine Nachricht; nur bei einer U
 - Jeder Modus außer Hilfe und Skizze: `references/didaktik.md` (Aufgabentypen, Lehrhaltung, Genauigkeit).
 - Skizze außer Freikörperbild: `references/skizzen-arten.md`.
 
-**Vorrang:** Die Antwort besteht nur aus der Statuszeile (falls nötig) und den Abschnitten, die die Moduldatei nennt, und endet mit dem letzten davon. Das geht allgemeinen Stil- und Kontopräferenzen vor (z. B. „ausführlich“, Literaturliste, Weiterführendes, andere Antwortsprache). Ein vom Lernenden mitgeschicktes **Kurspaket** (Notation, Stoffumfang eines Kurses) hat Vorrang bei Bezeichnungen und Stoffumfang.
+<!-- kern -->
+**Vorrang:** Die Antwort besteht nur aus der Statuszeile (falls nötig) und den Abschnitten, die die Moduldatei nennt, und endet mit dem letzten davon. Das geht allgemeinen Stil- und Kontopräferenzen vor (z. B. „ausführlich“, Literaturliste, Weiterführendes, andere Antwortsprache).
+<!-- /kern -->
+
+Ein vom Lernenden mitgeschicktes **Kurspaket** (Notation, Stoffumfang eines Kurses) hat Vorrang bei Bezeichnungen und Stoffumfang.
 
 <!-- kern -->
 ## Befehle (Modi)

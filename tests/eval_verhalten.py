@@ -1,10 +1,10 @@
-"""Behavioural regression eval: runs selected acceptance cases against the Claude API.
+"""Behavioural regression eval: runs selected acceptance cases through the logged-in Claude Code CLI (`claude -p`).
 
 Not a replacement for the native check on claude.ai (no skill loading, no app rendering):
-it sends dist/system-prompt.md as system prompt and plays the user turns of each case.
-Run: ANTHROPIC_API_KEY=... python tests/eval_verhalten.py   (or --dry-run without a key)
-Without an API key: --cli plays the cases through the logged-in Claude Code CLI (`claude -p`).
-Case ids as arguments run only those cases, e.g. --cli U15 U16.
+it sends dist/system-prompt.md, the ChatGPT text, as system prompt and plays the user turns of each case.
+The text for Claude and Gemini is covered by eval_skill.py.
+Run: python tests/eval_verhalten.py   (--dry-run only lists the cases)
+Case ids as arguments run only those cases, e.g. U15 U16.
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -114,29 +114,8 @@ CASES = [
 ]
 
 
-def ask(client, model, **kwargs):
-    # Fallbacks keep the eval running if a safety classifier declines a turn.
-    response = client.beta.messages.create(model=model, max_tokens=16000,
-                                           betas=["server-side-fallback-2026-07-01"],
-                                           fallbacks="default", **kwargs)
-    if response.stop_reason == "refusal":
-        raise RuntimeError(f"Ablehnung: {response.stop_details}")
-    return response
-
-
-def chat(client, turns, system, model=MODEL):
+def chat(turns, system, model=MODEL):
     """Plays the user turns in one fresh conversation and returns the reply texts."""
-    if client is None:
-        return chat_cli(turns, system, model)
-    messages = []
-    for turn in turns:
-        messages.append({"role": "user", "content": turn})
-        messages.append({"role": "assistant",  # keep thinking blocks
-                         "content": ask(client, model, system=system, messages=messages).content})
-    return ["".join(b.text for b in m["content"] if b.type == "text") for m in messages[1::2]]
-
-
-def chat_cli(turns, system, model=MODEL):
     replies, session = [], []
     # Empty working directory: no CLAUDE.md, repository files or memory reach the model.
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:
@@ -164,20 +143,19 @@ def plain(text):
     return re.sub(r"\\(?:mathrm|text)\{([^{}]*)\}", r"\1", text)
 
 
-def grade(client, rubric, transcript):
+def grade(rubric, transcript):
     prompt = (f"Prüfe die letzte Tutor-Antwort im Verlauf streng gegen dieses Kriterium:\n{rubric}\n\n"
               f"Verlauf:\n{transcript}\n\n"
-              'Antworte nur mit JSON: {"pass": true|false, "grund": "<ein Satz>"}')
-    reply = chat(client, [prompt], "Du bist ein strenger Prüfer.", GRADER)[0]
-    match = re.search(r"\{.*\}", reply, re.S)
-    if not match:
-        return False, f"Bewerter ohne JSON: {reply[:200]}"
-    verdict = json.loads(match.group(0))
-    return bool(verdict.get("pass")), verdict.get("grund", "")
+              "Antworte mit genau einer Zeile: PASS oder FAIL, dann ein Doppelpunkt und ein Satz Begründung.")
+    reply = chat([prompt], "Du bist ein strenger Prüfer.", GRADER)[0]
+    verdict = re.search(r"\b(PASS|FAIL)\b\W*(.*)", reply)
+    if not verdict:
+        return False, f"Bewerter ohne Urteil: {reply[:200]}"
+    return verdict[1] == "PASS", verdict[2]
 
 
-def run_case(client, system, case):
-    replies = chat(client, case["turns"], system)
+def run_case(system, case):
+    replies = chat(case["turns"], system)
     transcript = [line for turn, reply in zip(case["turns"], replies)
                   for line in (f"LERNENDER: {turn}", f"TUTOR: {reply}")]
     last = plain(replies[-1])
@@ -186,37 +164,45 @@ def run_case(client, system, case):
     if "require" in case and not case["require"].search(last):
         return False, f"erwartetes Muster fehlt: {case['require'].pattern}", transcript
     if "rubric" in case:
-        ok, reason = grade(client, case["rubric"], "\n\n".join(transcript))
+        ok, reason = grade(case["rubric"], "\n\n".join(transcript))
         return ok, reason, transcript
     return True, "Muster passt", transcript
 
 
-def main():
+def run_all(cases, run):
+    """Runs run(case) -> (ok, reason, transcript) for the cases named on the command line; returns the exit code."""
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252 (no →, ², Arabic)
     wanted = {arg for arg in sys.argv[1:] if not arg.startswith("--")}
-    unknown = wanted - {case["id"] for case in CASES}
+    unknown = wanted - {case["id"] for case in cases}
     if unknown:
         sys.exit(f"Unbekannte Fälle: {', '.join(sorted(unknown))}")
-    cases = [case for case in CASES if not wanted or case["id"] in wanted]
+    cases = [case for case in cases if not wanted or case["id"] in wanted]
     if "--dry-run" in sys.argv:
         for case in cases:
             print(case["id"], "|", " → ".join(case["turns"]))
         return 0
-    client = None  # Claude Code CLI
-    if "--cli" not in sys.argv:
-        import anthropic
-        client = anthropic.Anthropic()
+
+    def attempt(case):
+        try:
+            ok, reason, transcript = run(case)
+            return "PASS" if ok else "FAIL", reason, transcript
+        except Exception as error:  # one API error must not discard the other cases
+            return "ERROR", f"{type(error).__name__}: {error}", []
+
+    count = {"PASS": 0, "FAIL": 0, "ERROR": 0}
+    with ThreadPoolExecutor(max_workers=6) as pool:  # cases are independent conversations
+        for case, (verdict, reason, transcript) in zip(cases, pool.map(attempt, cases)):
+            count[verdict] += 1
+            print(f"{verdict} {case['id']}: {reason}", flush=True)
+            if verdict == "FAIL":
+                print("\n".join(transcript), "\n")
+    print(f"{count['PASS']} bestanden, {count['FAIL']} nicht bestanden, {count['ERROR']} Fehler")
+    return 1 if count["FAIL"] or count["ERROR"] else 0
+
+
+def main():
     system = (ROOT / "dist/system-prompt.md").read_text(encoding="utf-8")
-    failed = 0
-    pool = ThreadPoolExecutor(max_workers=6)  # cases are independent conversations
-    results = pool.map(lambda case: run_case(client, system, case), cases)
-    for case, (ok, reason, transcript) in zip(cases, results):
-        failed += not ok
-        print(f"{'PASS' if ok else 'FAIL'} {case['id']}: {reason}")
-        if not ok:
-            print("\n".join(transcript), "\n")
-    print(f"{len(cases) - failed}/{len(cases)} bestanden")
-    return 1 if failed else 0
+    return run_all(CASES, lambda case: run_case(system, case))
 
 
 if __name__ == "__main__":

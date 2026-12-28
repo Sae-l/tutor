@@ -93,7 +93,7 @@ tutor/
 kurse/                       optionale Kurspakete (z. B. mpg1.md), nicht Teil des Skills
 build.py                     erzeugt dist/ und bricht bei offenen Verweisen ab
 dist/system-prompt.md        alles in einer Datei (Wissensdatei für ChatGPT Projekt, Gemini)
-dist/kern.md                 Kern für Anweisungsfelder (≤ 4000 Zeichen), aus SKILL.md erzeugt
+dist/kern.md                 Kern für Anweisungsfelder (≤ 5000 Zeichen), aus SKILL.md erzeugt
 tests/                       Strukturtests, Akzeptanzfälle, Protokolle
 ```
 

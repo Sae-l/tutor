@@ -1,6 +1,6 @@
 # Bewertung: „KI-Lern-Plugins auf GitHub im Vergleich“
 
-Stand: 2026-10-27 · Planungsnotiz, keine Produktfreigabe. Untersuchte Codebasis: `main` bei `ae16a03`. Originalbericht unverändert in [`Bericht-Original.txt`](Bericht-Original.txt) (KI-erzeugt, mit Exportresten wie `[span_…]` und defekten LaTeX-Pfeilen).
+Stand: 2026-10-27 · Planungsnotiz, keine Produktfreigabe. Untersuchte Codebasis: `main` bei `ae16a03`. Originalbericht unverändert in der [Git-Historie](https://github.com/Sae-l/tutor/blob/f589ae18df37c5d93c64fd6c53e73a736109cc6d/docs/planung/2026-10-27-ki-lern-plugins/Bericht-Original.txt) (KI-erzeugt, mit Exportresten wie `[span_…]` und defekten LaTeX-Pfeilen).
 
 ## Kurzurteil
 

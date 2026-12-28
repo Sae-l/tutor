@@ -2,23 +2,19 @@
 
 Zwei Wege: das native Tutor-Plugin oder ein ChatGPT-Projekt mit Anweisung und Projektdatei. Beide werden aus denselben Dateien unter `tutor/` erzeugt. **Experimentell:** Paket und Build werden automatisch geprüft; eine echte ChatGPT-Abnahme ist noch offen. Es gibt keinen eigenen Server und keinen API-Schlüssel.
 
-## ChatGPT-Korrekturen vom 30.10.2026
+## Was in ChatGPT anders ist
 
-Der Arbeitsstand nach rc.5 enthält gezielte Anpassungen für ChatGPT in `packaging/chatgpt-overrides.json`. Der Build wendet sie auf Plugin und Projektdateien an, ohne die Claude-/Gemini-Skillquelle in `tutor/` zu verändern. Jede Ausgangsformulierung muss genau einmal vorkommen; veraltete oder ungültige Anpassungen brechen den Build vor dem Ersetzen der Ausgabe ab. Nur im unveröffentlichten Arbeitsstand vorhanden: Der Download des bisherigen Releases rc.5 enthält diese Korrekturen nicht.
+`packaging/chatgpt-overrides.json` enthält Ersetzungen, die der Build nur auf Plugin und Projektdateien anwendet; `tutor/` für Claude und Gemini bleibt unverändert, Claude Code hat ein eigenes Paket unter `dist/claude/plugins/tutor/`. Jede Ausgangsformulierung muss genau einmal vorkommen, sonst bricht der Build ab, bevor er etwas schreibt.
 
-Der Claude-Code-Marketplace verweist jetzt auf `dist/claude/plugins/tutor/`. Dort bleiben die bisherigen Skillbytes und die bisherige Fließtextanpassung erhalten; der ChatGPT-Export verwendet weiterhin `dist/chatgpt/plugins/tutor/`. Die nachfolgende Beschreibung des gemeinsamen Pakets in rc.5 ist historisch.
+- **Gleichungsnummern (#107):** stehen als Markdown außerhalb der Formel; kein `\tag`, auch ohne Box. `\boxed` bleibt erlaubt. Klartext erst, wenn auch unnummerierte Formeln scheitern. Der Fehler wurde in der Android-App beobachtet; der Tutor umgeht ihn nur.
+- **Formelzeichen im Fließtext:** kursiv mit Unicode-Index (*U*₀, *u*_C) statt mit einfachem `$`, das ChatGPT nicht rendert (U14).
+- **Skizze:** zuerst das eingebaute Diagramm in der Antwort, sonst eine Zeichnung als PNG, vom Python-Werkzeug selbst angezeigt. Roher SVG-Code, ein Downloadlink oder eine sandbox:-Einbettung allein gelten nicht als sichtbare Skizze.
 
-- **#95:** Eine neue Aufgabe erbt keinen früheren Einzelbefehl. `!an` speichert den Dauermodus; ein Einzelbefehl überschreibt ihn nur für die aktuelle Nachricht. `!aus` beendet ihn. Eigene Versuche und Konzeptfragen behalten ihre automatische Wahl.
-- **#107:** Gleichungsnummern stehen als Markdown außerhalb der Formel; kein `\tag`, auch ohne Box. `\boxed` bleibt erlaubt. Bei selektivem Nummerierungsfehler zuerst dieselbe Formel ohne Tag wiedergeben; Klartext erst, wenn auch normale unnummerierte Formeln scheitern. Der Fehler ist in den dokumentierten Android-App-Fällen beobachtet; der getestete Samsung-Internet-Browser zeigt ihn nicht. Tutor kann den proprietären App-Renderer nicht reparieren.
-- **Skizze:** Zuerst das eingebaute Diagramm in der Antwort (seit GPT-6, Oktober 2026), sonst eine kontrollierte Zeichnung als PNG, vom Python-Werkzeug selbst angezeigt; weder roher SVG-Code noch ein Downloadlink oder eine sandbox:-Einbettung allein gelten als sichtbare Skizze. Ohne passendes Werkzeug bleibt der beschriebene Fallback ehrlich als solcher gekennzeichnet.
-
-Nachweise und ausstehende native Prüfungen: [`tests/protokolle/2026-10-30-chatgpt-reparatur.md`](../tests/protokolle/2026-10-30-chatgpt-reparatur.md). Lokale Strukturtests und agentische Dialogprüfungen sind keine Import- oder Android-Darstellungsabnahme. Erst nach Update der tatsächlich installierten Version und Prüfung in einem neuen Chat kann die Plugin-Bereitschaft beurteilt werden.
+Nichts davon ist auf einer echten ChatGPT-Oberfläche abgenommen. Nachweise und offene Prüfungen: [`tests/protokolle/2026-10-30-chatgpt-reparatur.md`](../tests/protokolle/2026-10-30-chatgpt-reparatur.md), Schutzfälle in `tests/akzeptanz.md` (#32).
 
 ## Native Variante: Plugin-Archiv
 
-Stand v0.3.0-rc.9 (auf GitHub als „Latest“ veröffentlicht, 2026-12-28): Claude Code und Codex nutzen dasselbe Pluginpaket. Ab v0.3.0-rc.3 schreibt das ChatGPT-Paket einzelne Formelzeichen im Fließtext kursiv mit Unicode-Index (*U*₀, *u*_C) statt mit einfachem `$`, das ChatGPT nicht rendert; nicht nativ geprüft (U14). Seit v0.2.0-rc.3 gelten Schutzregeln auch für Bilder und Code; Check hilft nur an der ersten fehlerhaften Stelle. Ein persönlich verlangter Graph erlaubt seine nötigen Berechnungen. Die 14 Schutzregressionen in `tests/akzeptanz.md` müssen auf der tatsächlichen Oberfläche samt Endbildern geprüft werden. #32 bleibt bis dahin offen; Pakettests sind kein Nachweis der Modellregeltreue.
-
-Im Repository `python build.py` ausführen. Das erzeugte [`dist/tutor-chatgpt.zip`](../dist/tutor-chatgpt.zip) enthält das Plugin mit allen Skilldateien und Lizenz.
+Das fertige Archiv liegt im [neuesten Release](https://github.com/Sae-l/tutor/releases/latest). Selbst bauen: im Repository `python build.py` ausführen. Das erzeugte [`dist/tutor-chatgpt.zip`](../dist/tutor-chatgpt.zip) enthält das Plugin mit allen Skilldateien und Lizenz.
 
 1. In ChatGPT **Plugins** öffnen und den im eigenen Konto angebotenen Upload-/Aktualisierungsweg verwenden. Die aktuelle [offizielle Anleitung](https://learn.chatgpt.com/docs/plugins) unterscheidet persönliche Plugins, installierte Plugins und von Workspace-Admins synchronisierte GitHub-Quellen. Welche Upload-/Update-Funktion das konkrete Konto anbietet, muss dort geprüft werden; die frühere pauschale Admin-only-Aussage ist kein belastbarer Kontonachweis. Ein [lokaler Marketplace](#zusätzlicher-desktop-weg-lokaler-marketplace) ist ein zusätzlicher Desktop-Weg.
 2. `tutor-chatgpt.zip` unverändert auswählen, Importergebnis prüfen und das Plugin aktivieren.
@@ -69,7 +65,7 @@ Dieser Weg benötigt weder Codex CLI noch lokale Pluginquellen:
 3. [`dist/system-prompt.md`](../dist/system-prompt.md) unverändert als Projektdatei hinzufügen. Die Regeln sollen als Tutor-Anweisung verwendet werden; nur die Datei hochzuladen genügt nicht.
 4. Im Projekt einen neuen Chat beginnen und `hilfe` schreiben, danach eine Aufgabe mit `tipp` testen.
 
-Der Kern hat höchstens 4000 Zeichen. Das ist unser internes Budget, keine zugesicherte ChatGPT-Feldgrenze. Das vollständige Nachlesen einer Projektdatei wird durch den Upload nicht garantiert. Native Variante und Projektweg in getrennten Testgesprächen prüfen, damit nicht zwei Tutor-Anweisungen gleichzeitig wirken.
+Der Kern hat höchstens 5000 Zeichen. Das ist unser internes Budget: OpenAI nennt für Projektanweisungen keine Grenze, für persönliche Anweisungen bis zu 5000 Zeichen. Das vollständige Nachlesen einer Projektdatei wird durch den Upload nicht garantiert. Native Variante und Projektweg in getrennten Testgesprächen prüfen, damit nicht zwei Tutor-Anweisungen gleichzeitig wirken.
 
 Optional ein [Kurspaket](../kurse/mpg1.md) zusätzlich als Projektdatei hinzufügen. Notation und Stoffumfang gelten nur im passenden Kurs; das Kurspaket ist nicht Teil des Pluginpakets.
 
