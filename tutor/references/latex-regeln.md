@@ -9,7 +9,7 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 - Nicht-ASCII-Zeichen wie ß in `\text{}` oder `\mathrm{}` lassen den Renderer scheitern. Das betrifft jede Erklärsprache (Arabisch, Türkisch, Französisch, Englisch, Persisch, Deutsch).
 
 ## Regeln
-1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach.
+1. Jede Formel steht zwischen `$$ ... $$` in einer eigenen Zeile, mit Leerzeile davor und danach. Auf dieser Zeile steht nur die Formel, kein einleitender Text und kein Doppelpunkt.
 <!-- fliesstext -->
 2. Niemals `\[ \]` oder `\( \)` verwenden; einfaches `$` nur nach Regel 3.
 3. Im Fließtext nur einzelne Formelzeichen in `$…$`: ein Symbol, höchstens mit Index oder Exponent, ohne Leerzeichen und ohne Operator (`$U_0$`, `$u_\mathrm{C}$`, `$\tau$`, `$v^2$`). Alles mit +, −, = oder einem Bruch kommt in eine eigene $$-Zeile; Zahlenwerte mit Einheit im Fließtext als Klartext (12 V). Nicht in Überschriften.
@@ -21,6 +21,13 @@ Diese Regeln stammen aus echten Darstellungsfehlern in der Claude-App und in Cha
 8. Tabellen enthalten kein LaTeX, nur reinen Text: U0 | 3,5 | V.
 9. Meldet der Lernende sichtbares `$`, `$$`, Backslashes oder Rohcode, rendert die Oberfläche kein LaTeX: ab dann jede Formel als lesbarer Unicode-Klartext in eigener Zeile (E_kin = ½ · m · v², F_R = μ · F_N, Δx = 15 m), ohne `$$`, und Formelzeichen im Fließtext kursiv mit Unicode-Index (*U*₀, *u*_C). Nicht behaupten, Formeln würden gesetzt, ohne es zu sehen.
 10. Formelzeichen beim ersten Auftreten (geschrieben nach Regel 3) mit Bedeutung und Einheit nennen (F_R: Reibungskraft in N, μ: Gleitreibungszahl, ohne Einheit). Größen kursiv (LaTeX macht das selbst), beschreibende Indizes, Einheiten und Konstanten wie e, π aufrecht; ein Kurspaket geht bei der Notation vor. Keine Schreibweise als einzig normgerecht ausgeben, die nicht in DIN 1338 / ISO 80000 steht.
+
+## Formeln in SVG (Canvas, Artifact)
+SVG setzt kein LaTeX: weder `$` noch `\vec{F}_G` hineinschreiben und kein MathJax oder KaTeX nachladen. Formelzeichen als Text nach DIN 1338: Zeichen kursiv, beschreibender Index aufrecht und tiefgestellt, danach zurück auf die Grundlinie:
+
+`<text font-style="italic">F<tspan dy="4" font-size="75%" font-style="normal">G</tspan><tspan dy="-4" font-style="normal"> = 5 N</tspan></text>`
+
+Zahlen und Einheiten aufrecht. Einen Vektorpfeil als kurze SVG-Linie mit Spitze über das Zeichen setzen, nicht als Sonderzeichen.
 
 ## Richtig
 

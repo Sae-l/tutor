@@ -68,6 +68,37 @@ class BuildTests(unittest.TestCase):
             self.assertLess(text.index("(1) das eingebaute Diagramm"), text.index("PNG"), rel)
             self.assertIn("keine Regler", text, rel)
 
+    def test_gemini_sketch_goes_straight_to_canvas(self):
+        # #133/#134: Gemini's built-in visualisation excludes static technical drawings; it fell back to the image generator.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/modes/skizze.md", "dist/claude/plugins/tutor/skills/tutor/modes/skizze.md"):
+            text = self.read(rel)
+            self.assertIn("**Sichtbares Bild in Gemini:**", text, rel)
+            self.assertNotIn("Gemini: Visualisierung im Chat", text, rel)
+        for rel in ("dist/system-prompt.md", "dist/chatgpt/plugins/tutor/skills/tutor/modes/skizze.md"):
+            self.assertNotIn("Sichtbares Bild in Gemini", self.read(rel), rel)
+        for rel in ("tutor/modes/skizze.md", "dist/system-prompt.md",
+                    "dist/chatgpt/plugins/tutor/skills/tutor/modes/skizze.md"):
+            self.assertIn("**Nie ein Bildgenerator**", self.read(rel), rel)
+
+    def test_router_requires_reading_mode_file_and_ranks_above_preferences(self):
+        # #134: Gemini improvised from the command table and mixed in general user preferences.
+        self.assertEqual(self.build().returncode, 0)
+        for rel in ("tutor/SKILL.md", "dist/system-prompt.md"):
+            text = self.read(rel)
+            self.assertIn("**Pflicht vor jeder Antwort:**", text, rel)
+            self.assertIn("**Vorrang:**", text, rel)
+        row = next(line for line in self.read("tutor/SKILL.md").splitlines() if line.startswith("| `!hilfe`"))
+        self.assertIn("@tutor", row)
+
+    def test_svg_index_example_is_upright_and_returns_to_baseline(self):
+        # DIN 1338: descriptive index upright; tspan inherits italic and dy shifts all following text.
+        text = self.read("tutor/references/latex-regeln.md")
+        example = re.search(r"<text font-style=\"italic\">.*?</text>", text).group(0)
+        self.assertIn('font-style="normal"', example)
+        shifts = [int(value) for value in re.findall(r'dy="(-?\d+)"', example)]
+        self.assertEqual(sum(shifts), 0, "following text must return to the baseline")
+
     def test_no_urdu_triggers_left(self):
         # rc.4 replaced Urdu by Persian; these letters exist only in Urdu.
         for path in (ROOT / "tutor").rglob("*.md"):

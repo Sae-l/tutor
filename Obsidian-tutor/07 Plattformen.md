@@ -63,6 +63,8 @@ Die [offizielle Skill-Anleitung](https://support.google.com/gemini/answer/170942
 
 Voraussetzungen laut Google: 18+, aktiviertes „Keep Activity“, Hochladen nur im Web oder in der Mac-App; Aufruf mit `/` oder `@`, sonst automatische Auswahl. „Keep Activity“ betrifft die Datenentscheidung im eigenen Konto; diese Dokumentation verändert keine Aktivitätseinstellung. Nach der Installation explizite und automatische Aktivierung, Modulzugriff und dieselben Verhaltensfälle getrennt prüfen. Es liegt kein Testergebnis für Tutor vor.
 
+Seit 2026-12-28 (unveröffentlicht, #133/#134) verlangt der Skill, die Moduldatei vor jeder Antwort zu lesen, stellt seine Abschnitte über allgemeine Nutzerpräferenzen und zeichnet technische Skizzen in Gemini sofort als statisches SVG im Canvas. Geprüft ist das nur nachgestellt mit Claude-Modellen und Werkzeug-Attrappen (`tests/protokolle/2026-12-28-gemini-simulation.md`); die fünf Kurztests in `tests/gemini-smoke-tests.md` stehen in Gemini aus.
+
 ## Gemini: Gem-Weg (auslaufend)
 
 Gems werden laut [Google](https://support.google.com/gemini/answer/18560919) für private Konten ab November 2026 und für Workspace 2027 in Skills umgewandelt. Der Weg bleibt nur bis dahin als Zusatz.
@@ -94,7 +96,7 @@ Dokumentenlage, kein nativer Test. Ob ein Skill das eingebaute Diagramm auslöse
 |---|---|---|---|
 | Claude | Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 | [Web und Desktop](https://support.claude.com/en/articles/13979539-use-custom-visuals-in-chat-and-cowork) | nicht in den Apps für iOS und Android; dort PNG aus Code |
 | ChatGPT | [GPT-6.3 Astra](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) seit 11.12.2026, daneben GPT-6 Sol und Luna | [seit 7.10.2026 auf Web und in aktuellen Apps](https://www.techrepublic.com/article/news-gpt-6-intelligent-ui-charts-forms/), auch über [Visualize](https://learn.chatgpt.com/docs/visualizations) | nicht bei Denkaufwand „Pro“; eingebettete eigene Bilder laut [Nutzerbericht](https://community.openai.com/t/user-uploaded-images-no-longer-render-inline-including-in-previously-working-chatgpt-responses/1429669) seit Dezember teils unsichtbar |
-| Gemini | Gemini 4 Carbon, Neon, Helium (November/Dezember 2026) | [seit April 2026](https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/), laut Google Modell „Pro“ im Web und „help me visualize“ | neigt zu interaktiven Apps mit erfundenen Werten (Protokoll 2026-11-13, Fall E); Skill-Upload [nur im Web](https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DAndroid) |
+| Gemini | Gemini 4 Carbon, Neon, Helium (November/Dezember 2026) | [seit April 2026](https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/), laut Google Modell „Pro“ im Web und „help me visualize“ | nur für Graphen genutzt, technische Skizzen gehen seit 2026-12-28 direkt ins Canvas (#133); neigt zu interaktiven Apps mit erfundenen Werten (Protokoll 2026-11-13, Fall E); Skill-Upload [nur im Web](https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DAndroid) |
 
 ## ChatGPT-Korrekturstand vom 30.10.2026
 
