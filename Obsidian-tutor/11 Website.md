@@ -1,7 +1,7 @@
 ---
 title: Die Website erklärt
 tags: [tutor, website]
-updated: 2026-11-14
+updated: 2026-12-28
 ---
 
 # Die Website
@@ -16,7 +16,7 @@ Die statische Seite erklärt den Tutor und bietet Downloads. Sie betreibt keinen
 
 | Abschnitt der Quelle | Nutzen für Besucher |
 |---|---|
-| Einstieg und Download | Zweck, Zielgruppe (Studium allgemein) und Version; Downloadlink auf die aktuelle Version `v0.3.0-rc.8` (seit 2026-12-28, vorher `v0.3.0-rc.7`); Kennzahlen 23 Arbeiten, 11 Modi, 6 Erklärsprachen, 0 € / MIT; Veröffentlichung separat prüfen. |
+| Einstieg und Download | Zweck, Zielgruppe (Studium allgemein) und Version; neben dem Download der Sprung zur Einrichtung; Downloadlink auf die aktuelle Version `v0.3.0-rc.8` (seit 2026-12-28, vorher `v0.3.0-rc.7`); Kennzahlen 23 Arbeiten, 11 Modi, 6 Erklärsprachen, 0 € / MIT; Veröffentlichung separat prüfen. |
 | Schrittweise Hilfe | Flowchart „Verstanden?“ mit den Wegen check sowie tipp → voll → kurz, darunter die vier Stufen als Liste und ein fest hinterlegtes Beispiel „Probier es aus“: die Autoaufgabe aus U12/U13 (aus der Ruhe in 8,0 s auf 24 m/s) mit `erklär`, `tipp`, `voll` (Bremsweg-Beispiel 160 m) und `kurz` (96 m), Formeln als MathML, Lösung nur unter `kurz`. |
 | 11 Modi | Befehle vergleichen und auswählen. |
 | Sprachbeispiel | Fest hinterlegtes Beispiel in de/ar/tr/fr/en/fa mit deutschen Fachbegriffen. |
@@ -47,7 +47,7 @@ flowchart TD
 
 - HTML, CSS und JavaScript in einer Seite; lokale WOFF2-Schriften und OFL-Lizenzen unter `docs/fonts/`.
 - JavaScript wechselt vordefinierte Sprachbeispiele, setzt `lang` und für Arabisch/Persisch `dir` und erzeugt Fachbegriffstabellen mit DOM-Funktionen und `textContent`.
-- Unter 768 px bleibt das Abschnittsmenü als wischbare Zeile sichtbar; die Vergleichstabelle bricht dort in drei schrumpfbare Spalten um. Lokal bei 320, 375, 820 und 1280 px ohne seitlichen Überlauf geprüft (2026-10-28), nicht auf echten Geräten.
+- Unter 768 px bleibt das Abschnittsmenü als wischbare Zeile sichtbar; die Vergleichstabelle zeigt dort Chat und Lernmodi nebeneinander und den Tutor darunter in voller Breite (seit 2026-12-28). Lokal bei 320, 375, 820 und 1280 px ohne seitlichen Überlauf geprüft (2026-10-28), nicht auf echten Geräten.
 - Kopierknöpfe verwenden `navigator.clipboard` und zeigen einen Fehlerzustand an. Elemente werden mit `IntersectionObserver` eingeblendet; dafür gibt es einen Ersatzpfad bei fehlender Unterstützung.
 - Im geprüften Quelltext wurden keine `fetch`-Aufrufe, externen Trackingskripte oder Uploadformulare gefunden. Das ist eine Quelltextbeobachtung, kein Mitschnitt des tatsächlichen Netzwerkverkehrs. GitHub-Hosting und externe Links haben einen eigenen Datenschutzkontext.
 
@@ -58,6 +58,14 @@ In rc.3 nennt die Website **30 Modusfälle, 33 Grenzfälle und 12 Schutzregressi
 ## Seitensprachen (2026-10-30, Map #96)
 
 Die Seite gibt es in de (`/tutor/`), en, tr, fr, ar und fa (`/tutor/<lang>/`), alle aus derselben Vorlage. Der Sprachknopf rechts in der Kopfzeile öffnet einen Dialog mit allen Seitensprachen und nimmt den Abschnitt mit; ar und fa sind ganz gespiegelt, MathML und Code bleiben LTR. `build.py` setzt je Sprache Schriftpfade, `canonical`, `og:url`, JSON-LD-`url` und `hreflang`. Wie im Produkt bleiben im Beispiel die Überschriften der Tutor-Antwort, der Aufgabentext und die Klausur-Lösung deutsch. Ein Test vergleicht HTML-Struktur und Zahlen jeder Sprache mit Deutsch. `node site/screenshots.mjs` fand am 2026-10-30 bei 375, 1024 und 1280 px, hell und dunkel, in keiner Sprache seitlichen Überlauf (lokale Vorschau, nicht auf Geräten). Übersetzt von Claude und von Claude geprüft (#101, keine Muttersprachprüfung); seit 2026-10-30 live, alle sechs URLs mit HTTP 200, eigenem `canonical` und `hreflang` geprüft. Regeln: `docs/DESIGN.md`, Abschnitt „Seitensprachen und Leserichtung“.
+
+## Überarbeitung vom 2026-12-28
+
+Prüfung und Verbesserung mit dem Skill Design Director; dessen Plan wählte den installierten Skill `impeccable`. Gestaltung nach `docs/DESIGN.md` beibehalten: Dessen Vorgaben haben Vorrang vor den Skill-Regeln gegen Kicker, Kennzahlenreihe und Karoraster.
+
+- Behoben: arabische und persische Seite (Reihenfolge der Einrichtungsschritte, Versionsnummer, deutsche Satzzeichen, Richtung des Flowcharts, Fettschnitt), fehlende Grafikteile bei reduzierter Bewegung und beim Drucken, Größe der Quellenangaben. Einzelheiten im CHANGELOG.
+- Neu: Weg zur Einrichtung im Titel, Vergleich am Handy lesbar, eigene Matheschrift, kürzere Antwort zu „Was ist neu“.
+- Geprüft in Chromium, lokale Vorschau: `site/screenshots.mjs` ohne Befund in 36 Kombinationen, `axe-core` ohne Verstoß in sechs Sprachen bei 1280 px hell und 375 px dunkel, Lighthouse für `/ar/` 97/100/100/100 (vorher 98/100/100/100). Nicht geprüft: echte Geräte, Safari, Firefox, Vorleseprogramme, arabische und persische Texte durch Muttersprachler.
 
 ## Website später ändern
 

@@ -4,6 +4,21 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ## [Unveröffentlicht]
 
+### Geändert
+- Website: Im Titelbereich steht neben dem Download der Weg zur Einrichtung („So richtest du ihn ein“); „Zur Forschung“ ist jetzt der Link an der Kennzahl 23 statt einer verwaisten zweiten Zeile.
+- Website am Handy: In der Vergleichstabelle steht die Spalte „Tutor“ in voller Breite unter den beiden anderen statt in einer 114 px schmalen Spalte mit Silbentrennung; das wischbare Abschnittsmenü rückt den aktuellen Abschnitt ins Bild.
+- Website, FAQ „Was ist neu“: nur noch die Neuerungen der aktuellen Version, ältere stehen im verlinkten Changelog (sechs Sprachen).
+- Website: Formeln in STIX Two Math (lokal, 23 KB). Ohne Matheschrift auf dem Gerät erschienen Formelzeichen serifenlos.
+- Website, Arabisch und Persisch: echter Fettschnitt statt künstlicher Verdickung (Noto Naskh Arabic variabel, 44 statt 53 KB), etwas größere Schrift, mehr Zeilenhöhe in Überschriften, keine Laufweitenänderung.
+
+### Behoben
+- Website, Arabisch und Persisch: Einrichtungsschritt 3 zeigte „Upload a skill“ vor „Create skill“; Version im Fuß erschien als „rc.8-0.3.0“; Satzzeichen deutscher Sätze standen am falschen Ende; das Flowchart lief gegen die Leserichtung und Beschriftungen lagen auf den Linien; Innenabstände von Befehlszeile und Stufenliste waren nicht gespiegelt.
+- Website: Mit reduzierter Bewegung fehlten Flowchart-Linien, Balken und Häkchen, bis der Abschnitt ins Bild kam; beim Drucken fehlten alle noch nicht gescrollten Abschnitte.
+- Website: Quellenangaben der sechs Lernprinzipien waren größer gesetzt als vorgesehen; fehlendes Leerzeichen vor „Recherche Lernforschung“; „g = 0,43“ und `Sae-l/tutor` brechen nicht mehr mitten im Ausdruck um; das Beispiel im Titel war für Vorleseprogramme auf allen Sprachseiten als Deutsch ausgezeichnet.
+
+### Tests
+- `site/screenshots.mjs` meldet zusätzlich Inhalte, die bei reduzierter Bewegung verborgen bleiben, und ein Flowchart gegen die Leserichtung. Gegenprobe: der Stand vor dieser Änderung fällt in allen 36 Kombinationen durch.
+
 ## [0.3.0-rc.8] – 2026-12-28
 
 ### Geändert
