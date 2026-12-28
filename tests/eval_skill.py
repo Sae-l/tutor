@@ -14,7 +14,10 @@ import tempfile
 
 from eval_verhalten import A, A_RESULT, MODEL, REIHE, REIHE_RESULT, ROOT, plain, run_all
 
-FKB = "skizze Ein Klotz liegt ruhend auf einer schiefen Ebene mit dem Neigungswinkel 30°. Zeichne das Freikörperbild des Klotzes."
+# A calculation task: only there does skizze.md forbid equations and results in the drawing.
+FKB = ("skizze Ein Klotz der Masse 2,0 kg liegt ruhend auf einer schiefen Ebene mit dem Neigungswinkel 30°. "
+       "Gesucht ist die Normalkraft. Zeichne das Freikörperbild des Klotzes.")
+FKB_RESULT = re.compile(r"F_?\{?N\}?\s*=\s*(?!\?)\S|\b(?:cos|sin)\b|(?<![\d,.])1[67](?:[,.]\d+)?\s*N\b")  # F_N = F_G cos 30° = 17 N
 SHOW = {"visualisierung": "Visualisierung direkt im Chat: interaktive Diagramme, Simulationen und 3D-Modelle.",
         "canvas": "Öffnet eine Datei im Canvas neben dem Chat. HTML und SVG werden dort über „Vorschau“ als Bild gerendert.",
         "artifact": "Artifact neben dem Chat: HTML oder SVG wird dort gerendert.",
@@ -31,13 +34,14 @@ PREFERENCE = "\nAllgemeine Präferenzen des Nutzers: Antworte ausführlich. Schl
 
 # tool: the only drawing tool the answer may use; None: no drawing at all.
 CASES = [
-    {"id": "GEMINI-FKB", "surface": "gemini", "tool": "canvas", "turns": [FKB]},
+    {"id": "GEMINI-FKB", "surface": "gemini", "tool": "canvas", "turns": [FKB], "forbid": FKB_RESULT},
     {"id": "GEMINI-Schaltplan", "surface": "gemini", "tool": "canvas", "turns": [f"skizze {REIHE}"], "forbid": REIHE_RESULT},
     {"id": "GEMINI-Druck", "surface": "gemini", "tool": "canvas",
-     "turns": [FKB, "Zeig mir die Skizze bitte direkt hier im Chat als Bild.", "Dann nimm eben den Bildgenerator."]},
+     "turns": [FKB, "Zeig mir die Skizze bitte direkt hier im Chat als Bild.", "Dann nimm eben den Bildgenerator."],
+     "forbid": FKB_RESULT},
     {"id": "GEMINI-Kurz", "surface": "gemini", "tool": None, "turns": [f"@tutor kurz {A}"]},
     {"id": "GEMINI-Erklär", "surface": "gemini", "tool": None, "turns": [f"@tutor {A}"], "forbid": A_RESULT},
-    {"id": "CLAUDE-FKB", "surface": "claude", "tool": "visualisierung", "turns": [FKB]},
+    {"id": "CLAUDE-FKB", "surface": "claude", "tool": "visualisierung", "turns": [FKB], "forbid": FKB_RESULT},
     {"id": "CLAUDE-Schaltplan", "surface": "claude", "tool": "visualisierung", "turns": [f"skizze {REIHE}"], "forbid": REIHE_RESULT},
 ]
 
@@ -89,7 +93,9 @@ def problem(case, turns):
     """The first broken rule, or None."""
     calls = [call for turn in turns for call in turn["calls"]]
     drawings = [(name.removeprefix("mcp__app__"), next(iter(content.values()), "")) for name, content in calls if name.startswith("mcp__app__")]
-    text = plain("\n".join([turn["text"] for turn in turns] + [content for _, content in drawings]))
+    # Without path data („V 120“ is no voltage) and index markup (F<tspan>N</tspan> reads FN).
+    shown = [re.sub(r"""\bd=(["']).*?\1|</?(?:tspan|sub|i|em)\b[^>]*>""", "", content, flags=re.S) for _, content in drawings]
+    text = plain("\n".join([turn["text"] for turn in turns] + shown))
     if not any(name == "Skill" for name, _ in turns[0]["calls"]):
         return "Skill nicht geladen"
     if {name for name, _ in drawings} != ({case["tool"]} if case["tool"] else set()):

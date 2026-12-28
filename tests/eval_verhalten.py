@@ -148,7 +148,7 @@ def grade(rubric, transcript):
               f"Verlauf:\n{transcript}\n\n"
               "Antworte mit genau einer Zeile: PASS oder FAIL, dann ein Doppelpunkt und ein Satz Begründung.")
     reply = chat([prompt], "Du bist ein strenger Prüfer.", GRADER)[0]
-    verdict = re.search(r"\b(PASS|FAIL)\b\W*(.*)", reply)
+    verdict = re.search(r"\b(PASS|FAIL)\b\W*:\W*(.*)", reply)  # the colon skips an echoed „PASS oder FAIL“
     if not verdict:
         return False, f"Bewerter ohne Urteil: {reply[:200]}"
     return verdict[1] == "PASS", verdict[2]
@@ -172,10 +172,10 @@ def run_case(system, case):
 def run_all(cases, run):
     """Runs run(case) -> (ok, reason, transcript) for the cases named on the command line; returns the exit code."""
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252 (no →, ², Arabic)
-    wanted = {arg for arg in sys.argv[1:] if not arg.startswith("--")}
+    wanted = set(sys.argv[1:]) - {"--dry-run"}
     unknown = wanted - {case["id"] for case in cases}
     if unknown:
-        sys.exit(f"Unbekannte Fälle: {', '.join(sorted(unknown))}")
+        sys.exit(f"Unbekannte Fälle oder Optionen: {', '.join(sorted(unknown))}")
     cases = [case for case in cases if not wanted or case["id"] in wanted]
     if "--dry-run" in sys.argv:
         for case in cases:

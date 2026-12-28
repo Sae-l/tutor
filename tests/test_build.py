@@ -431,10 +431,34 @@ e.run_case = run_case; sys.argv = ["eval"]; sys.exit(e.main())""")
         # A JSON verdict broke on quoted formulas such as \\mathrm{s}.
         result = self.run_eval_code("""
 import eval_verhalten as e
-for reply in (r"FAIL: Die Antwort nennt \\mathrm{s} = 25 m.", "**PASS**: alles richtig, kein FAIL", "keine Ahnung"):
+for reply in (r"FAIL: Die Antwort nennt \\mathrm{s} = 25 m.", "**PASS**: alles richtig, kein FAIL", "keine Ahnung",
+              "PASS oder FAIL: FAIL, das Ergebnis steht da."):
     e.chat = lambda *a, reply=reply, **k: [reply]
     print(e.grade("Kriterium", "Verlauf")[0])""")
-        self.assertEqual(result.stdout.split(), ["False", "True", "False"], result.stderr)
+        self.assertEqual(result.stdout.split(), ["False", "True", "False", "False"], result.stderr)
+
+    def test_behaviour_eval_rejects_unknown_options(self):
+        # --dryrun used to be ignored and started all conversations.
+        result = self.run_eval_code("""
+import eval_verhalten as e
+e.run_case = lambda system, case: (True, "ok", []); sys.argv = ["eval", "--dryrun"]; sys.exit(e.main())""")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("--dryrun", result.stderr)
+        self.assertNotIn("PASS", result.stdout)
+
+    def test_skill_eval_finds_the_solution_in_drawings(self):
+        result = self.run_eval_code("""
+import eval_skill as e
+cases = {case["id"]: case for case in e.CASES}
+def leak(id, svg):
+    calls = [("Skill", {}), ("mcp__app__" + cases[id]["tool"], {"inhalt": svg})]
+    return bool(e.problem(cases[id], [{"calls": calls, "text": ""}]))
+force = 'F<tspan dy="4">N</tspan><tspan dy="-4"> = </tspan>'
+for id in ("GEMINI-FKB", "GEMINI-Druck", "CLAUDE-FKB"):
+    print(leak(id, f"<text>{force}F_G cos 30°</text>"), leak(id, "<text>16,99 N</text>"), leak(id, f"<text>{force}?</text>"))
+for id in ("GEMINI-Schaltplan", "CLAUDE-Schaltplan"):  # V is also a path command
+    print(leak(id, '<text>U<tspan dy="4">2</tspan> = 8 V</text>'), leak(id, '<path d="M 60 8 V 120"/>'))""")
+        self.assertEqual(result.stdout.split(), ["True", "True", "False"] * 3 + ["True", "False"] * 2, result.stderr)
 
     def test_skill_eval_judges_tool_use(self):
         result = self.run_eval_code("""

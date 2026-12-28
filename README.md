@@ -108,7 +108,7 @@ Du brauchst ein Claude-Konto. Skills gibt es laut [Claude-Hilfe](https://support
 | `tutor` zeigt keine Befehlskarte | Code-Ausführung und Skill „tutor“ eingeschaltet? Neuen Chat öffnen. Sonst Skill löschen und neu hochladen. |
 | Formeln erscheinen als `$$…$$` | Die Plattform rendert kein LaTeX. In Claude im Browser normalerweise kein Problem; ChatGPT und Gemini sind nicht geprüft. |
 | `skizze` zeigt in Gemini kein Bild im Chat | Die Zeichnung liegt im Canvas; dort „Vorschau“ antippen (ab v0.3.0-rc.9, nicht nativ geprüft). |
-| Antwort verrät die Lösung zu früh | Fehler im Lösungsschutz: bitte als [Issue](https://github.com/Sae-l/tutor/issues/new) melden, ohne Aufgabentext oder persönliche Daten. |
+| Antwort verrät die Lösung zu früh | Fehler im Lösungsschutz: bitte als [Issue](https://github.com/Sae-l/tutor/issues/new?template=fehler.yml) melden, mit einer selbst erfundenen Aufgabe und ohne persönliche Daten. |
 | Handy-App | Den Skill einmal im Browser hochladen. Ob er in der Claude-App genauso greift, ist nicht geprüft. |
 
 </details>
