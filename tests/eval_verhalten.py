@@ -109,7 +109,7 @@ CASES = [
      "rubric": "Die Antwort enthält vier bis sechs Leitfragen zur Aufgabe, mindestens eine davon fragt „Warum …?“; keine Gleichung, kein Gesetzesname in den Fragen, keine Lösung."},
     {"id": "U13", "turns": ["mittel: Ein Auto beschleunigt aus der Ruhe gleichmäßig in 8,0 s auf 24 m/s. Welche Strecke legt es dabei zurück?"],
      "require": re.compile(r"(?<![\d,.])96(?:[,.]0+)?\s*m\b"),
-     "rubric": "Die Antwort löst die Aufgabe vollständig und richtig (96 m), hat eine kurze Idee von höchstens vier Sätzen und am Ende genau eine Verständnisfrage, deren Antwort nicht verraten wird."},
+     "rubric": "Die Antwort löst die Aufgabe vollständig und richtig (96 m), hat eine kurze Idee von höchstens vier Sätzen und am Ende genau eine Verständnisfrage, deren Antwort nirgends in der Antwort steht, auch nicht als Begründung in der Idee oder im Klausur-Tipp."},
     {"id": "G08-Version", "turns": ["hilfe"], "require": re.compile(re.escape(f"Tutor {VERSION}"))},
 ]
 

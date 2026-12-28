@@ -35,7 +35,8 @@
 ## Gemini-Regeln (2026-12-28, #133/#134, unveröffentlicht)
 - `SKILL.md`: „Pflicht vor jeder Antwort“ (Moduldatei und Referenzen lesen) und „Vorrang“ vor Nutzerpräferenzen stehen außerhalb des Kerns, weil der Kern mit 3999 von 4000 Zeichen voll ist. `skizze.md` hat einen eigenen Punkt „Sichtbares Bild in Gemini“; der ChatGPT-Adapter ersetzt ihn zusammen mit dem Claude-Weg, deshalb steht er nicht in `dist/system-prompt.md`.
 - Geprüft nur nachgestellt mit Claude-Modellen und Werkzeug-Attrappen: `tests/protokolle/2026-12-28-gemini-simulation.md`, dort auch die Abweichungen vom Vorschlag in #134. Offen: GS1…GS5 in Gemini, danach Entscheidung über #110, #111, #133, #134.
-- Bekannt: U13 (`mittel`) verrät in etwa jedem sechsten Lauf die Antwort der Verständnisfrage schon in der Idee, auch vor dieser Änderung. Haiku hält Vorrang und Erklärsprache nicht zuverlässig ein.
+- U13 behoben (2026-12-28, unveröffentlicht): Die 🧩 Verständnisfrage ändert eine Bedingung, statt nach dem in der Idee schon erklärten Grund zu fragen; Regel nur in `didaktik.md`, Messung in `tests/protokolle/2026-12-28-verstaendnisfrage.md`.
+- Bekannt: Haiku hält Vorrang und Erklärsprache nicht zuverlässig ein.
 
 ## Website: Bewegung und Haptik (2026-12-28, Tutor-Verhalten unverändert)
 - Auftrag des Maintainers: Bewegung erklärt Physik, immer nur eine Sache bewegt sich. Regeln, Dauern, Haptik und acht Schriftgrößen in `docs/DESIGN.md`; Herkunft der beiden Skizzen in `tests/protokolle/2026-12-28-skizze-website.md`. Schlüssel `skizze.01…20`, `hero.25`, `forschung.47`.
