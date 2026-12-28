@@ -1,4 +1,5 @@
-// Screenshots of every page language at 1280 and 375 px, light and dark, plus overflow check.
+// Screenshots of every page language at 1280 and 375 px, light and dark. Reports overflow, content that stays
+// hidden with reduced motion, and labels in the wrong place on right-to-left pages.
 // Usage: python -m http.server 8767 --directory docs, then node site/screenshots.mjs http://localhost:8767/ <out-dir>
 // Needs global playwright-core and an installed Chrome (as docs/assets/hero/render.mjs).
 import { execSync } from "node:child_process";
@@ -27,6 +28,14 @@ for (const lang of ["de", "en", "tr", "fr", "ar", "fa"]) {
           if (r.width && (r.right > vw + 1 || r.left < -1)) hits.push(`${el.tagName.toLowerCase()}.${el.className} ${Math.round(r.left)}..${Math.round(r.right)}`);
           if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === "hidden") hits.push(`clipped ${el.tagName.toLowerCase()}.${el.className}`);
         }
+        // Reduced motion shows everything at once, without scrolling
+        for (const el of document.querySelectorAll(".reveal, .stagger, .flow svg *, .track i, .yes path, .draw *, tbody tr")) {
+          const s = getComputedStyle(el);
+          if (s.opacity === "0" || parseFloat(s.strokeDashoffset) || s.transform !== "none") hits.push(`hidden ${el.tagName.toLowerCase()} in .${el.parentNode.className.baseVal ?? el.parentNode.className}`);
+        }
+        // The flowchart runs in reading direction: photo of the task first, kurz last
+        const nodes = [...document.querySelectorAll(".flow .node")].map(n => n.getBoundingClientRect().left);
+        if (nodes[0] && (nodes[0] < nodes.at(-1)) === (document.dir === "rtl")) hits.push("flowchart against reading direction");
         return hits.slice(0, 5);
       });
       if (bad.length) problems.push(`${lang} ${width} ${scheme}: ${bad.join("; ")}`);
@@ -40,4 +49,4 @@ for (const lang of ["de", "en", "tr", "fr", "ar", "fa"]) {
   }
 }
 await browser.close();
-console.log(problems.length ? problems.join("\n") : "no overflow");
+console.log(problems.length ? problems.join("\n") : "no problems");

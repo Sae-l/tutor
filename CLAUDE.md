@@ -32,6 +32,11 @@
 - Neue Version als aktuell: Versionsnummer für die Website nur in `softwareVersion` in `site/index.template.html` ändern (überall sonst steht `{{version}}`), dann `python build.py`; außerdem `packaging/chatgpt-plugin.json` und die Kopfzeile in `tutor/modes/hilfe.md` („Tutor <version>“, der Build prüft die Gleichheit), README, `SECURITY.md`, `CONTRIBUTING.md`, `docs/CHATGPT.md`, Vault-Notizen 00/07/11/13 und hier nachziehen. Die README-Animation enthält absichtlich keine Versionsnummer.
 - Website und README nach dem Merge prüfen: CI und „pages build and deployment“ auf `main` grün, `https://sae-l.github.io/tutor/` zeigt die Änderung.
 
+## Website-Überarbeitung (2026-12-28, Tutor-Verhalten unverändert)
+- Mit Design Director und `impeccable` geprüft und im Rahmen von `docs/DESIGN.md` verbessert: arabische/persische Seite (Bidi, gespiegeltes Flowchart, echter Fettschnitt), reduzierte Bewegung und Drucken, Vergleich am Handy, Einrichtungslink im Titel, STIX Two Math. Verborgene Startzustände von Einblendungen nur unter `.js`. Regeln und Schriftbefehle in `docs/DESIGN.md`, Prüfstand in Vault-Notiz 11.
+- FAQ „Was ist neu“ (`fragen.13`) nennt nur noch die aktuelle Version; beim Release ersetzen, nicht ergänzen.
+- Nicht geprüft: echte Geräte, Safari, Firefox, Muttersprachprüfung ar/fa.
+
 ## Mehrsprachige Landingpage (2026-10-30, Map #96, PR 2)
 - Seiten in de, en, tr, fr, ar, fa; ar und fa gespiegelt. Sprachknopf (Variante C aus #98) öffnet einen Dialog; `hreflang` je Seite. Übersetzt und geprüft von Claude (Saeed hat die Prüfung in #101 übergeben, keine Muttersprachprüfung); live seit 2026-10-30 (#105, 1c8ee93), alle sechs URLs geprüft. Map #96 geschlossen. Beispielüberschriften, Aufgabentext und Klausur-Lösung bleiben deutsch wie im Produkt. Tests: Struktur und Zahlen je Sprache gegen Deutsch. Belegbilder mit `node site/screenshots.mjs`. README-Verweis auf die Sprachseiten und `sitemap.xml` bewusst nicht gemacht (Out of scope in #96).
 

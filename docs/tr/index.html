@@ -55,8 +55,11 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(../fonts/jetbrains-mono-400.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(../fonts/jetbrains-mono-500.woff2) format("woff2"); }
-@font-face { font-family: "Noto Naskh Arabic"; font-weight: 400; font-display: swap; src: url(../fonts/noto-naskh-arabic.woff2) format("woff2");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+/* size-adjust: Naskh letters are smaller than the Latin fonts at the same size */
+@font-face { font-family: "Noto Naskh Arabic"; font-weight: 400 700; font-display: swap; size-adjust: 110%; src: url(../fonts/noto-naskh-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+200C-200E; }
+/* Devices without a maths font would set variables in sans; Latin letters, digits and operators only */
+@font-face { font-family: "STIX Two Math"; font-display: swap; src: url(../fonts/stix-two-math.woff2) format("woff2"); }
 :root {
   --paper: #FAFAF9;
   --sheet: #FFFFFF;
@@ -99,6 +102,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 code, .mono { font-family: var(--mono); font-size: .9375em; }
+math { font-family: "STIX Two Math", math; }
 p { margin: 0 0 1rem; max-width: 65ch; }
 h1, h2, h3 { margin: 0; letter-spacing: -.02em; line-height: 1.15; }
 h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 700; }
@@ -154,7 +158,16 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
   --sans: "Atkinson Hyperlegible Next", "Noto Naskh Arabic", ui-sans-serif, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Noto Naskh Arabic", ui-monospace, Consolas, monospace;
 }
-[dir="rtl"] .sketch-inline, [dir="rtl"] .sketch-mobile { transform: scaleX(-1); }
+/* cursive script: no tracking, more room for marks above and below */
+:root[dir="rtl"] * { letter-spacing: 0; }
+[dir="rtl"] :is(h1, h2, h3) { line-height: 1.4; }
+/* mirrored drawings; the labels in the flowchart are mirrored back */
+[dir="rtl"] .hero::before, [dir="rtl"] :is(.sketch-inline, .sketch-mobile, .flow svg, .flow text) { scale: -1 1; }
+[dir="rtl"] .flow text { transform-box: fill-box; transform-origin: center; }
+[dir="rtl"] .flow text.l { text-anchor: end; }
+/* German sentences keep their punctuation at the end */
+[dir="rtl"] [lang="de"]:not(td) { unicode-bidi: plaintext; }
+[dir="rtl"] :is(.tag, .locked, .sample h3) { text-align: right; }
 [dir="rtl"] math, [dir="rtl"] code, [dir="rtl"] pre { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .top nav a::after, [dir="rtl"] .progress, [dir="rtl"] .track i { transform-origin: right; }
 [dir="rtl"] .msg-user { border-radius: .9rem .9rem .9rem .25rem; }
@@ -188,13 +201,13 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
 .msg-tutor .tag:first-child { margin-top: 0; }
 .msg-tutor p { margin: 0 0 .5rem; }
 .msg-tutor math[display="block"] { margin: .5rem 0; font-size: 1.15em; }
-.locked { margin-top: .75rem; padding: .6rem .8rem; border: 1px dashed var(--hairline); border-radius: .6rem; color: var(--pencil); font-size: .875rem; }
+.locked { max-width: none; margin-top: .75rem; padding: .6rem .8rem; border: 1px dashed var(--hairline); border-radius: .6rem; color: var(--pencil); font-size: .875rem; }
 
 /* Escalation */
-.sec-head { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); align-items: end; }
+.sec-head { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); align-items: end; }
 .sec-head p { margin: 0; color: var(--pencil); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
-.steps li { position: relative; padding: 1.5rem 1.5rem 0 0; border-top: 2px solid var(--hairline); }
+.steps li { position: relative; padding-block-start: 1.5rem; padding-inline-end: 1.5rem; border-top: 2px solid var(--hairline); }
 .steps li::before {
   counter-increment: s; content: counter(s);
   position: absolute; top: -.85rem; inset-inline-start: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%;
@@ -208,7 +221,7 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
 /* Modes */
 .modes { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .feature { padding: clamp(1.5rem, 3vw, 2.25rem); }
-.badge { display: inline-block; font: 500 .75rem/1 var(--mono); padding: .4rem .6rem; border-radius: 999px; background: var(--wash); color: var(--accent); }
+.badge { display: inline-block; font: 500 .75rem/1.4 var(--mono); padding: .25rem .6rem; border-radius: .8rem; background: var(--wash); color: var(--accent); }
 .badge.neutral { background: var(--paper); color: var(--pencil); border: 1px solid var(--hairline); }
 .feature h3 { font-size: 1.5rem; margin: 1rem 0 .75rem; }
 .feature h3 code { font-size: .9em; }
@@ -237,7 +250,7 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
 .sample { padding: clamp(1.25rem, 3vw, 2rem); }
 .sample h3 { margin: 0 0 .4rem; line-height: 1.65; font-size: .8125rem; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
 .sample .body { margin-bottom: 1.25rem; min-height: 6.6em; }
-.sample [dir="rtl"] { font-size: 1.125rem; line-height: 1.9; }
+.sample [dir="rtl"] { line-height: 1.9; }
 .sample [lang="ar"] { font-family: "Noto Naskh Arabic", var(--sans); }
 .sample [lang="fa"] { font-family: "Noto Naskh Arabic", var(--sans); }
 .terms { font-family: var(--sans); width: 100%; border-collapse: collapse; font-size: .9375rem; table-layout: fixed; }
@@ -261,9 +274,9 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
 .cmdline {
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   background: var(--paper); border: 1px solid var(--hairline); border-radius: .75rem;
-  padding: .25rem .25rem .25rem 1rem; margin-top: .75rem;
+  padding: .25rem; padding-inline-start: 1rem; margin-top: .75rem;
 }
-.cmdline code { overflow-wrap: anywhere; }
+.cmdline span { white-space: nowrap; }
 .copy {
   min-height: 44px; min-width: 44px; padding: 0 .9rem; border: 1px solid var(--hairline); border-radius: .6rem;
   background: var(--sheet); color: var(--ink); font: 500 .8125rem var(--sans); cursor: pointer; flex-shrink: 0;
@@ -271,7 +284,7 @@ dialog.sheet a:lang(ar), dialog.sheet a:lang(fa) { font-family: "Noto Naskh Arab
 .copy:hover { border-color: var(--pencil); }
 
 /* FAQ */
-.faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; }
+.faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); }
 .faq details { border-top: 1px solid var(--hairline); }
 .faq details:last-child { border-bottom: 1px solid var(--hairline); }
 .faq summary {
@@ -319,10 +332,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, #000 30%, transparent 75%); }
-.js .draw path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s var(--ease) forwards; animation-delay: var(--d, .3s); }
-.js .draw circle { opacity: 0; animation: fade .4s ease forwards; animation-delay: calc(var(--d, .3s) + .8s); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes fade { to { opacity: 1; } }
+.draw path[pathLength] { animation: draw 1.1s var(--ease) var(--d, .3s) backwards; }
+.draw circle { animation: fade .4s ease calc(var(--d, .3s) + .8s) backwards; }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
 .js .chat .stagger { opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: var(--d, 0ms); }
 .js .chat.in .stagger { opacity: 1; transform: none; }
 .btn { box-shadow: 0 1px 0 rgba(255,255,255,.15) inset, 0 6px 18px -8px rgba(28,25,23,.35); }
@@ -336,8 +349,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 60%); }
 .card:hover::after { opacity: 1; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--hairline)); }
-.mode-list li:not(.group-label) { transition: background .25s, padding .25s var(--ease); border-radius: .5rem; }
-.mode-list li:not(.group-label):hover { background: var(--wash); padding-inline: .75rem; }
 
 /* Flowchart */
 .flow { margin: 0 0 clamp(2rem, 5vw, 3.5rem); padding: clamp(1rem, 2.5vw, 1.75rem); }
@@ -368,7 +379,8 @@ p, li { text-wrap: pretty; }
 .proof { list-style: none; margin: 2rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
 .proof li { display: grid; gap: .1rem; font-size: .875rem; color: var(--pencil); }
 .proof b { font: 700 1.5rem/1 var(--sans); color: var(--ink); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.proof a { font-size: .875rem; align-self: end; min-height: 44px; display: inline-flex; align-items: end; }
+/* larger touch target without moving the text */
+.proof a { padding-block: .6rem; margin-block: -.6rem; }
 
 /* Research */
 .evidence { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
@@ -389,6 +401,7 @@ p, li { text-wrap: pretty; }
 .principles li > span:first-child { font: 500 .75rem var(--mono); color: var(--accent); }
 .principles h3 { font-size: 1.0625rem; }
 .principles p { margin: 0; color: var(--pencil); font-size: .9688rem; }
+.principles .cite { font-size: .8125rem; }
 .principles .use { font-size: .9375rem; color: var(--ink); }
 .principles .use code { color: var(--accent); font-weight: 500; }
 .limits { margin-top: clamp(1.5rem, 4vw, 2.5rem); font-size: .9375rem; color: var(--pencil); }
@@ -414,11 +427,11 @@ p, li { text-wrap: pretty; }
 
 /* Try-it demo */
 .demo { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; margin-top: clamp(2.5rem, 6vw, 4rem); }
-.demo h3 { font-size: 1.5rem; }
+.demo h3 { font-size: 1.5rem; margin-bottom: .5rem; }
 .demo .chip code { font-size: .9375rem; }
 .demo-out { padding: clamp(1.25rem, 3vw, 2rem); min-height: 17rem; }
 .demo > * { min-width: 0; }
-.demo-task { color: var(--pencil); font-size: .9375rem; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
+.demo-task { max-width: none; color: var(--pencil); font-size: .9375rem; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
 .demo-out .tag:first-child { margin-top: 0; }
 .demo-out p { margin: 0 0 .5rem; }
 .demo-out ol { margin: 0 0 .75rem; padding-inline-start: 1.2rem; }
@@ -433,7 +446,8 @@ p, li { text-wrap: pretty; }
 .cta { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem; align-items: center; }
 .cta h2 { margin-bottom: .75rem; }
 .cta .lead { margin: 0; }
-.cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; justify-self: end; }
+.cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.cta .cta-actions { justify-self: end; }
 .cta-actions > a:not(.btn) { font-family: var(--sans); min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
 
 /* Setup: other platforms folded */
@@ -448,11 +462,6 @@ p, li { text-wrap: pretty; }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .reveal, .js .chat .stagger, .js .flow .node, .js .flow .head, .js .flow text.l, .js .flow .edge.dash, .js .draw circle { opacity: 1; transform: none; }
-  .js .compare tbody tr { opacity: 1; transform: none; }
-  .js .compare .yes path, .js .bars .track i { stroke-dashoffset: 0; transform: none; }
-  .js .draw path[pathLength], .js .flow .edge { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .js .flow .edge.dash { stroke-dasharray: 4 6; }
   html { scroll-behavior: auto; }
 }
 
@@ -480,15 +489,16 @@ p, li { text-wrap: pretty; }
   .steps li code { margin-top: 0; }
   .mode-list li { grid-template-columns: 6rem 1fr; }
   .evidence, .principles, .demo, .cta { grid-template-columns: 1fr; }
-  .cta-actions { justify-self: stretch; }
+  .cta .cta-actions { justify-self: stretch; }
   .demo-out { padding-inline: 1rem; }
   .demo-out math[display="block"] { font-size: .9em; }
   .compare thead { display: none; }
   .compare table, .compare tbody { display: block; width: 100%; }
-  .compare tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hairline); }
+  .compare tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline); }
   .compare tbody th { grid-column: 1 / -1; width: auto; border-top: 0; padding-bottom: .25rem; }
-  .compare td { width: auto; border-top: 0; padding: .5rem .75rem 1rem; font-size: .875rem; hyphens: auto; overflow-wrap: anywhere; }
+  .compare td { width: auto; border-top: 0; padding: .5rem 1.25rem .75rem; font-size: .9375rem; hyphens: auto; overflow-wrap: anywhere; }
   .compare td::before { content: attr(data-label); display: block; font: 500 .6875rem var(--mono); color: var(--pencil); margin-bottom: .25rem; }
+  .compare .us { grid-column: 1 / -1; }
   .msg-user { margin-inline-start: 1rem; }
   .btn { width: 100%; justify-content: center; }
   .flow { display: none; }
@@ -538,21 +548,23 @@ p, li { text-wrap: pretty; }
         </h1>
         <svg class="sketch-mobile draw" viewBox="0 0 140 40" aria-hidden="true"><path pathLength="1" d="M6 34 Q38 -14 70 34" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="10" r="3" style="fill:var(--ink)"/><path pathLength="1" d="M84 32 L126 10" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/><path pathLength="1" d="M116 8 L128 9 L122 20" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <p class="lead">Üniversitede fizik, matematik, elektrik mühendisliği ve mekanik soruları için bir öğrenme asistanı. Konuyu açıklar, yönlendirici sorular sorar ve sen gerçekten isteyene kadar çözümü saklar.</p>
-        <a class="btn" href="https://github.com/Sae-l/tutor/releases/download/v0.3.0-rc.8/tutor-skill.zip">
-          Tutor’u indir
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <div class="cta-actions">
+          <a class="btn" href="https://github.com/Sae-l/tutor/releases/download/v0.3.0-rc.8/tutor-skill.zip">
+            Tutor’u indir
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#einrichten">Nasıl kurulur</a>
+        </div>
         <div class="version">tutor-skill.zip · v0.3.0-rc.8 · ücretsiz · <a href="https://github.com/Sae-l/tutor/releases/tag/v0.3.0-rc.8">tüm dosyalar</a></div>
         <ul class="proof" aria-label="Temel rakamlar">
-          <li><b data-count="23">23</b>öğrenme araştırması çalışması</li>
+          <li><b data-count="23">23</b><a href="#forschung">öğrenme araştırması çalışması</a></li>
           <li><b data-count="11">11</b>mod</li>
           <li><b data-count="6">6</b>açıklama dili</li>
           <li><b>0 €</b>açık kaynak, MIT</li>
-          <li><a href="#forschung">Araştırmaya git</a></li>
         </ul>
       </div>
 
-      <figure class="card chat reveal" style="--d:120ms" aria-label="erklär modunda bir yanıttan alıntı" lang="de">
+      <figure class="card chat reveal" style="--d:120ms" aria-label="erklär modunda bir yanıttan alıntı">
         <div class="chat-label"><span>Alıntı · erklär modu</span><span>kısaltılmış</span></div>
         <div class="msg-user stagger" style="--d:250ms" lang="de">
           Ein Ball wird mit 12 m/s senkrecht nach oben geworfen. Wie hoch steigt er?
@@ -749,22 +761,22 @@ p, li { text-wrap: pretty; }
           <p style="margin:0">Tutor ikisini birden uygular: adım adım yönlendirir, çözümü yalnızca istek üzerine verir.</p>
           <figure class="bars reveal" style="--d:200ms" aria-label="Üç meta-analizden etki büyüklükleri">
             <figcaption>Meta-analizlere göre ilkelerin etkisi ne kadar güçlü</figcaption>
-            <div class="bar-row"><div class="lbl"><span>Bilgi açısından zengin geri bildirim</span><b>d = 0,99</b></div><div class="track"><i style="--v:99%"></i></div><span class="cite">Wisniewski, Zierer &amp; Hattie 2020 · 435 çalışmayı kapsayan bir meta-analizin alt grubu</span></div>
-            <div class="bar-row"><div class="lbl"><span>Kendi kendine açıklama</span><b>g = 0,55</b></div><div class="track"><i style="--v:55%;--d:150ms"></i></div><span class="cite">Bisra et al. 2018 · 64 çalışma</span></div>
-            <div class="bar-row"><div class="lbl"><span>Çözülmüş örnekler, matematik</span><b>g = 0,43</b></div><div class="track"><i style="--v:43%;--d:300ms"></i></div><span class="cite">Barbieri et al. 2023 · 49 çalışma</span></div>
+            <div class="bar-row"><div class="lbl"><span>Bilgi açısından zengin geri bildirim</span><b>d&nbsp;=&nbsp;0,99</b></div><div class="track"><i style="--v:99%"></i></div><span class="cite">Wisniewski, Zierer &amp; Hattie 2020 · 435 çalışmayı kapsayan bir meta-analizin alt grubu</span></div>
+            <div class="bar-row"><div class="lbl"><span>Kendi kendine açıklama</span><b>g&nbsp;=&nbsp;0,55</b></div><div class="track"><i style="--v:55%;--d:150ms"></i></div><span class="cite">Bisra et al. 2018 · 64 çalışma</span></div>
+            <div class="bar-row"><div class="lbl"><span>Çözülmüş örnekler, matematik</span><b>g&nbsp;=&nbsp;0,43</b></div><div class="track"><i style="--v:43%;--d:300ms"></i></div><span class="cite">Barbieri et al. 2023 · 49 çalışma</span></div>
             <p class="cite" style="margin:0">Karşılaştırma gruplarına göre etki büyüklüğü; 0,5 orta etki sayılır.</p>
           </figure>
         </article>
         <ul class="principles">
           <li class="reveal"><span>01 · Hatırlama</span><h3>Yeniden okumak yerine kendin hatırla</h3><p>Öğrendiğini aktif olarak hatırlayan kişi, tekrar okuyana göre günler sonra daha iyi akılda tutar.</p><p class="cite">Roediger &amp; Karpicke 2006 · Adesope et al. 2017</p><p class="use">Tutor’da: açıklamalar bir <code>Verständnisfrage</code> (anlama sorusu) ile biter, yanıt yalnızca istek üzerine gelir.</p></li>
-          <li class="reveal" style="--d:60ms"><span>02 · Kendi kendine açıklama</span><h3>Nedenini kendin ifade et</h3><p>Adımları kendin gerekçelendirmeye yönelik istemler öğrenmeyi ortalamada belirgin şekilde iyileştirir (g = 0,55), özellikle kavramları sorduklarında.</p><p class="cite">Chi et al. 1989, 1994 · Bisra et al. 2018</p><p class="use">Tutor’da: <code>tipp</code> yönlendirici sorular sorar, en az biri neden üzerinedir.</p></li>
-          <li class="reveal" style="--d:120ms"><span>03 · Örnekler</span><h3>Çözülmüş, ama senin sorun değil</h3><p>Tamamen çözülmüş örnekler matematik başarısını artırır (g = 0,43). En çok yeni başlayanlara yararlıdır; ileri düzeydekiler bunlara daha az ihtiyaç duyar.</p><p class="cite">Sweller &amp; Cooper 1985 · Kalyuga et al. 2003 · Barbieri et al. 2023</p><p class="use">Tutor’da: <code>voll</code> başka bir soruyu çözerek gösterir.</p></li>
+          <li class="reveal" style="--d:60ms"><span>02 · Kendi kendine açıklama</span><h3>Nedenini kendin ifade et</h3><p>Adımları kendin gerekçelendirmeye yönelik istemler öğrenmeyi ortalamada belirgin şekilde iyileştirir (g&nbsp;=&nbsp;0,55), özellikle kavramları sorduklarında.</p><p class="cite">Chi et al. 1989, 1994 · Bisra et al. 2018</p><p class="use">Tutor’da: <code>tipp</code> yönlendirici sorular sorar, en az biri neden üzerinedir.</p></li>
+          <li class="reveal" style="--d:120ms"><span>03 · Örnekler</span><h3>Çözülmüş, ama senin sorun değil</h3><p>Tamamen çözülmüş örnekler matematik başarısını artırır (g&nbsp;=&nbsp;0,43). En çok yeni başlayanlara yararlıdır; ileri düzeydekiler bunlara daha az ihtiyaç duyar.</p><p class="cite">Sweller &amp; Cooper 1985 · Kalyuga et al. 2003 · Barbieri et al. 2023</p><p class="use">Tutor’da: <code>voll</code> başka bir soruyu çözerek gösterir.</p></li>
           <li class="reveal" style="--d:180ms"><span>04 · Geri bildirim</span><h3>Neyin yanlış olduğunu tam söyle</h3><p>Bilgi içeren geri bildirim, övgüden veya yalnızca doğru/yanlıştan çok daha güçlü etki eder.</p><p class="cite">Wisniewski, Zierer &amp; Hattie 2020</p><p class="use">Tutor’da: <code>check</code> ilk hatayı gerekçesiyle söyler.</p></li>
           <li class="reveal" style="--d:240ms"><span>05 · İstek üzerine yardım</span><h3>Yapay zekâ yerine geçen değil, tamamlayan</h3><p>Yapay zekâdan açıklama alan kişi, çözümü ona ürettiren kişiden konuyu daha iyi anlar.</p><p class="cite">Lehmann et al. 2024/25 · Bastani et al. 2025</p><p class="use">Tutor’da: <code>erklär</code> ile <code>kurz</code> arasında kademeli yardım.</p></li>
           <li class="reveal" style="--d:300ms"><span>06 · Aralıklı çalışma</span><h3>Aralıklarla tekrar</h3><p>Çalışma oturumları arasındaki en iyi aralık, bilgiyi ne kadar süre hatırlamak istediğine bağlıdır.</p><p class="cite">Cepeda et al. 2006, 2008 · Dunlosky et al. 2013</p><p class="use">Tutor’da: tekrar kartı “2–3 gün içinde ve yaklaşık bir hafta sonra yeniden” planlar.</p></li>
         </ul>
       </div>
-      <p class="limits reveal">Çalışmalar, Tutor’un dayandığı öğrenme ilkelerini destekler. Çalışma tasarımı ve değerlendirmesiyle tüm kaynaklar (Almanca):<a href="https://github.com/Sae-l/tutor/blob/main/docs/planung/2026-10-16-wayfinder/Recherche-Lernforschung.md">öğrenme araştırması incelemesi</a> ve <a href="https://github.com/Sae-l/tutor/blob/main/docs/planung/2026-10-27-evidenz-update.md">kanıt güncellemesi</a>.</p>
+      <p class="limits reveal">Çalışmalar, Tutor’un dayandığı öğrenme ilkelerini destekler. Çalışma tasarımı ve değerlendirmesiyle tüm kaynaklar (Almanca): <a href="https://github.com/Sae-l/tutor/blob/main/docs/planung/2026-10-16-wayfinder/Recherche-Lernforschung.md">öğrenme araştırması incelemesi</a> ve <a href="https://github.com/Sae-l/tutor/blob/main/docs/planung/2026-10-27-evidenz-update.md">kanıt güncellemesi</a>.</p>
     </div>
   </section>
 
@@ -832,7 +844,7 @@ p, li { text-wrap: pretty; }
           </ol>
           <p class="note" style="margin:1rem 0 0">Menü adları <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude yardımına</a> göredir; başka arayüz dillerinde farklı olabilir. Team ve Enterprise hesapları: skill’leri yöneticiler etkinleştirir.</p>
           <p class="note" style="margin:1rem 0 0"><strong>Claude Code:</strong> tek satırda eklenti olarak kur (2.1.275 sürümünden itibaren):</p>
-          <div class="cmdline"><code id="cmd-2">/plugin install tutor --marketplace Sae-l/tutor</code><button class="copy" type="button" data-copy="/plugin install tutor --marketplace Sae-l/tutor" aria-describedby="cmd-2">Kopyala</button></div>
+          <div class="cmdline"><code id="cmd-2">/plugin install tutor <span>--marketplace</span> <span>Sae-l/tutor</span></code><button class="copy" type="button" data-copy="/plugin install tutor --marketplace Sae-l/tutor" aria-describedby="cmd-2">Kopyala</button></div>
         </div>
         <div class="setup-side reveal" style="--d:100ms">
           <h3>ChatGPT · Codex · Gemini <span class="badge neutral">deneysel</span></h3>
@@ -840,7 +852,7 @@ p, li { text-wrap: pretty; }
           <details class="more">
           <summary>ChatGPT, Codex ve Gemini için kılavuz</summary>
           <p><strong>Codex ve ChatGPT Desktop:</strong> eklenti kaynağını ekle, sonra Codex’te <code>/plugins</code> ile veya ChatGPT Desktop’un eklenti dizininde “Tutor”u kur.</p>
-          <div class="cmdline"><code id="cmd-3">codex plugin marketplace add Sae-l/tutor</code><button class="copy" type="button" data-copy="codex plugin marketplace add Sae-l/tutor" aria-describedby="cmd-3">Kopyala</button></div>
+          <div class="cmdline"><code id="cmd-3">codex plugin marketplace add <span>Sae-l/tutor</span></code><button class="copy" type="button" data-copy="codex plugin marketplace add Sae-l/tutor" aria-describedby="cmd-3">Kopyala</button></div>
           <p style="margin-top:1rem"><strong>Web’de ChatGPT:</strong> çalışma alanı yöneticileri <code>tutor-chatgpt.zip</code> dosyasını <strong>Admin → Plugins → Upload plugin</strong> altında yükler. Eklenti olmadan <code>kern.md</code> ve <code>system-prompt.md</code> ile proje yolu çalışır. <a href="https://github.com/Sae-l/tutor/blob/main/docs/CHATGPT.md">Kurulum ve işlev kontrolü</a> (Almanca). ChatGPT yolları henüz onaylanmadı.</p>
           <p><strong>Gemini:</strong> Gemini uygulamasında <strong>Settings → Skills → Create</strong> altında <code>tutor-skill.zip</code> dosyasını değiştirmeden yükle; <code>/</code> veya <code>@</code> ile çağır. <a href="https://support.google.com/gemini/answer/17094296">Google yardımına</a> göre koşullar: 18+, “Keep Activity” açık, yükleme yalnızca web’de veya Mac uygulamasında. Test edilmedi; Gemini’nin en üst düzeyde <code>tutor/</code> klasörü olan ZIP’i kabul edip etmediği belirsiz.</p>
           <p><strong>Gemini Gem (kullanımdan kalkıyor):</strong> <code>kern.md</code> talimat olarak, <code>system-prompt.md</code> bilgi olarak. Gem’ler kişisel hesaplar için Kasım 2026’dan, Workspace için 2027’den itibaren sona erer.</p>
@@ -878,7 +890,7 @@ p, li { text-wrap: pretty; }
         </details>
         <details>
           <summary>v0.3.0-rc.8 sürümünde ne yeni?</summary>
-          <p>Yeni: <code>check</code> bir kavram hatasında hemen düzeltmek yerine önce bir soru sorar ve doğru bir denemeden sonra aynı ilkeyle ilgili yeni bir görev verir. <code>skizze</code> önce sohbet botunun yerleşik diyagramını dener. v0.3.0-rc.7’den beri: <code>skizze</code> serbest cisim diyagramlarını Alman sınavlarında beklendiği gibi çizer; grafikler, devre şemaları, fazör diyagramları, ışın diyagramları, alan çizgileri ve enerji seviyeleri için kuralları vardır. v0.3.0-rc.6’dan beri: <code>klausur</code> gibi bir komut yalnızca kendi mesajı için geçerlidir; kalıcı mod açık değilse yeni bir görev yeniden <code>erklär</code> ile başlar. <code>skizze</code> yalnızca gerçek görseller gösterir, yoksa açıklama ve tablo verir. Formüller ChatGPT uygulamasında daha güvenilir görünür ve <code>hilfe</code> kurulu sürümü gösterir. v0.3.0-rc.5’ten beri yanıtlar daha tutarlı: “Gegeben / Gesucht” her zaman tablo olarak yer alır, sayılar Arapça ve Farsçada da Latin rakamlarıyla yazılır ve <code>erklär</code> modunda çözümler en sonda durur. v0.3.0-rc.4’ten beri Urduca yerine Farsça açıklamalar var (<code>[fa]</code>). v0.3.0-rc.3’ten devralınan: <code>erklär</code>, <code>voll</code> ve <code>thema</code> artık sabit bir yayla açıklar: giriş, bir resim, onun sınırı, bir ana cümle ve denkleme köprü. <code>tipp</code> nedenini sorar ve “weiß nicht” (bilmiyorum) yazarsan başka bir yoldan yardım eder. Tekrar kartı iki tarih planlar, formül sembolleri platforma uygun görünür ve elektrik mühendisliği, teknik mekanik ve matematik için alan kuralları vardır. Hepsi <a href="https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md">değişiklik günlüğünde</a>.</p>
+          <p>Yeni: <code>check</code> bir kavram hatasında hemen düzeltmek yerine önce bir soru sorar ve doğru bir denemeden sonra aynı ilkeyle ilgili yeni bir görev verir. <code>skizze</code> önce sohbet botunun yerleşik diyagramını dener. Hepsi <a href="https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md">değişiklik günlüğünde</a>.</p>
         </details>
         <details>
           <summary>Tutor anlatıldığı gibi davranmıyor.</summary>
@@ -963,9 +975,10 @@ p, li { text-wrap: pretty; }
 </dialog>
 
 <script>
-document.documentElement.classList.add('js');
-
+// .js hides what appears on scroll: not with reduced motion, not on paper
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.toggle('js', !calm);
+addEventListener('beforeprint', () => document.documentElement.classList.remove('js'));
 
 // Tutor reply in the hero builds up block by block
 document.querySelectorAll('.msg-tutor > *').forEach((el, i) => {
@@ -978,7 +991,10 @@ addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), 
 const navLinks = [...document.querySelectorAll('.top nav a')];
 if ('IntersectionObserver' in window) {
   const spy = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) navLinks.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const nav = navLinks[0].parentNode, link = nav.querySelector('[aria-current]').getBoundingClientRect(), row = nav.getBoundingClientRect();
+    nav.scrollBy({ left: link.left + link.width / 2 - row.left - row.width / 2, behavior: calm ? 'auto' : 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
   navLinks.forEach(a => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
 }
