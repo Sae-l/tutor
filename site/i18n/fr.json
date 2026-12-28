@@ -271,7 +271,7 @@
   "fragen.10": "Le tuteur est-il adapté au TDAH ?",
   "fragen.11": "Il est conçu pour cela : des sections courtes, toujours le même ordre et, à la fin, exactement une étape suivante avec une durée.",
   "fragen.12": "Quoi de neuf dans la v{{version}} ?",
-  "fragen.13": "Nouveau : en cas d’erreur de compréhension, <code>check</code> pose d’abord une question au lieu de corriger tout de suite et, après un essai juste, propose un nouvel exercice sur le même principe. <code>skizze</code> essaie d’abord le diagramme intégré de ton chatbot. Tout est dans le <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">journal des modifications</a>.",
+  "fragen.13": "Nouveau : dans Gemini, <code>skizze</code> trace les schémas techniques directement sous forme de dessin fixe dans Canvas, sans passer par le générateur d’images ; ce n’est pas encore testé dans Gemini même. Le tuteur garde la structure de la commande choisie, même si ton chatbot ajoute d’habitude autre chose. La question de compréhension à la fin ne dévoile plus sa réponse à l’avance. Tout est dans le <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">journal des modifications</a>.",
   "fragen.14": "Le tuteur ne réagit pas comme décrit.",
   "fragen.15": "Vérifie que « Code execution and file creation » est activé et que le skill « tutor » est actif sous Customize → Skills. Ouvre ensuite un nouveau chat et écris seulement <code>tutor</code>. Si aucune carte des commandes n’apparaît, supprime le skill et téléverse à nouveau le fichier ZIP.",
   "fragen.16": "Le téléversement échoue.",

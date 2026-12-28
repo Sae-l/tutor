@@ -271,7 +271,7 @@
   "fragen.10": "Tutor DEHB dostu mu?",
   "fragen.11": "Bunun için tasarlandı: kısa bölümler, her zaman aynı sıra ve sonda süre bilgisiyle tam olarak bir sonraki adım.",
   "fragen.12": "v{{version}} sürümünde ne yeni?",
-  "fragen.13": "Yeni: <code>check</code> bir kavram hatasında hemen düzeltmek yerine önce bir soru sorar ve doğru bir denemeden sonra aynı ilkeyle ilgili yeni bir görev verir. <code>skizze</code> önce sohbet botunun yerleşik diyagramını dener. Hepsi <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">değişiklik günlüğünde</a>.",
+  "fragen.13": "Yeni: Gemini’de <code>skizze</code> teknik çizimleri görsel oluşturucu yerine doğrudan Canvas’ta sabit bir çizim olarak hazırlar; bu, Gemini’nin kendisinde henüz test edilmedi. Sohbet botun normalde daha fazlasını eklese bile Tutor seçtiğin komutun yapısına uyar. Sondaki anlama sorusunun yanıtı artık önceden açığa çıkmaz. Hepsi <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">değişiklik günlüğünde</a>.",
   "fragen.14": "Tutor anlatıldığı gibi davranmıyor.",
   "fragen.15": "“Code execution and file creation” seçeneğinin açık ve “tutor” skill’inin Customize → Skills altında etkin olduğunu kontrol et. Sonra yeni bir sohbet aç ve yalnızca <code>tutor</code> yaz. Komut kartı gelmezse skill’i sil ve ZIP dosyasını yeniden yükle.",
   "fragen.16": "Yükleme başarısız oluyor.",

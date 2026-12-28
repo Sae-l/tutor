@@ -4,6 +4,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ## [Unveröffentlicht]
 
+## [0.3.0-rc.9] – 2026-12-28
+
 ### Hinzugefügt
 - Website, neuer Abschnitt „Skizze“: Freikörperbild und Schaltplan zeichnen sich in Schritten selbst, mit „Schritt weiter“ und „Noch einmal“. Geometrie aus zwei echten Ausgaben des Skills in Claude Code (`tests/protokolle/2026-12-28-skizze-website.md`).
 - Website, Bewegung mit Bedeutung: Der Ball im Titel fliegt einmal die Wurfparabel mit Geschwindigkeitspfeil; ein Punkt wandert durch das Ablaufdiagramm, „ja“ und „nein“ wählen den Weg; das Schloss öffnet sich und die Lösung klappt auf.

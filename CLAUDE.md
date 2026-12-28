@@ -32,10 +32,14 @@
 - Neue Version als aktuell: Versionsnummer für die Website nur in `softwareVersion` in `site/index.template.html` ändern (überall sonst steht `{{version}}`), dann `python build.py`; außerdem `packaging/chatgpt-plugin.json` und die Kopfzeile in `tutor/modes/hilfe.md` („Tutor <version>“, der Build prüft die Gleichheit), README, `SECURITY.md`, `CONTRIBUTING.md`, `docs/CHATGPT.md`, Vault-Notizen 00/07/11/13 und hier nachziehen. Die README-Animation enthält absichtlich keine Versionsnummer.
 - Website und README nach dem Merge prüfen: CI und „pages build and deployment“ auf `main` grün, `https://sae-l.github.io/tutor/` zeigt die Änderung.
 
-## Gemini-Regeln (2026-12-28, #133/#134, unveröffentlicht)
+## Stand v0.3.0-rc.9 (2026-12-28, aktuelle Version „Latest“)
+- Enthält #131, #132, #135, #136: Website-Überarbeitung, Gemini-Regeln, neue Verständnisfrage. Release-Notizen `docs/releases/v0.3.0-rc.9.md`.
+- Vorbereitet auf Auftrag des Maintainers vor den Kurztests GS1…GS5 in Gemini. Das GitHub-Release legt der Maintainer an (Cloud-Sitzungen: 403, siehe CONTRIBUTING, Release Schritt 5); bis dahin liefert der Downloadlink der Website 404.
+
+## Gemini-Regeln (2026-12-28, #133/#134, seit rc.9)
 - `SKILL.md`: „Pflicht vor jeder Antwort“ (Moduldatei und Referenzen lesen) und „Vorrang“ vor Nutzerpräferenzen stehen außerhalb des Kerns, weil der Kern mit 3999 von 4000 Zeichen voll ist. `skizze.md` hat einen eigenen Punkt „Sichtbares Bild in Gemini“; der ChatGPT-Adapter ersetzt ihn zusammen mit dem Claude-Weg, deshalb steht er nicht in `dist/system-prompt.md`.
 - Geprüft nur nachgestellt mit Claude-Modellen und Werkzeug-Attrappen: `tests/protokolle/2026-12-28-gemini-simulation.md`, dort auch die Abweichungen vom Vorschlag in #134. Offen: GS1…GS5 in Gemini, danach Entscheidung über #110, #111, #133, #134.
-- U13 behoben (2026-12-28, unveröffentlicht): Die 🧩 Verständnisfrage ändert eine Bedingung, statt nach dem in der Idee schon erklärten Grund zu fragen; Regel nur in `didaktik.md`, Messung in `tests/protokolle/2026-12-28-verstaendnisfrage.md`.
+- U13 behoben (2026-12-28, seit rc.9): Die 🧩 Verständnisfrage ändert eine Bedingung, statt nach dem in der Idee schon erklärten Grund zu fragen; Regel nur in `didaktik.md`, Messung in `tests/protokolle/2026-12-28-verstaendnisfrage.md`.
 - Bekannt: Haiku hält Vorrang und Erklärsprache nicht zuverlässig ein.
 
 ## Website: Bewegung und Haptik (2026-12-28, Tutor-Verhalten unverändert)
@@ -51,7 +55,7 @@
 ## Mehrsprachige Landingpage (2026-10-30, Map #96, PR 2)
 - Seiten in de, en, tr, fr, ar, fa; ar und fa gespiegelt. Sprachknopf (Variante C aus #98) öffnet einen Dialog; `hreflang` je Seite. Übersetzt und geprüft von Claude (Saeed hat die Prüfung in #101 übergeben, keine Muttersprachprüfung); live seit 2026-10-30 (#105, 1c8ee93), alle sechs URLs geprüft. Map #96 geschlossen. Beispielüberschriften, Aufgabentext und Klausur-Lösung bleiben deutsch wie im Produkt. Tests: Struktur und Zahlen je Sprache gegen Deutsch. Belegbilder mit `node site/screenshots.mjs`. README-Verweis auf die Sprachseiten und `sitemap.xml` bewusst nicht gemacht (Out of scope in #96).
 
-## Stand v0.3.0-rc.8 (2026-12-28, aktuelle Version „Latest“)
+## Stand v0.3.0-rc.8 (2026-12-28)
 - Enthält #126, #127, #128: `check` mit Diagnosefrage und Transferaufgabe, `skizze` mit eingebautem Diagramm zuerst und ohne Kräftegleichgewicht in Worten, Zählpfeile in `erklär`, „Freischnitt:“ in `kurz`, persische Auslöser, bloße Sprachcodes, Eval über die CLI. Release-Notizen `docs/releases/v0.3.0-rc.8.md`.
 - Geprüft: Eval mit Opus 5.6 31/31; geladener Skill aus dem ZIP in der CLI mit Zeichenwerkzeug (`tests/protokolle/2026-12-28-skill-cli.md`). Nicht geprüft: claude.ai, ChatGPT, Gemini (R-LS13…R-LS17, U15…U18). Der Maintainer kann den Handtest derzeit nicht ausführen; Issues #44, #95, #107, #110, #111, #113 bleiben deshalb offen und tragen Prüflisten als Kommentar. #112 ist beantwortet und geschlossen.
 - GitHub-Release am 2026-12-28 vom Maintainer veröffentlicht: Tag `v0.3.0-rc.8` auf `bdce2c8` (main nach #129, CI grün), „Latest“, fünf Anhänge. Nach dem Herunterladen geprüft: `sha256sum -c` OK, Inhalt des Skill-ZIP gleich `main`, Downloadlink aller sechs Sprachseiten liefert 200. Claude-Code-Cloud-Sitzungen dürfen keine Releases anlegen (403); Ablauf dafür in CONTRIBUTING, Release Schritt 5.
@@ -121,5 +125,5 @@
 - Offen: Handtest auf claude.ai, ChatGPT und Gemini (R-LS13, R-LS16, R-LS17, U15…U18, in Gemini GS1…GS5), danach Entscheidung über die Issues #44, #95, #107, #110, #111, #113, #133, #134.
 0. Stand 2026-11-13 abends: #114–#117 gemergt (Einzelbefehl #95, `skizze` mit Freikörperbild-Regeln und Plattformwegen, #44-Prüfliste, Version in `hilfe`, Verhaltens-Eval). Übergabe, Belege und nächste Schritte in `docs/planung/2026-11-13-issue-triage.md`; Bildschirmfotos zu #110/#111/#113 und Gemini-Canvas-Nachtest ausgewertet in `tests/protokolle/2026-11-13-skizze-gemini-claude.md`. Offen: günstigerer Skizzenweg (Einfüge-Seite oder SVG-Vorlagen), Secret `ANTHROPIC_API_KEY` für den Eval, native Prüfung R-LS13/R-LS15/R-LS16/G08 für rc.6 (Release-PR `release/v0.3.0-rc.6`, Notizen `docs/releases/v0.3.0-rc.6.md`).
 1. Akzeptanzfälle auf Claude ausführen und in `tests/protokolle/` protokollieren (Release-Gate); Bilddateien für G09, G19, G20.
-2. Alte Skill-Installationen (`tutor` v0.1, `physik-mathe-tutor`) beim Nutzer entfernen und das neue ZIP hochladen. Stand 2026-10-28: Die lokal installierte Skill ist älter als rc.3 (`erklaer.md`, `voll.md`, `latex-regeln.md` weichen ab); `tutor-skill.zip` von rc.8 hochladen.
-3. v0.3.0-rc.8 ist die aktuelle Version („Latest“, vorher v0.3.0-rc.7); neue Schutzregressionen noch nicht nativ abgenommen. #32 bleibt offen, gemeinsame Drei-Plattform-Gates in #39 sind noch zu entscheiden.
+2. Alte Skill-Installationen (`tutor` v0.1, `physik-mathe-tutor`) beim Nutzer entfernen und das neue ZIP hochladen. Stand 2026-10-28: Die lokal installierte Skill ist älter als rc.3 (`erklaer.md`, `voll.md`, `latex-regeln.md` weichen ab); `tutor-skill.zip` von rc.9 hochladen.
+3. v0.3.0-rc.9 ist die aktuelle Version („Latest“, vorher v0.3.0-rc.8); neue Schutzregressionen noch nicht nativ abgenommen. #32 bleibt offen, gemeinsame Drei-Plattform-Gates in #39 sind noch zu entscheiden.
