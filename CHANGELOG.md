@@ -27,6 +27,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 - Website, Arabisch und Persisch: echter Fettschnitt statt künstlicher Verdickung (Noto Naskh Arabic variabel, 44 statt 53 KB), etwas größere Schrift, mehr Zeilenhöhe in Überschriften, keine Laufweitenänderung.
 
 ### Behoben
+- 🧩 Verständnisfrage: ändert jetzt eine Bedingung und fragt nach der Folge. Bei der Autoaufgabe aus U13 stand die Antwort in `mittel` und `lang` oft schon in der Idee. Messung: `tests/protokolle/2026-12-28-verstaendnisfrage.md`; nicht nativ geprüft.
 - Website: Der Rahmen um das Ergebnis saß links zu weit und rechts auf der Formel (schon vor #131).
 - Website, Arabisch und Persisch: Die Skizzen im Titel waren gespiegelt; Physik wird nicht mehr gespiegelt.
 - Website, Arabisch und Persisch: Einrichtungsschritt 3 zeigte „Upload a skill“ vor „Create skill“; Version im Fuß erschien als „rc.8-0.3.0“; Satzzeichen deutscher Sätze standen am falschen Ende; das Flowchart lief gegen die Leserichtung und Beschriftungen lagen auf den Linien; Innenabstände von Befehlszeile und Stufenliste waren nicht gespiegelt.
