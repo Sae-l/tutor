@@ -6,7 +6,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ### Hinzugefügt
 - `tests/eval_skill.py`: Verhaltenstest des geladenen Skills für Claude und Gemini mit Zeichenwerkzeugen als Attrappen, sieben Fälle. Der bisherige Eval prüft nur die ChatGPT-Fassung.
-- Fehlermeldungen über ein Formular mit Pflichtfeldern; #110, #111 und #113 kamen mit unausgefüllter Vorlage.
+- Fehlermeldungen über ein Formular mit Pflichtfeldern; #110, #111 und #113 kamen mit unausgefüllter Vorlage. Es verlangt eine selbst erfundene Aufgabe statt des Originaltexts; die Hilfetabelle im README führt direkt dorthin.
 
 ### Geändert
 - Kern (ChatGPT Projekt, Gem): Budget 5000 statt 4000 Zeichen; enthält jetzt den Vorrang vor Nutzerpräferenzen, das Verbot von einfachem `$` und die Anweisung, den Abschnitt des Modus vor jeder Antwort zu lesen. Kern allein mit der Präferenz „Literaturliste“: vorher in 4 von 4 Antworten befolgt, danach in 0 von 8.
@@ -18,7 +18,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 ### Behoben
 - CI meldet jetzt auch veraltete Website-Seiten. Bisher konnte ein geänderter Text ohne neu gebaute Seite grün durchlaufen.
 - `skizze`: „Chat ohne Code-Ausführung“ schickt nicht mehr zur Tabelle, wenn Canvas oder Artifact vorhanden ist.
-- Verhaltens-Eval: Ein Fehler in einem Fall verwirft nicht mehr die Ergebnisse der übrigen; Formeln im Urteil des Bewerters führen nicht mehr zum Abbruch.
+- Verhaltens-Eval: Ein Fehler in einem Fall verwirft nicht mehr die Ergebnisse der übrigen; Formeln im Urteil des Bewerters führen nicht mehr zum Abbruch. Wiederholt der Bewerter „PASS oder FAIL“, zählt das Urteil dahinter. Unbekannte Optionen wie `--dryrun` brechen ab, statt alle Fälle zu starten.
+- Skill-Eval: Die Fälle zum Freikörperbild sind jetzt eine Rechenaufgabe und erkennen Ansatz und Ergebnis in der Zeichnung; SVG-Pfade wie `V 120` gelten nicht mehr als Spannung.
+- Notizen zu v0.3.0-rc.9: Der Griff zum Bildgenerator ließ sich mit Claude doch nachstellen.
 
 ### Entfernt
 - Workflow `eval.yml` und der API-Weg im Verhaltens-Eval: nie benutzt, mit ungepinnter Abhängigkeit neben dem API-Schlüssel.

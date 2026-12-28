@@ -4,88 +4,71 @@
   "files": [
     {
       "path": "tutor/SKILL.md",
-      "sha256": "ef34a71b6025d4fc82e72080eec27367d69bb4a67a4206ba35b435faefa12bff",
-      "normalization": "utf8-lf"
+      "sha256": "ef34a71b6025d4fc82e72080eec27367d69bb4a67a4206ba35b435faefa12bff"
     },
     {
       "path": "tutor/modes/check.md",
-      "sha256": "bb32fd31e29447ed07dee8014a2d0058fbaf8fa43c92393e062c0316cf8959db",
-      "normalization": "utf8-lf"
+      "sha256": "bb32fd31e29447ed07dee8014a2d0058fbaf8fa43c92393e062c0316cf8959db"
     },
     {
       "path": "tutor/modes/erklaer.md",
-      "sha256": "cb44de1326378f97df59704896651bc57c317d56a4741ab56a53b2a7c0cb3df4",
-      "normalization": "utf8-lf"
+      "sha256": "cb44de1326378f97df59704896651bc57c317d56a4741ab56a53b2a7c0cb3df4"
     },
     {
       "path": "tutor/modes/hilfe.md",
-      "sha256": "d7c5102f8f0fc3fc6a853720b81449fec03e7934fb5592239dd833d1443f15da",
-      "normalization": "utf8-lf"
+      "sha256": "d7c5102f8f0fc3fc6a853720b81449fec03e7934fb5592239dd833d1443f15da"
     },
     {
       "path": "tutor/modes/klausur.md",
-      "sha256": "e3d7b2f5d11e647046dad344cb9d928f00711e0a9c1099c15e81d0805ec212bc",
-      "normalization": "utf8-lf"
+      "sha256": "e3d7b2f5d11e647046dad344cb9d928f00711e0a9c1099c15e81d0805ec212bc"
     },
     {
       "path": "tutor/modes/kurz.md",
-      "sha256": "48e25124257f9c66531ea905565de28db082dbacaf45ebc7e8e3401c524e414a",
-      "normalization": "utf8-lf"
+      "sha256": "48e25124257f9c66531ea905565de28db082dbacaf45ebc7e8e3401c524e414a"
     },
     {
       "path": "tutor/modes/lang.md",
-      "sha256": "1b8ae8ad8ee1499c3cffcde295dfc346fbd54e5231797883c543bf0466e22d42",
-      "normalization": "utf8-lf"
+      "sha256": "1b8ae8ad8ee1499c3cffcde295dfc346fbd54e5231797883c543bf0466e22d42"
     },
     {
       "path": "tutor/modes/mittel.md",
-      "sha256": "4f32702092d26656eda05bd11ccd5ad5c12dc82f9f5ca89c4d5c6f40f3662821",
-      "normalization": "utf8-lf"
+      "sha256": "4f32702092d26656eda05bd11ccd5ad5c12dc82f9f5ca89c4d5c6f40f3662821"
     },
     {
       "path": "tutor/modes/skizze.md",
-      "sha256": "95be63e0cf59c894053cf5a50646b560213cac60b071cb34caa95aa4087524fa",
-      "normalization": "utf8-lf"
+      "sha256": "95be63e0cf59c894053cf5a50646b560213cac60b071cb34caa95aa4087524fa"
     },
     {
       "path": "tutor/modes/thema.md",
-      "sha256": "51a00d3a3f86ebe14bd59f0cf266ac4aa4b21467081871309149e15f9ebcff2a",
-      "normalization": "utf8-lf"
+      "sha256": "51a00d3a3f86ebe14bd59f0cf266ac4aa4b21467081871309149e15f9ebcff2a"
     },
     {
       "path": "tutor/modes/tipp.md",
-      "sha256": "e09faa28932d63e8c8de3199853642a26a7533b0edd7557c065460c8f61b7858",
-      "normalization": "utf8-lf"
+      "sha256": "e09faa28932d63e8c8de3199853642a26a7533b0edd7557c065460c8f61b7858"
     },
     {
       "path": "tutor/modes/voll.md",
-      "sha256": "ed99df1511bfe2df51f40a4a24a8b4b80450bd0c1ee0c89fee341e97bb1f6eb5",
-      "normalization": "utf8-lf"
+      "sha256": "ed99df1511bfe2df51f40a4a24a8b4b80450bd0c1ee0c89fee341e97bb1f6eb5"
     },
     {
       "path": "tutor/references/antwortvorlage.md",
-      "sha256": "70d50c06a37b64ab1d439080a1b2ee3025a9d1c80989e97dd54bbadd0925d2f6",
-      "normalization": "utf8-lf"
+      "sha256": "70d50c06a37b64ab1d439080a1b2ee3025a9d1c80989e97dd54bbadd0925d2f6"
     },
     {
       "path": "tutor/references/didaktik.md",
-      "sha256": "ca950e067e3840d62351015ec436453184616074b8a702eb85aecc2c4c070641",
-      "normalization": "utf8-lf"
+      "sha256": "ca950e067e3840d62351015ec436453184616074b8a702eb85aecc2c4c070641"
     },
     {
       "path": "tutor/references/latex-regeln.md",
-      "sha256": "0041a7c6a10546224673170b0ab6fb5ff6f8aa63d76c487c119282311a6c2300",
-      "normalization": "utf8-lf"
+      "sha256": "0041a7c6a10546224673170b0ab6fb5ff6f8aa63d76c487c119282311a6c2300"
     },
     {
       "path": "tutor/references/skizzen-arten.md",
-      "sha256": "baff85757f5f625e213f394b53a63e9c528ab7d8e104fb5a581c94fd79cfbdff",
-      "normalization": "utf8-lf"
+      "sha256": "baff85757f5f625e213f394b53a63e9c528ab7d8e104fb5a581c94fd79cfbdff"
     },
     {
       "path": "tutor/references/sprache.md",
-      "sha256": "62470f52f1cddfe9b65afa9730e5ded65602978dd15b570690826fffa515ce9d",
-      "normalization": "utf8-lf"
+      "sha256": "62470f52f1cddfe9b65afa9730e5ded65602978dd15b570690826fffa515ce9d"
     }
   ]
 }

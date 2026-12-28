@@ -100,9 +100,7 @@ def main():
         source = (repo / entry['path']).resolve()
         if not source.is_relative_to(repo) or not source.is_file():
             raise ValueError(f'Ungültige Quelle: {entry["path"]}')
-        data = source.read_bytes()
-        if entry.get('normalization') == 'utf8-lf':
-            data = data.decode('utf-8').replace('\r\n', '\n').encode('utf-8')
+        data = source.read_bytes().replace(b'\r\n', b'\n')
         if hashlib.sha256(data).hexdigest() != entry['sha256']:
             raise ValueError(f'Quelle verändert: {entry["path"]}')
     modes = sorted((repo / 'tutor/modes').glob('*.md'))

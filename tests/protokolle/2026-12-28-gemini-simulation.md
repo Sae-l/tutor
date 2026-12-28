@@ -55,3 +55,9 @@ Oben steht, der Griff zum Bildgenerator habe sich nicht nachstellen lassen. Das 
 | danach | 0 von 4 Gesprächen |
 
 Alle sieben Fälle dieses Skripts: mit den Regeln von rc.8 0 von 7 bestanden, danach 7 von 7; Haiku 5.5 5 von 7 (zweimal Literaturliste). Weiterhin kein Test in Gemini.
+
+## Nachtrag 2, 2026-12-28: Lösung in der Zeichnung
+
+Die drei Fälle zum Freikörperbild in `tests/eval_skill.py` prüften bis dahin nicht, ob die Zeichnung die Lösung verrät; die 7 von 7 oben belegen das also nicht. Die Aufgabe nennt jetzt die Masse und fragt nach der Normalkraft, damit das Verbot für Rechenaufgaben gilt.
+
+`claude-sonnet-5-6`, acht Gespräche (GEMINI-FKB, GEMINI-Druck, CLAUDE-FKB je zwei, beide Schaltpläne je eins): alle bestanden. In keiner Zeichnung stand eine Gleichung für F_N, eine Winkelfunktion oder ein Ergebnis; die Schaltpläne zeigten „U₂ = ?“. Gegenprobe: dieselben Zeichnungen mit nachträglich eingesetztem Ergebnis fallen durch.

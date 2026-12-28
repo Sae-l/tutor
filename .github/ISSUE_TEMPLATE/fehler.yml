@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "**Issues sind öffentlich.** Keine vertraulichen Aufgabenbilder, Kursunterlagen oder persönlichen Daten einfügen (siehe SECURITY.md)."
+      value: "**Issues sind öffentlich.** Keine Aufgabentexte aus dem Kurs, Fotos, Kursunterlagen oder persönlichen Daten einfügen (siehe SECURITY.md)."
   - type: dropdown
     id: oberflaeche
     attributes:
@@ -24,14 +24,14 @@ body:
     id: eingabe
     attributes:
       label: Was hast du geschrieben?
-      description: Der ganze Wortlaut mit Befehl. Wenn die Aufgabe vertraulich ist, eine ähnliche selbst erfundene.
+      description: Der Befehl und eine ähnliche, selbst erfundene Aufgabe, bei der der Fehler auch auftritt. Nicht den Originaltext.
     validations:
       required: true
   - type: textarea
     id: antwort
     attributes:
       label: Was hat der Tutor geantwortet?
-      description: Der betroffene Ausschnitt oder ein Bildschirmfoto.
+      description: Der betroffene Ausschnitt zu dieser erfundenen Aufgabe, als Text oder Bildschirmfoto.
     validations:
       required: true
   - type: textarea
