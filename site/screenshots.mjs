@@ -1,5 +1,5 @@
 // Screenshots of every page language at 1280 and 375 px, light and dark. Reports overflow, content that stays
-// hidden with reduced motion, and labels in the wrong place on right-to-left pages.
+// hidden with reduced motion or without JavaScript, mirrored physics and a flowchart against the reading direction.
 // Usage: python -m http.server 8767 --directory docs, then node site/screenshots.mjs http://localhost:8767/ <out-dir>
 // Needs global playwright-core and an installed Chrome (as docs/assets/hero/render.mjs).
 import { execSync } from "node:child_process";
@@ -29,13 +29,15 @@ for (const lang of ["de", "en", "tr", "fr", "ar", "fa"]) {
           if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === "hidden") hits.push(`clipped ${el.tagName.toLowerCase()}.${el.className}`);
         }
         // Reduced motion shows everything at once, without scrolling
-        for (const el of document.querySelectorAll(".reveal, .stagger, .flow svg *, .track i, .yes path, .draw *, tbody tr")) {
+        for (const el of document.querySelectorAll(".sketch [data-from], .sketch [data-from] *, .flow svg :not(.dot), .answer.on *")) {
           const s = getComputedStyle(el);
-          if (s.opacity === "0" || parseFloat(s.strokeDashoffset) || s.transform !== "none") hits.push(`hidden ${el.tagName.toLowerCase()} in .${el.parentNode.className.baseVal ?? el.parentNode.className}`);
+          if ((s.opacity === "0" && !el.matches(".leave")) || parseFloat(s.strokeDashoffset)) hits.push(`hidden ${el.tagName.toLowerCase()} in ${el.closest("section").id}`);
         }
+        if (getComputedStyle(document.querySelector(".sketch .leave")).opacity !== "0") hits.push("free-body diagram still shows the ground");
+        for (const svg of document.querySelectorAll(".throw, .sketch svg, math")) if (getComputedStyle(svg).scale !== "none") hits.push("mirrored physics");
         // The flowchart runs in reading direction: photo of the task first, kurz last
-        const nodes = [...document.querySelectorAll(".flow .node")].map(n => n.getBoundingClientRect().left);
-        if (nodes[0] && (nodes[0] < nodes.at(-1)) === (document.dir === "rtl")) hits.push("flowchart against reading direction");
+        const nodes = [...document.querySelectorAll(".flow .node")].map(n => n.getBoundingClientRect()).filter(r => r.width);
+        if ((nodes[0].left < nodes.at(-1).left) === (document.dir === "rtl")) hits.push("flowchart against reading direction");
         return hits.slice(0, 5);
       });
       if (bad.length) problems.push(`${lang} ${width} ${scheme}: ${bad.join("; ")}`);
@@ -47,6 +49,16 @@ for (const lang of ["de", "en", "tr", "fr", "ar", "fa"]) {
       await page.close();
     }
   }
+}
+// Without JavaScript every answer, detail and finished sketch is there
+for (const lang of ["de", "ar"]) {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(base + (lang === "de" ? "" : lang + "/"));
+  for (const part of [".answer", ".fold", ".sketch svg", ".sketch li"])
+    for (const el of await page.locator(part).all()) if (!await el.isVisible()) problems.push(`${lang} without script: ${part} hidden`);
+  if (await page.locator(".sketch .leave").evaluate(el => getComputedStyle(el).opacity) !== "0") problems.push(`${lang} without script: ground still shown`);
+  await context.close();
 }
 await browser.close();
 console.log(problems.length ? problems.join("\n") : "no problems");

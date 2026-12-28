@@ -4,7 +4,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+- Website, neuer Abschnitt „Skizze“: Freikörperbild und Schaltplan zeichnen sich in Schritten selbst, mit „Schritt weiter“ und „Noch einmal“. Geometrie aus zwei echten Ausgaben des Skills in Claude Code (`tests/protokolle/2026-12-28-skizze-website.md`).
+- Website, Bewegung mit Bedeutung: Der Ball im Titel fliegt einmal die Wurfparabel mit Geschwindigkeitspfeil; ein Punkt wandert durch das Ablaufdiagramm, „ja“ und „nein“ wählen den Weg; das Schloss öffnet sich und die Lösung klappt auf.
+- Website, Haptik auf Android nach echtem Antippen (Befehl, Kopieren, Lösung), nicht bei reduzierter Bewegung. Nicht auf einem Gerät geprüft.
+
 ### Geändert
+- Website: Einblenden der Abschnitte, hochzählende Zahlen, gestaffelte Tabellenzeilen und Lichtfleck unter der Maus entfernt; es bewegt sich immer nur eine Sache.
+- Website, „Probier es aus“: gleitende Markierung und weicher Wechsel ohne Seitensprung; ohne JavaScript stehen alle vier Antworten untereinander. Der Hinweis zur Herkunft steht jetzt unter der Antwort.
+- Website am Handy: Ablaufdiagramm jetzt auch dort, hochkant; in der Forschung stehen Erklärungen und Quellen hinter „Details und Quellen“, nichts gestrichen.
+- Website: acht feste Schriftgrößen statt 22.
 - Website: Im Titelbereich steht neben dem Download der Weg zur Einrichtung („So richtest du ihn ein“); „Zur Forschung“ ist jetzt der Link an der Kennzahl 23 statt einer verwaisten zweiten Zeile.
 - Website am Handy: In der Vergleichstabelle steht die Spalte „Tutor“ in voller Breite unter den beiden anderen statt in einer 114 px schmalen Spalte mit Silbentrennung; das wischbare Abschnittsmenü rückt den aktuellen Abschnitt ins Bild.
 - Website, FAQ „Was ist neu“: nur noch die Neuerungen der aktuellen Version, ältere stehen im verlinkten Changelog (sechs Sprachen).
@@ -12,11 +21,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 - Website, Arabisch und Persisch: echter Fettschnitt statt künstlicher Verdickung (Noto Naskh Arabic variabel, 44 statt 53 KB), etwas größere Schrift, mehr Zeilenhöhe in Überschriften, keine Laufweitenänderung.
 
 ### Behoben
+- Website: Der Rahmen um das Ergebnis saß links zu weit und rechts auf der Formel (schon vor #131).
+- Website, Arabisch und Persisch: Die Skizzen im Titel waren gespiegelt; Physik wird nicht mehr gespiegelt.
 - Website, Arabisch und Persisch: Einrichtungsschritt 3 zeigte „Upload a skill“ vor „Create skill“; Version im Fuß erschien als „rc.8-0.3.0“; Satzzeichen deutscher Sätze standen am falschen Ende; das Flowchart lief gegen die Leserichtung und Beschriftungen lagen auf den Linien; Innenabstände von Befehlszeile und Stufenliste waren nicht gespiegelt.
 - Website: Mit reduzierter Bewegung fehlten Flowchart-Linien, Balken und Häkchen, bis der Abschnitt ins Bild kam; beim Drucken fehlten alle noch nicht gescrollten Abschnitte.
 - Website: Quellenangaben der sechs Lernprinzipien waren größer gesetzt als vorgesehen; fehlendes Leerzeichen vor „Recherche Lernforschung“; „g = 0,43“ und `Sae-l/tutor` brechen nicht mehr mitten im Ausdruck um; das Beispiel im Titel war für Vorleseprogramme auf allen Sprachseiten als Deutsch ausgezeichnet.
 
 ### Tests
+- `site/screenshots.mjs` prüft zusätzlich ohne JavaScript und meldet gespiegelte Physik sowie ein Freikörperbild mit Ebene.
 - `site/screenshots.mjs` meldet zusätzlich Inhalte, die bei reduzierter Bewegung verborgen bleiben, und ein Flowchart gegen die Leserichtung. Gegenprobe: der Stand vor dieser Änderung fällt in allen 36 Kombinationen durch.
 
 ## [0.3.0-rc.8] – 2026-12-28

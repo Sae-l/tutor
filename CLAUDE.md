@@ -32,8 +32,13 @@
 - Neue Version als aktuell: Versionsnummer für die Website nur in `softwareVersion` in `site/index.template.html` ändern (überall sonst steht `{{version}}`), dann `python build.py`; außerdem `packaging/chatgpt-plugin.json` und die Kopfzeile in `tutor/modes/hilfe.md` („Tutor <version>“, der Build prüft die Gleichheit), README, `SECURITY.md`, `CONTRIBUTING.md`, `docs/CHATGPT.md`, Vault-Notizen 00/07/11/13 und hier nachziehen. Die README-Animation enthält absichtlich keine Versionsnummer.
 - Website und README nach dem Merge prüfen: CI und „pages build and deployment“ auf `main` grün, `https://sae-l.github.io/tutor/` zeigt die Änderung.
 
+## Website: Bewegung und Haptik (2026-12-28, Tutor-Verhalten unverändert)
+- Auftrag des Maintainers: Bewegung erklärt Physik, immer nur eine Sache bewegt sich. Regeln, Dauern, Haptik und acht Schriftgrößen in `docs/DESIGN.md`; Herkunft der beiden Skizzen in `tests/protokolle/2026-12-28-skizze-website.md`. Schlüssel `skizze.01…20`, `hero.25`, `forschung.47`.
+- HTML enthält immer den fertigen Zustand; `.script`/`.js` setzt eine Zeile im `<head>`. Nichts Neues einbauen, das ohne JavaScript oder bei reduzierter Bewegung verborgen bleibt (`site/screenshots.mjs` prüft das).
+- Die vom Maintainer erwähnten eigenen Skizzen lagen der Sitzung nicht bei; bei Bedarf Geometrie austauschen. Nicht geprüft: Haptik auf einem Gerät, Safari, Firefox, Vorleseprogramme, Muttersprachprüfung.
+
 ## Website-Überarbeitung (2026-12-28, Tutor-Verhalten unverändert)
-- Mit Design Director und `impeccable` geprüft und im Rahmen von `docs/DESIGN.md` verbessert: arabische/persische Seite (Bidi, gespiegeltes Flowchart, echter Fettschnitt), reduzierte Bewegung und Drucken, Vergleich am Handy, Einrichtungslink im Titel, STIX Two Math. Verborgene Startzustände von Einblendungen nur unter `.js`. Regeln und Schriftbefehle in `docs/DESIGN.md`, Prüfstand in Vault-Notiz 11.
+- Mit Design Director und `impeccable` geprüft und im Rahmen von `docs/DESIGN.md` verbessert: arabische/persische Seite (Bidi, gespiegeltes Flowchart, echter Fettschnitt), reduzierte Bewegung und Drucken, Vergleich am Handy, Einrichtungslink im Titel, STIX Two Math. Regeln und Schriftbefehle in `docs/DESIGN.md`, Prüfstand in Vault-Notiz 11.
 - FAQ „Was ist neu“ (`fragen.13`) nennt nur noch die aktuelle Version; beim Release ersetzen, nicht ergänzen.
 - Nicht geprüft: echte Geräte, Safari, Firefox, Muttersprachprüfung ar/fa.
 
