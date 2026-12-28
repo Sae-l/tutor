@@ -271,7 +271,7 @@
   "fragen.10": "Is the tutor ADHD-friendly?",
   "fragen.11": "It is designed for it: short sections, always the same order and, at the end, exactly one next step with a time estimate.",
   "fragen.12": "What is new in v{{version}}?",
-  "fragen.13": "New: when you have misunderstood a concept, <code>check</code> asks one question first instead of correcting you right away, and after a correct attempt it gives you a new task on the same principle. <code>skizze</code> tries your chatbot’s built-in diagram first. Everything in the <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">changelog</a>.",
+  "fragen.13": "New: in Gemini, <code>skizze</code> draws technical sketches directly as a fixed drawing in Canvas instead of using the image generator; this has not been tested in Gemini itself yet. The tutor keeps to the structure of the command you chose, even if your chatbot usually adds more. The comprehension question at the end no longer gives its answer away beforehand. Everything in the <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">changelog</a>.",
   "fragen.14": "The tutor does not behave as described.",
   "fragen.15": "Check that “Code execution and file creation” is on and that the skill “tutor” is active under Customize → Skills. Then open a new chat and type only <code>tutor</code>. If no command card appears, delete the skill and upload the ZIP file again.",
   "fragen.16": "The upload fails.",

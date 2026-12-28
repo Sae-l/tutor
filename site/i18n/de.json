@@ -270,7 +270,7 @@
   "fragen.10": "Ist der Tutor ADHS-freundlich?",
   "fragen.11": "Er ist dafür gestaltet: kurze Abschnitte, immer dieselbe Reihenfolge und am Ende genau ein nächster Schritt mit Zeitangabe.",
   "fragen.12": "Was ist neu in v{{version}}?",
-  "fragen.13": "Neu: <code>check</code> stellt bei einem Verständnisfehler zuerst eine Frage, statt sofort zu korrigieren, und gibt nach einem richtigen Versuch eine neue Aufgabe zum selben Prinzip. <code>skizze</code> versucht zuerst das eingebaute Diagramm deines Chatbots. Alles im <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">Changelog</a>.",
+  "fragen.13": "Neu: In Gemini zeichnet <code>skizze</code> technische Skizzen direkt als feste Zeichnung im Canvas statt mit dem Bildgenerator; in Gemini selbst ist das noch nicht geprüft. Der Tutor bleibt beim Aufbau des gewählten Befehls, auch wenn dein Chatbot sonst mehr anhängt. Die Verständnisfrage am Ende verrät ihre Antwort nicht mehr vorab. Alles im <a href=\"https://github.com/Sae-l/tutor/blob/main/CHANGELOG.md\">Changelog</a>.",
   "fragen.14": "Der Tutor reagiert nicht wie beschrieben.",
   "fragen.15": "Prüfe, ob „Code execution and file creation“ eingeschaltet und der Skill „tutor“ unter Customize → Skills aktiv ist. Dann einen neuen Chat öffnen und nur <code>tutor</code> schreiben. Kommt keine Befehlskarte, den Skill löschen und die ZIP-Datei erneut hochladen.",
   "fragen.16": "Das Hochladen schlägt fehl.",
