@@ -2,6 +2,8 @@
 
 Lern-Tutor für MINT-Aufgaben im Studium an deutschsprachigen Hochschulen: Physik, Mathematik, Elektrotechnik und Technische Mechanik. Der Tutor erklärt das Thema, stellt Leitfragen, prüft eigene Rechenwege und hält die vollständige Lösung zurück, bis du sie ausdrücklich verlangst. So übst du selbst, statt abzuschreiben.
 
+**In English:** A study tutor for university problems in physics, maths, electrical engineering and engineering mechanics. It explains the topic, asks guiding questions, checks your own working and holds back the full solution until you ask for it. Answers are in German by default; `[en]` switches the explanations to English, while headings, problem text and exam solutions stay German. English guide: https://github.com/Sae-l/tutor/blob/main/README.en.md
+
 ## Installation
 
 - Claude Code: `/plugin install tutor --marketplace Sae-l/tutor`

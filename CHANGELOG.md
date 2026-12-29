@@ -7,6 +7,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 ### Hinzugefügt
 - `tests/eval_skill.py`: Verhaltenstest des geladenen Skills für Claude und Gemini mit Zeichenwerkzeugen als Attrappen, sieben Fälle. Der bisherige Eval prüft nur die ChatGPT-Fassung.
 - Fehlermeldungen über ein Formular mit Pflichtfeldern; #110, #111 und #113 kamen mit unausgefüllter Vorlage. Es verlangt eine selbst erfundene Aufgabe statt des Originaltexts; die Hilfetabelle im README führt direkt dorthin.
+- `README.en.md`: englische Kurzfassung mit Einrichtung, Befehlen, Plattformen und Grenzen. README-Animation und Vorschaubild gibt es auch auf Englisch; geteilte Links auf `/en/` zeigen das englische Bild.
 
 ### Geändert
 - Kern (ChatGPT Projekt, Gem): Budget 5000 statt 4000 Zeichen; enthält jetzt den Vorrang vor Nutzerpräferenzen, das Verbot von einfachem `$` und die Anweisung, den Abschnitt des Modus vor jeder Antwort zu lesen. Kern allein mit der Präferenz „Literaturliste“: vorher in 4 von 4 Antworten befolgt, danach in 0 von 8.
@@ -14,8 +15,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Ve
 - Die Versionsnummer steht nur noch in `packaging/chatgpt-plugin.json`, im Marketplace-Eintrag und in der Hilfekarte; die Doku verlinkt `releases/latest`.
 - Hashmanifest des Vaults enthält nur noch die 17 Skilldateien; `CLAUDE.md` und `docs/CHATGPT.md` beschreiben den aktuellen Stand statt der Geschichte.
 - `build.py` ersetzt `dist/` ohne eigene Sicherungskopie; jedes Pluginpaket enthält nur noch das Manifest seiner Plattform.
+- Plugin- und Marketplace-Beschreibung beginnen auf Englisch; Plugin-README mit englischem Absatz; Issue-Vorlagen zweisprachig.
 
 ### Behoben
+- Website, Forschung (sechs Sprachen): Bei Bastani et al. 2025 schnitten nicht „rund 1.000 Lernende“ schlechter ab, sondern eine der drei Gruppen eines Versuchs mit rund 1.000 Lernenden.
+- README nennt die aktuelle Zahl der Schutzregressionen (17) und U-Fälle (18).
 - CI meldet jetzt auch veraltete Website-Seiten. Bisher konnte ein geänderter Text ohne neu gebaute Seite grün durchlaufen.
 - `skizze`: „Chat ohne Code-Ausführung“ schickt nicht mehr zur Tabelle, wenn Canvas oder Artifact vorhanden ist.
 - Verhaltens-Eval: Ein Fehler in einem Fall verwirft nicht mehr die Ergebnisse der übrigen; Formeln im Urteil des Bewerters führen nicht mehr zum Abbruch. Wiederholt der Bewerter „PASS oder FAIL“, zählt das Urteil dahinter. Unbekannte Optionen wie `--dryrun` brechen ab, statt alle Fälle zu starten.

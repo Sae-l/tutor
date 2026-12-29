@@ -9,7 +9,7 @@
 - `kurse/` – optionale Kurspakete, nicht Teil des Skills.
 - `build.py` erzeugt `dist/` (System-Prompt, Kern, je ein Plugin für ChatGPT/Codex und Claude Code, ChatGPT-ZIP) und die Website-Seiten. `packaging/chatgpt-plugin.json` ist die Quelle für Version und Paketangaben.
 - `packaging/chatgpt-overrides.json` – Ersetzungen nur für ChatGPT-Plugin, System-Prompt und Kern: kein `\tag`, kein einfaches `$`, Klartext-Fallback, eigener Skizzenweg. `packaging/latex-fliesstext-universal.md` ersetzt den `<!-- fliesstext -->`-Block in allen `dist/`-Ausgaben. Bei Textänderungen an diesen Stellen den Adapter mitprüfen.
-- `site/` – Vorlage und Texte der Website (`i18n/<sprache>.json`; de, en, tr, fr, ar, fa); Ausgabe `docs/index.html` und `docs/<sprache>/`, GitHub Pages aus `main`. Regeln in `docs/DESIGN.md`, Prüfskript `site/screenshots.mjs`. README-Animation: `docs/assets/hero/README.md`.
+- `site/` – Vorlage und Texte der Website (`i18n/<sprache>.json`; de, en, tr, fr, ar, fa); Ausgabe `docs/index.html` und `docs/<sprache>/`, GitHub Pages aus `main`. Regeln in `docs/DESIGN.md`, Prüfskript `site/screenshots.mjs`. README-Animation (deutsch und englisch): `docs/assets/hero/README.md`. `README.en.md` ist die englische Kurzfassung.
 - `tests/` – `test_build.py` (Struktur), `eval_verhalten.py` und `eval_skill.py` (Verhalten), `akzeptanz.md` (Release-Gate), `gemini-smoke-tests.md` (GS1…GS5), `protokolle/`.
 - `docs/` – `KONZEPT.md`, `CHATGPT.md`, `agents/` (Tracker- und Domain-Doku), `planung/` (datierte Notizen).
 - `Obsidian-tutor/` – öffentliche deutsche Wissensbasis mit 20 Notizen und Canvas.

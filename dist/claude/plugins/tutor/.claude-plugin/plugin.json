@@ -1,7 +1,7 @@
 {
   "name": "tutor",
   "version": "0.3.0-rc.9",
-  "description": "MINT-Aufgaben verstehen und selbst lösen: Erklärungen, Leitfragen und Fehlerdiagnose; Deutsch mit fünf weiteren Erklärsprachen.",
+  "description": "Study tutor for university STEM problems: explanations, guiding questions and error diagnosis, with the solution only on request. Answers in German or five more languages. Lern-Tutor für MINT-Aufgaben im Studium.",
   "author": {
     "name": "Saeed Alhalak",
     "url": "https://github.com/Sae-l"

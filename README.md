@@ -16,7 +16,7 @@ Ein Lern-Tutor für Claude (und experimentell ChatGPT und Gemini) für das Studi
 
 [Landingpage](https://sae-l.github.io/tutor/) · [So lernst du damit](#so-lernst-du-damit) · [Schnellstart](#schnellstart-claude) · [Befehle](#befehle) · [Andere Plattformen](#andere-plattformen-experimentell) · [Grenzen](#stand-und-grenzen)
 
-> **In English:** A study tutor for university STEM exercises (physics, maths, electrical engineering, engineering mechanics) at German-speaking universities, packaged as a Claude Skill plus a generated plugin and system prompt for other chatbots. It explains the idea and asks guiding questions before revealing solutions, and it finds the first error in your own attempt. Answers are in German by default; Arabic, Turkish, French, English or Persian on request. The docs are in German because the target audience studies in German; an English overview is at [sae-l.github.io/tutor/en/](https://sae-l.github.io/tutor/en/).
+> **English:** A study tutor for university STEM exercises that explains first and gives the solution only on request. Read the [English README](README.en.md) or the [English website](https://sae-l.github.io/tutor/en/).
 
 ## Was der Tutor macht
 
@@ -236,6 +236,7 @@ Die [deutsche Wissensbasis](Obsidian-tutor/00%20Startseite.md) erklärt Funktion
 | `docs/planung/` | Planungsnotizen und Recherchen (Stand jeweils im Dateinamen), keine Anleitung |
 | `site/` | Quelle der Landingpage: Vorlage `index.template.html` und Texte je Seitensprache in `i18n/` |
 | `docs/index.html` | Erzeugte Landingpage für GitHub Pages; Schriften lokal in `docs/fonts/` (SIL OFL) |
+| `README.en.md` | Englische Kurzfassung dieser Datei |
 | `GLOSSARY.md` | Festgelegte Begriffe |
 
 </details>
@@ -266,7 +267,7 @@ python -B -m unittest discover -s tests -v
 
 Verhalten nur in `tutor/` ändern, danach `python build.py` ausführen und die erzeugte Ausgabe mitcommitten. `dist/` wird vollständig ersetzt; dort nichts von Hand ablegen. Die Tests prüfen reproduzierbare Ausgaben, Pluginmanifest und Paketinhalt, Bytegleichheit zur Skillquelle, elf Modi, Kursneutralität, Kernbudget, Formelbeispiele und den Erhalt vorhandener Ausgaben bei ungültigen Quellen/Metadaten sowie fehlgeschlagenem Verzeichnistausch. Die CI führt denselben Build und dieselben Tests auf Linux und Windows aus.
 
-[tests/akzeptanz.md](tests/akzeptanz.md) enthält das Release-Gate, 30 Modusfälle, 33 Zustands- und Grenzfälle, fünf native ChatGPT-Installations-/Aktivierungsfälle, 14 Schutzregressionen (R-LS) und 14 Fälle zu Lernfluss, Erklärstil, Fachkonventionen und Formelzeichen (U), je mit stabiler ID. Bestandene Strukturtests belegen kein korrektes Tutorverhalten.
+[tests/akzeptanz.md](tests/akzeptanz.md) enthält das Release-Gate, 30 Modusfälle, 33 Zustands- und Grenzfälle, fünf native ChatGPT-Installations-/Aktivierungsfälle, 17 Schutzregressionen (R-LS) und 18 Fälle zu Lernfluss, Erklärstil, Fachkonventionen und Formelzeichen (U), je mit stabiler ID. Bestandene Strukturtests belegen kein korrektes Tutorverhalten.
 
 </details>
 

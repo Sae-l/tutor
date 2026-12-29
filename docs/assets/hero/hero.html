@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1200">
 <title>tutor – README-Animation</title>
-<!-- Quelle der README-Animation; render.mjs erzeugt daraus hero-light.gif und hero-dark.gif. -->
+<!-- Quelle der README-Animation; render.mjs erzeugt daraus hero-light.gif und hero-dark.gif, mit ?lang=en die Fassungen -en. -->
 <style>
 @font-face { font-family: "Source Serif 4"; font-weight: 200 900; src: url(../../fonts/source-serif-4-latin.woff2) format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 200 800; src: url(../../fonts/atkinson-next-latin.woff2) format("woff2"); }
@@ -66,51 +66,51 @@ ol.p li { margin: 2px 0; }
 </head>
 <body>
 <section>
-  <p class="kicker">Physik · Mathe · E-Technik · Mechanik</p>
-  <h1>Verstehen <em>statt</em> abschreiben.</h1>
-  <p class="lead">Der Tutor erklärt, fragt nach und prüft deinen Rechenweg. Die Lösung kommt erst, wenn du sie willst.</p>
+  <p class="kicker" data-en='Physics · Maths · Electrical eng. · Mechanics'>Physik · Mathe · E-Technik · Mechanik</p>
+  <h1 data-en='Understand <em>instead of</em> copying.'>Verstehen <em>statt</em> abschreiben.</h1>
+  <p class="lead" data-en='The tutor explains, asks questions and checks your working. The solution comes only when you want it.'>Der Tutor erklärt, fragt nach und prüft deinen Rechenweg. Die Lösung kommt erst, wenn du sie willst.</p>
   <div class="steps">
     <div class="step" data-on="0 4"><i></i><span>erklär</span></div>
     <div class="step" data-on="4 8"><i></i><span>tipp</span></div>
     <div class="step" data-on="8 12"><i></i><span>check</span></div>
     <div class="step lock"><i></i><span>🔒 lösung</span></div>
   </div>
-  <p class="foot">Claude-Skill · auch ChatGPT und Gemini (experimentell)</p>
+  <p class="foot" data-en='Claude Skill · also ChatGPT and Gemini (experimental)'>Claude-Skill · auch ChatGPT und Gemini (experimentell)</p>
 </section>
 
 <figure class="card" aria-label="Beispiel eines Lernverlaufs, gekürzt">
-  <div class="bar"><span>Beispiel · gekürzt</span><span>tutor</span></div>
+  <div class="bar"><span data-en='Example · shortened · headings stay German'>Beispiel · gekürzt</span><span>tutor</span></div>
 
   <div class="scene">
     <div class="user" data-in="0.2" data-out="3.8"><span class="cam"></span>Ein Ball wird mit 12 m/s senkrecht nach oben geworfen. Wie hoch steigt er?<br><code>erklär</code></div>
-    <div class="t" data-in="0.9" data-out="3.8"><p class="h">💡 Idee</p><p class="p">Beim Steigen wird der Ball langsamer, bis er oben kurz stillsteht. Seine Bewegungsenergie wird ganz zu Lageenergie.</p></div>
+    <div class="t" data-in="0.9" data-out="3.8"><p class="h">💡 Idee</p><p class="p" data-en='The ball slows down as it rises until it briefly stops at the top. Its kinetic energy turns completely into potential energy.'>Beim Steigen wird der Ball langsamer, bis er oben kurz stillsteht. Seine Bewegungsenergie wird ganz zu Lageenergie.</p></div>
     <div class="t" data-in="1.6" data-out="3.8"><p class="h">📐 Gleichungen</p><p class="eq"><span class="frac"><span>1</span><span>2</span></span><i>mv</i><sup>2</sup> + <i>mgh</i> = konst.</p></div>
-    <div class="t" data-in="2.3" data-out="3.8"><p class="h">🧩 Verständnisfrage</p><p class="p">Hängt die Steighöhe von der Masse des Balls ab?</p></div>
-    <p class="lockline" data-in="2.8" data-out="3.8">🔒 Lösungen: mit „lösung“ abrufen</p>
+    <div class="t" data-in="2.3" data-out="3.8"><p class="h">🧩 Verständnisfrage</p><p class="p" data-en='Does the height depend on the mass of the ball?'>Hängt die Steighöhe von der Masse des Balls ab?</p></div>
+    <p class="lockline" data-in="2.8" data-out="3.8" data-en='🔒 Lösungen: type “lösung” to unlock'>🔒 Lösungen: mit „lösung“ abrufen</p>
   </div>
 
   <div class="scene">
     <div class="user" data-in="4.2" data-out="7.8"><code>tipp</code></div>
     <div class="t" data-in="4.9" data-out="7.8"><p class="h">❓ Leitfragen</p>
       <ol class="p">
-        <li data-in="5.1" data-out="7.8">Welche Größe soll herauskommen, in welcher Einheit?</li>
-        <li data-in="5.5" data-out="7.8">Wie schnell ist der Ball am höchsten Punkt?</li>
-        <li data-in="5.9" data-out="7.8">Warum fällt die Masse am Ende heraus?</li>
+        <li data-in="5.1" data-out="7.8" data-en='Which quantity is wanted, and in which unit?'>Welche Größe soll herauskommen, in welcher Einheit?</li>
+        <li data-in="5.5" data-out="7.8" data-en='How fast is the ball at its highest point?'>Wie schnell ist der Ball am höchsten Punkt?</li>
+        <li data-in="5.9" data-out="7.8" data-en='Why does the mass cancel out in the end?'>Warum fällt die Masse am Ende heraus?</li>
       </ol>
     </div>
-    <div class="t" data-in="6.5" data-out="7.8"><p class="h">➡️ Nächster Schritt</p><p class="p">Beantworte die Fragen auf Papier und schick mir deinen Rechenweg.</p></div>
-    <p class="lockline" data-in="6.9" data-out="7.8">🔒 Lösungen: mit „lösung“ abrufen</p>
+    <div class="t" data-in="6.5" data-out="7.8"><p class="h">➡️ Nächster Schritt</p><p class="p" data-en='Answer the questions on paper and send me your working.'>Beantworte die Fragen auf Papier und schick mir deinen Rechenweg.</p></div>
+    <p class="lockline" data-in="6.9" data-out="7.8" data-en='🔒 Lösungen: type “lösung” to unlock'>🔒 Lösungen: mit „lösung“ abrufen</p>
   </div>
 
   <div class="scene">
-    <div class="user" data-in="8.2" data-out="11.6">Mein Weg: ½ <i>mv</i>² = <i>mgh</i>, also <span class="mark"><i>h</i> = <i>v</i>²/<i>g</i></span> = 14,7 m<br><code>check</code></div>
+    <div class="user" data-in="8.2" data-out="11.6" data-en='My working: ½ <i>mv</i>² = <i>mgh</i>, so <span class="mark"><i>h</i> = <i>v</i>²/<i>g</i></span> = 14.7 m<br><code>check</code>'>Mein Weg: ½ <i>mv</i>² = <i>mgh</i>, also <span class="mark"><i>h</i> = <i>v</i>²/<i>g</i></span> = 14,7 m<br><code>check</code></div>
     <div class="t" data-in="8.9" data-out="11.6"><p class="h">🔍 Check</p>
-      <p class="p"><span class="ok">Richtig:</span> Energieansatz und Kürzen der Masse.</p>
-      <p class="p" style="margin-top:6px"><span class="err">Erster Fehler (Rechenfehler):</span> Beim Auflösen nach <i>h</i> ist der Faktor ½ verloren gegangen.</p>
+      <p class="p" data-en='<span class="ok">Correct:</span> energy approach and cancelling the mass.'><span class="ok">Richtig:</span> Energieansatz und Kürzen der Masse.</p>
+      <p class="p" style="margin-top:6px" data-en='<span class="err">First mistake (calculation):</span> the ½ got lost when solving for <i>h</i>.'><span class="err">Erster Fehler (Rechenfehler):</span> Beim Auflösen nach <i>h</i> ist der Faktor ½ verloren gegangen.</p>
     </div>
     <div class="t" data-in="9.7" data-out="11.6"><p class="eq"><i>h</i> = <span class="frac"><span><i>v</i><sup>2</sup></span><span>2<i>g</i></span></span></p></div>
-    <div class="t" data-in="10.2" data-out="11.6"><p class="h">➡️ Nächster Schritt</p><p class="p">Rechne ab hier selbst weiter.</p></div>
-    <p class="lockline" data-in="10.6" data-out="11.6">🔒 Lösungen: mit „lösung“ abrufen</p>
+    <div class="t" data-in="10.2" data-out="11.6"><p class="h">➡️ Nächster Schritt</p><p class="p" data-en='Carry on from here yourself.'>Rechne ab hier selbst weiter.</p></div>
+    <p class="lockline" data-in="10.6" data-out="11.6" data-en='🔒 Lösungen: type “lösung” to unlock'>🔒 Lösungen: mit „lösung“ abrufen</p>
   </div>
 </figure>
 
@@ -119,6 +119,11 @@ const T = 12; // Länge einer Schleife in Sekunden
 const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 const params = new URLSearchParams(location.search);
 if (params.get("theme")) document.documentElement.dataset.theme = params.get("theme");
+// ?lang=en: English texts sit next to the German ones in data-en; problem text and headings stay German, as in the tutor.
+if (params.get("lang") === "en") {
+  document.documentElement.lang = "en";
+  for (const el of document.querySelectorAll("[data-en]")) el.innerHTML = el.dataset.en;
+}
 const items = [...document.querySelectorAll("[data-in]")];
 const steps = [...document.querySelectorAll("[data-on]")];
 window.render = t => {

@@ -162,7 +162,7 @@
   "forschung.02": "Les règles pédagogiques du tuteur suivent des principes appuyés par des expériences et sept méta-analyses. Tous les travaux sont évalués ouvertement dans le dépôt.",
   "forschung.03": "Kestin et al. 2025 · Scientific Reports",
   "forschung.04": "Voilà ce qu’ont appris des étudiants de Harvard en physique d’introduction avec un tuteur IA construit selon des principes d’apprentissage : plus du double de l’enseignement présentiel actif, en 49 au lieu de 60 minutes. Ils se sont aussi sentis plus engagés et motivés.",
-  "forschung.05": "Ce qui compte, c’est la conception : avec un accès libre à l’IA, environ 1 000 apprenants ont fait moins bien lors d’un test ultérieur sans aide ; avec un tuteur IA doté de garde-fous, non <span class=\"cite\">(Bastani et al. 2025, PNAS)</span>.",
+  "forschung.05": "Ce qui compte, c’est la conception : dans une expérience de terrain menée auprès d’environ 1 000 apprenants, le groupe ayant un accès libre à l’IA a moins bien réussi un test ultérieur sans aide que le groupe sans IA. Cette baisse n’est pas apparue dans le groupe accompagné par un tuteur IA doté de garde-fous <span class=\"cite\">(Bastani et al. 2025, PNAS)</span>.",
   "forschung.06": "Le tuteur applique les deux : il guide pas à pas et donne la solution seulement sur demande.",
   "forschung.07": "Tailles d’effet issues de trois méta-analyses",
   "forschung.08": "La force des principes selon les méta-analyses",

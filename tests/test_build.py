@@ -311,6 +311,9 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{url}">', page)
             self.assertIn(f'<meta property="og:url" content="{url}">', page)
             self.assertIn(f'"url": "{url}"', page)
+            image = "hero-light-en.png" if c == "en" else "hero-light.png"
+            self.assertEqual(page.count(f"{site}assets/{image}"), 2, f"{c}: Vorschaubild")
+            self.assertTrue((ROOT / "docs/assets" / image).is_file(), image)
             for other in codes:
                 self.assertIn(f'<link rel="alternate" hreflang="{other}" href="{site}{"" if other == "de" else other + "/"}">', page)
             self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{site}">', page)

@@ -1,12 +1,12 @@
 ---
-name: Änderungswunsch
-about: Neuer Befehl, geänderter Modus, neue Plattform oder Dokumentation
+name: Änderungswunsch / Feature request
+about: Neuer Befehl, geänderter Modus, neue Plattform oder Dokumentation (English welcome)
 labels: enhancement
 ---
 
-**Was soll sich ändern?**
+**Was soll sich ändern? / What should change?**
 
-**Warum?** Welches Lernproblem löst es?
+**Warum? / Why?** Welches Lernproblem löst es? / Which learning problem does it solve?
 
 **Betroffene Dateien:** z. B. `tutor/modes/tipp.md`, Kern in `tutor/SKILL.md`, README
 
