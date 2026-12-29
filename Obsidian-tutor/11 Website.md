@@ -1,7 +1,7 @@
 ---
 title: Die Website erklärt
 tags: [tutor, website]
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Die Website
@@ -21,7 +21,7 @@ Die statische Seite erklärt den Tutor und bietet Downloads. Sie betreibt keinen
 | Skizze | Freikörperbild (Klotz auf der Ebene, 30°) und Schaltplan (12 V, 100 Ω, 200 Ω) zeichnen sich in Schritten; ohne JavaScript fertig sichtbar. |
 | 11 Modi | Befehle vergleichen und auswählen. |
 | Sprachbeispiel | Fest hinterlegtes Beispiel in de/ar/tr/fr/en/fa mit deutschen Fachbegriffen. |
-| Forschung | 23 Arbeiten und 7 Metaanalysen aus [[13 Quellen und Nachweise]] und `docs/planung/`; Kestin et al. 2025 als Leitbefund (mehr als doppelter Lernzuwachs, 49 statt 60 Minuten; Volltext auf PMC am 2026-10-28 gelesen), Bastani et al. 2025 als Begründung des Lösungsschutzes, drei Effektgrößen (Wisniewski 2020, Bisra 2018, Barbieri 2023), sechs Prinzipien mit Tutor-Regel; die Seite spricht von belegten Prinzipien, nicht von einer nachgewiesenen Wirkung des Tutors. |
+| Forschung | 23 Arbeiten und 7 Metaanalysen aus [[13 Quellen und Nachweise]] und `docs/planung/`; Kestin et al. 2025 als Leitbefund (mehr als doppelter Lernzuwachs, 49 statt 60 Minuten; Volltext auf PMC am 2026-10-28 gelesen), Bastani et al. 2025 (Feldexperiment mit drei Gruppen) als Begründung des Lösungsschutzes, drei Effektgrößen (Wisniewski 2020, Bisra 2018, Barbieri 2023), sechs Prinzipien mit Tutor-Regel; die Seite spricht von belegten Prinzipien, nicht von einer nachgewiesenen Wirkung des Tutors. |
 | Vergleich | Chat ohne Lernmodus, Lernmodi der Anbieter und Tutor in acht Zeilen; Stand Oktober 2026 nach Anbieterangaben, nicht gegen aktuelle Anbieterseiten geprüft. |
 | Zweiter Aufruf | Download und Sprung zur Einrichtung nach dem Vergleich. |
 | Einrichtung | Claude Skill und experimentelle ChatGPT-/Gemini-Wege, letztere eingeklappt; seit 2026-10-20 Gemini-Skill mit `tutor-skill.zip`, Gem als auslaufend gekennzeichnet. |
@@ -41,7 +41,7 @@ flowchart TD
 - Hell- und Dunkelmodus folgen der Systemeinstellung; Farben stehen als CSS-Variablen in `:root`, Inline-SVGs nutzen dieselben Variablen.
 - Bewegung erklärt Physik oder bestätigt eine Eingabe, nur mit `transform`, `opacity` und Strichlänge; keine Endlosschleifen. `prefers-reduced-motion` und fehlendes JavaScript zeigen alles sofort und vollständig. Haptik nur auf Android nach Antippen. Regeln: `docs/DESIGN.md`.
 - Neu: Sprunglink zum Inhalt, Favicon als Daten-URI, Open-Graph-Angaben. Weiterhin keine externen Schriften oder Skripte.
-- Die README zeigt eine 12-Sekunden-Animation (erklär → tipp → check, `docs/assets/hero-light.gif`, `hero-dark.gif`) und zwei Mermaid-Flowcharts. Quelle `docs/assets/hero/hero.html`, erzeugt mit `docs/assets/hero/render.mjs`; dasselbe Skript schreibt das Vorschaubild `hero-light.png` (og:image). Ablauf, Werkzeuge, Inhaltsregeln und Begründung: `docs/assets/hero/README.md`.
+- Die README zeigt eine 12-Sekunden-Animation (erklär → tipp → check, `docs/assets/hero-light.gif`, `hero-dark.gif`) und zwei Mermaid-Flowcharts. Quelle `docs/assets/hero/hero.html`, erzeugt mit `docs/assets/hero/render.mjs`; dasselbe Skript schreibt das Vorschaubild `hero-light.png` (og:image) und mit dem Zusatz `en` die englischen Fassungen für `README.en.md` und `/en/`. Ablauf, Werkzeuge, Inhaltsregeln und Begründung: `docs/assets/hero/README.md`.
 - Geprüft: lokale Darstellung in Chrome (hell, dunkel, reduzierte Bewegung, schmale Ansicht) und Strukturtests. Nicht geprüft: das veröffentlichte GitHub-Pages-Deployment.
 
 ## Technische Funktionsweise

@@ -1,43 +1,43 @@
-name: Fehler im Tutorverhalten
-description: Der Tutor hat falsch gerechnet, die Lösung verraten, falsch gezeichnet oder einen Befehl falsch verstanden
+name: Fehler im Tutorverhalten / Bug report
+description: Der Tutor hat falsch gerechnet, die Lösung verraten, falsch gezeichnet oder einen Befehl falsch verstanden (English welcome)
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "**Issues sind öffentlich.** Keine Aufgabentexte aus dem Kurs, Fotos, Kursunterlagen oder persönlichen Daten einfügen (siehe SECURITY.md)."
+      value: "**Issues sind öffentlich.** Keine Aufgabentexte aus dem Kurs, Fotos, Kursunterlagen oder persönlichen Daten einfügen (siehe SECURITY.md).\n\n**Issues are public.** Do not post course problems, photos, course material or personal data. You can answer in English."
   - type: dropdown
     id: oberflaeche
     attributes:
-      label: Wo ist es passiert?
-      options: [Claude, ChatGPT, Gemini, Claude Code oder Codex, etwas anderes]
+      label: Wo ist es passiert? / Where did it happen?
+      options: [Claude, ChatGPT, Gemini, Claude Code oder Codex, etwas anderes / other]
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Tutor-Version und Modell
-      description: Die Version steht oben in der Antwort auf „hilfe“.
+      label: Tutor-Version und Modell / Tutor version and model
+      description: Die Version steht oben in der Antwort auf „hilfe“. / Shown at the top of the reply to “hilfe”.
       placeholder: Tutor 0.3.0, Claude Sonnet, Android-App
     validations:
       required: true
   - type: textarea
     id: eingabe
     attributes:
-      label: Was hast du geschrieben?
-      description: Der Befehl und eine ähnliche, selbst erfundene Aufgabe, bei der der Fehler auch auftritt. Nicht den Originaltext.
+      label: Was hast du geschrieben? / What did you type?
+      description: Der Befehl und eine ähnliche, selbst erfundene Aufgabe, bei der der Fehler auch auftritt. Nicht den Originaltext. / The command and a similar problem you made up yourself that shows the same error.
     validations:
       required: true
   - type: textarea
     id: antwort
     attributes:
-      label: Was hat der Tutor geantwortet?
-      description: Der betroffene Ausschnitt zu dieser erfundenen Aufgabe, als Text oder Bildschirmfoto.
+      label: Was hat der Tutor geantwortet? / What did the tutor reply?
+      description: Der betroffene Ausschnitt zu dieser erfundenen Aufgabe, als Text oder Bildschirmfoto. / The relevant part, as text or screenshot.
     validations:
       required: true
   - type: textarea
     id: erwartet
     attributes:
-      label: Was hättest du erwartet?
-      description: Ein Satz genügt. Ohne ihn können wir den Fehler oft nicht finden.
+      label: Was hättest du erwartet? / What did you expect?
+      description: Ein Satz genügt. Ohne ihn können wir den Fehler oft nicht finden. / One sentence is enough.
     validations:
       required: true

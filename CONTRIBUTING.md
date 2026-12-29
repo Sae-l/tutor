@@ -21,7 +21,7 @@ python -B -m unittest discover -s tests -v
 1. Verhalten nur in `tutor/` ändern. `dist/` wird erzeugt und nie von Hand bearbeitet.
 2. Gehört eine Regel in den Kern (für Plattformen mit kurzem Anweisungsfeld), sie in `tutor/SKILL.md` innerhalb von `<!-- kern -->` … `<!-- /kern -->` schreiben; der Build bricht ab, wenn `dist/kern.md` über 5000 Zeichen kommt.
 3. `python build.py`, Tests ausführen, `tutor/` und `dist/` gemeinsam committen. Der Build ersetzt das gesamte erzeugte `dist/`; dort keine eigenen Dateien ablegen. Paketidentität und -version stehen in `packaging/chatgpt-plugin.json`.
-4. README, `CLAUDE.md` und `CHANGELOG.md` nachführen.
+4. README, `CLAUDE.md` und `CHANGELOG.md` nachführen; `README.en.md` nur, wenn sich Einrichtung, Befehle, Plattformen oder Grenzen ändern.
 5. Änderungen über einen Branch und Pull Request nach `main`; die CI muss grün sein.
 6. Verhalten vorab messen: `python tests/eval_verhalten.py` (ChatGPT-Fassung) und `python tests/eval_skill.py` (geladener Skill für Claude und Gemini, Zeichenwerkzeuge als Attrappen). Beide brauchen die angemeldete Claude Code CLI und verbrauchen das Kontingent des Abos.
 7. Betroffene Akzeptanzfälle nach der Wiederholungsregel in `tests/akzeptanz.md` erneut prüfen und protokollieren.

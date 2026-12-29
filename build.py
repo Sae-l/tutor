@@ -177,7 +177,7 @@ PLACEHOLDER = re.compile(r"\{\{([\w.]+)\}\}")
 # Per page, not per text: German at /tutor/, the others at /tutor/<lang>/; ar and fa right to left
 SITE_URL = "https://sae-l.github.io/tutor/"
 LANGS = {"de": "Deutsch", "ar": "العربية", "tr": "Türkçe", "fr": "Français", "en": "English", "fa": "فارسی"}
-PAGE = {"lang", "version", "dir", "url", "root", "alternates", "langname", "langcode", "langlist"}
+PAGE = {"lang", "version", "dir", "url", "image", "root", "alternates", "langname", "langcode", "langlist"}
 keys = set(PLACEHOLDER.findall(template)) - PAGE
 # Texts inside attributes and scripts must not close their quotes.
 quoted = set(re.findall(r"<[^<>]*?\{\{([\w.]+)\}\}", template))
@@ -210,7 +210,7 @@ for path in sorted((SITE / "i18n").glob("*.json"), key=lambda p: p.stem != "de")
         for code, name in LANGS.items())
     page_values = {
         "lang": lang, "version": manifest["version"], "dir": "rtl" if lang in ("ar", "fa") else "ltr",
-        "url": url(lang), "root": root, "langname": LANGS[lang], "langcode": lang.upper(), "langlist": links,
+        "url": url(lang), "image": "hero-light-en.png" if lang == "en" else "hero-light.png", "root": root, "langname": LANGS[lang], "langcode": lang.upper(), "langlist": links,
         "alternates": "\n".join([f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in LANGS]
                                 + [f'<link rel="alternate" hreflang="x-default" href="{url("de")}">']),
     }

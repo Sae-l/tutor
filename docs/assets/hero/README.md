@@ -1,11 +1,11 @@
 # README-Animation
 
-Die Animation oben im README (`docs/assets/hero-light.gif`, `hero-dark.gif`) und das Vorschaubild der Website (`docs/assets/hero-light.png`, og:image) entstehen aus `hero.html` in diesem Ordner. Seit 2026-10-28 (#87, #88); vorher ein Screenshot der Landingpage.
+Die Animation oben im README (`docs/assets/hero-light.gif`, `hero-dark.gif`) und das Vorschaubild der Website (`docs/assets/hero-light.png`, og:image) entstehen aus `hero.html` in diesem Ordner. Die englischen Fassungen (`hero-light-en.gif`, `hero-dark-en.gif`, `hero-light-en.png`) stehen in `README.en.md` und als Vorschaubild auf `/en/`. Seit 2026-10-28 (#87, #88); vorher ein Screenshot der Landingpage.
 
 ## Ablauf
 
-1. Text oder Gestaltung in `hero.html` ändern. Live ansehen: Datei im Browser öffnen, sie läuft in Schleife.
-2. `node docs/assets/hero/render.mjs` ausführen. Schreibt alle drei Bilddateien neu (unter einer Minute).
+1. Text oder Gestaltung in `hero.html` ändern; der englische Text steht im selben Element in `data-en`. Live ansehen: Datei im Browser öffnen, sie läuft in Schleife (Englisch mit `?lang=en`).
+2. `node docs/assets/hero/render.mjs` ausführen. Schreibt die drei deutschen Bilddateien neu, mit dem Zusatz `en` die drei englischen (je unter einer Minute).
 3. Einzelbilder prüfen, z. B. `ffmpeg -ss 3 -i docs/assets/hero-light.gif -frames:v 1 "$TEMP/probe.png"` bei 3, 7 und 11 s, hell und dunkel (Probebilder nicht ins Repo legen).
 4. `CHANGELOG.md`, bei Bedarf Vault-Notiz 11; danach `python -B Obsidian-tutor/verify_vault.py`.
 
@@ -31,6 +31,7 @@ Nicht Teil von `build.py` und CI; kein `node_modules/` im Repo. `render.mjs` lä
 - Drei Szenen an einer Aufgabe: `erklär` (Idee, Gleichung, Verständnisfrage), `tipp` (Leitfragen, nächster Schritt), `check` (was richtig ist, erster Fehler, lokale Korrektur, nächster Schritt).
 - Der Inhalt folgt den Regeln der Modi in `tutor/modes/`: `tipp` nennt kein Gesetz und kein Ergebnis, `check` zeigt nur die erste fehlerhafte Stelle und rechnet nicht weiter. Die Lösung erscheint nie; jede Szene endet mit dem gesperrten Abruf („🔒 Lösungen: mit „lösung“ abrufen“).
 - Gekennzeichnet als „Beispiel · gekürzt“. Es ist eine Illustration, kein Testprotokoll; wörtliche Antworten stehen in `tests/protokolle/` und im README-Abschnitt „So sieht das aus“.
+- Englische Fassung wie der Tutor mit `[en]`: Erklärung englisch; Überschriften, Aufgabentext und Befehlswörter deutsch.
 - Keine Versionsnummer in der Animation, damit sie bei neuen Releases nicht veraltet. Fächer wie auf der Landingpage (Physik, Mathe, E-Technik, Mechanik).
 
 ## Warum so
@@ -43,4 +44,5 @@ Nicht Teil von `build.py` und CI; kein `node_modules/` im Repo. `render.mjs` lä
 ## Grenzen
 
 - Das erste Bild ist fast leer (Karte ohne Inhalt). Wer nur das erste Bild sieht, sieht wenig.
+- Die englischen Dateien sind unter Linux erzeugt, die deutschen unter Windows; die Emojis sehen deshalb etwas anders aus.
 - Nicht geprüft: Darstellung im Dunkelmodus und auf dem Handy auf github.com.

@@ -162,7 +162,7 @@
   "forschung.02": "The tutor’s teaching rules follow principles backed by experiments and seven meta-analyses. Every study is evaluated openly in the repository.",
   "forschung.03": "Kestin et al. 2025 · Scientific Reports",
   "forschung.04": "That is how much Harvard students in introductory physics learned with an AI tutor built on learning principles: more than twice as much as in active in-person teaching, in 49 instead of 60 minutes. They also felt more engaged and motivated.",
-  "forschung.05": "What matters is how it is built: with free AI access, around 1,000 learners did worse in a later test without help; with an AI tutor that had safeguards, they did not <span class=\"cite\">(Bastani et al. 2025, PNAS)</span>.",
+  "forschung.05": "What matters is how it is built: in a field experiment with around 1,000 learners, the group with free AI access did worse in a later test without help than the group without AI. The group with a safeguarded AI tutor showed no such drop <span class=\"cite\">(Bastani et al. 2025, PNAS)</span>.",
   "forschung.06": "The tutor does both: it guides you step by step and gives the solution only on request.",
   "forschung.07": "Effect sizes from three meta-analyses",
   "forschung.08": "How strongly the principles work, according to meta-analyses",
